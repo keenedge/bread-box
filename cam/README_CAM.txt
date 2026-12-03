@@ -9,7 +9,8 @@ TOP / BACK JOINT: the Top runs the full depth (100 deep) and laps the Back: its 
   of the sides and over the Back's top edge. The Back stops 6.6 mm under the top (287.4 high).
 CAM FILE:      cam\param_v2\BreadBox_CAM_12mm.FCStd   (J12_BoxSides, J12_BoxBackTop, J12_Drawer, J12_SlicingBoard, J6_DrawerBottom)
 Older 12.7 mm and 3-tool files were moved to backups\20261203_090234_pre_12mm_quarter\old_nc so
-none can be picked by mistake. BreadBox_CAM.FCStd (the 12/15/18/6 mm build) is out of date.
+none can be picked by mistake. The old BreadBox_CAM.FCStd (12/15/18/6 mm build) was removed
+from the repo on 2026-12-03 (it is in git history, commit 541593e).
 The old cam\param_v2\BreadBox_CAM_drawer.FCStd was retired to backups\20261203_101532_pre_cam_merge.
 The 420 x 270 x 360 version (before the resize) is in backups\20261203_104001_pre_resize_330.
 The Carcass/Top-dado version is in backups\20261203_184000_pre_box_top (old J12_Carcass files in

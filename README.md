@@ -31,7 +31,7 @@ work done by hand.
 | Path | What it is |
 |---|---|
 | `BreadBox_param_v2.FCStd` | The current parametric model. Edit its `Dims` spreadsheet to change sizes. |
-| `BreadBox_param_v2.step`, `*_v2_*.png` | STEP export and renders of the current model |
+| `BreadBox_param_v2.step`, `BreadBox_param_v2_*.png` | STEP export and renders of the current model (closed, open, rear and joint details) |
 | `validate_model.py` | Checks the model for overlaps, joint clashes and the tambour track |
 | `cam/param_v2/BreadBox_CAM_12mm.FCStd` | The CAM file with all 5 jobs: BoxSides, BoxBackTop, Drawer, SlicingBoard, DrawerBottom |
 | `cam/param_v2/per_op/` | The posted G-code, one file per operation, and `check_report.txt` |
@@ -43,7 +43,7 @@ work done by hand.
 | `cutlist_ash.py`, `cutlist_ash.md/.csv`, `cutlist_ash_panels.svg` | Cut list and glued panels |
 | `cutlist_ash_boards.py`, `cutlist_ash_boards.md`, `boards_layout.svg` | How the four 9 ft boards break down into strips |
 | `panels_layout.py`, `panels_layout.svg/.json` | Each panel with its strips and the parts nested on it |
-| `BreadBox.*`, `BreadBox_mcp.*`, `BreadBox_param.*`, `BreadBox_CAM.FCStd`, `BreadBox_param_v2_pre_*.FCStd`, `BreadBox_param_v2_joinery.*`, `breadbox*.py`, `cam/build_cam*.py` (other than `_12mm`), `cam/nc_to_inches.py` | Earlier versions, kept for reference. They are out of date. |
+| `backups/` (not in git) | Dated local copies from before the repo existed |
 
 ## Rebuild after a model change
 
