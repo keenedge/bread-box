@@ -46,6 +46,7 @@ work done by hand.
 | `cutlist_ash.py`, `cutlist_ash.md/.csv` | Cut list and glued panels |
 | `cutlist_ash_boards.py`, `cutlist_ash_boards.md`, `boards_layout.svg` | How the four 9 ft boards break down into strips. Each crosscut is 4 in longer than its panel (2 in spare each end). The same drawing is section 1 of `panels_layout.svg`. |
 | `panels_layout.py`, `panels_layout.svg/.json` | The shop drawing. It shows the board breakdown first, then each panel with its strips and the parts nested on it, tabs included. |
+| `panels_layout.pdf` | The same drawing for printing: one US Letter landscape page per section (boards, P1a to P3, P4). Each page is at a fixed scale (1:3 to 1:12) with a scale bar, dimensions and a title block listing that job's .nc files. Print it at 100%. |
 | `backups/` (not in git) | Dated local copies from before the repo existed |
 
 ## Rebuild after a model change

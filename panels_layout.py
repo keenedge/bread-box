@@ -6,6 +6,8 @@
 #      -> writes panels_layout.json (part outlines, features and tabs, read from BreadBox_CAM_12mm),
 #         then draws the SVG.
 #   2. Without FreeCAD:  python panels_layout.py   -> redraws panels_layout.svg from the JSON.
+# Both steps also write panels_layout.pdf: one US Letter landscape page per section (boards, P1a-P3,
+# P4), each at a standard scale, printed with headless Brave (or Chrome / Edge).
 # Board strips come from cutlist_ash_boards.py. Drawn in mm at 1:1 (prints to scale).
 
 import json
@@ -263,6 +265,354 @@ def draw(data):
     return SVG
 
 
+# ------------------------------------------------------------------ PDF, one page per section
+PDF = os.path.join(HERE, "panels_layout.pdf")
+PER_OP = os.path.join(HERE, "cam", "param_v2", "per_op")
+PAGE_W, PAGE_H = 279.4, 215.9          # US Letter landscape, mm
+SCALES = (2, 3, 4, 5, 6, 8, 10, 12)
+PAGE_CSS = """
+  .blank{fill:none;stroke:#000;stroke-width:0.45}
+  .raw{fill:#fbf6ec;stroke:#6b4f23;stroke-width:0.2}
+  .board{fill:#f6ead2;stroke:#8a6d3b;stroke-width:0.2;stroke-dasharray:1.5 0.8}
+  .part{fill:#fff;fill-opacity:0.85;stroke:#1f5fbf;stroke-width:0.25}
+  .feat{fill:#cfe0f7;stroke:#1f5fbf;stroke-width:0.12;stroke-dasharray:0.4 0.4}
+  .rip{fill:#fff7e6;stroke:#b24a00;stroke-width:0.1}
+  .rip2{fill:#fde3d0;stroke:#b24a00;stroke-width:0.1;stroke-dasharray:0.6 0.3}
+  .tab{fill:#d62728;stroke:none}
+  .origin{fill:#d62728;stroke:none}
+  .grain{stroke:#8a6d3b;stroke-width:0.25}
+  .dim{stroke:#333;stroke-width:0.12;fill:none}
+  .tb{fill:none;stroke:#000;stroke-width:0.3}
+  .sb0{fill:#000}.sb1{fill:#fff;stroke:#000;stroke-width:0.15}
+  text{font-family:Arial,Helvetica,sans-serif;fill:#222}
+  .small{fill:#666}.plbl{fill:#1f3f7f}.origin-t{fill:#d62728}"""
+
+
+def _mi(mm):
+    return "%.1f mm (%.2f in)" % (mm, mm / IN)
+
+
+class Page:
+    def __init__(self):
+        self.els = []
+
+    def t(self, x, y, s, size=2.4, anchor="start", cls="", rot=0):
+        tr = ' transform="rotate(%g %.2f %.2f)"' % (rot, x, y) if rot else ""
+        self.els.append('<text x="%.2f" y="%.2f" font-size="%g" text-anchor="%s" class="%s"%s>%s</text>' % (
+            x, y, size, anchor, cls, tr, s.replace("&", "&amp;").replace("<", "&lt;")))
+
+    def a(self, s):
+        self.els.append(s)
+
+    def rect(self, x, y, w, h, cls="", extra=""):
+        self.a('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" class="%s" %s/>' % (x, y, w, h, cls, extra))
+
+    def hdim(self, x0, x1, y, label, size=2.0):
+        self.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="dim" marker-start="url(#da)" marker-end="url(#da)"/>' % (x0, y, x1, y))
+        self.t((x0 + x1) / 2, y - 0.8, label, size, "middle")
+
+    def vdim(self, x, y0, y1, label, size=2.0):
+        self.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="dim" marker-start="url(#da)" marker-end="url(#da)"/>' % (x, y0, x, y1))
+        self.t(x - 0.8, (y0 + y1) / 2, label, size, "middle", rot=-90)
+
+    def scale_bar(self, x, y, k, total_mm):
+        step = total_mm / 4.0
+        for i in range(4):
+            self.rect(x + i * step / k, y, step / k, 1.2, "sb%d" % (i % 2))
+            self.t(x + i * step / k, y + 3.6, "%g" % (i * step), 1.8, "middle")
+        self.t(x + total_mm / k, y + 3.6, "%g mm" % total_mm, 1.8, "middle")
+        inch = 4 if total_mm < 200 else (8 if total_mm < 400 else 24)
+        for i in range(4):
+            self.rect(x + i * inch * IN / 4 / k, y + 5.5, inch * IN / 4 / k, 1.2, "sb%d" % (i % 2))
+        self.t(x, y + 9.4, "0", 1.8, "middle")
+        self.t(x + inch * IN / k, y + 9.4, "%g in" % inch, 1.8, "middle")
+
+    def svg(self):
+        return ('<svg xmlns="http://www.w3.org/2000/svg" width="%gmm" height="%gmm" viewBox="0 0 %g %g">'
+                '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">'
+                '<path d="M0,0 L10,5 L0,10 z" fill="#8a6d3b"/></marker>'
+                '<marker id="da" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+                '<path d="M0,2 L10,5 L0,8 z" fill="#333"/></marker></defs>\n%s\n</svg>') % (
+                    PAGE_W, PAGE_H - 0.5, PAGE_W, PAGE_H - 0.5, "\n".join(self.els))
+
+
+def _nc_files(job):
+    return sorted(f[len(job) + 1:-3] for f in os.listdir(PER_OP) if f.startswith(job + "-") and f.endswith(".nc"))
+
+
+def _title_block(pg, num, total, title, job, thick, k, files, note):
+    x0, y0, w, h = 10.0, PAGE_H - 52.0, PAGE_W - 20.0, 42.0
+    pg.rect(x0, y0, w, h, "tb")
+    pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="tb"/>' % (x0 + 128, y0, x0 + 128, y0 + h))
+    pg.t(x0 + 2, y0 + 5, title, 3.2)
+    pg.t(x0 + 2, y0 + 10, "CNC job: %s" % (job or "- (table saw / board prep)"), 2.4)
+    pg.t(x0 + 2, y0 + 14, "Stock: %s" % thick, 2.4)
+    pg.t(x0 + 2, y0 + 18, "Scale 1:%d on US Letter landscape (print at 100%%, no fit-to-page)" % k, 2.2)
+    if job:
+        pg.a('<circle cx="%.2f" cy="%.2f" r="0.9" class="origin"/>' % (x0 + 3, y0 + 21.6))
+        pg.t(x0 + 5, y0 + 22.4, "X0 Y0 = front-left corner of the blank (G54); Z0 = spoilboard", 2.0)
+        pg.t(x0 + 5, y0 + 25.4, "Machined face up = inside face; show face down", 2.0)
+    for i, ln in enumerate(note):
+        pg.t(x0 + 2, y0 + 29 + i * 3, ln, 1.9, cls="small")
+    pg.t(x0 + 2, y0 - 13, "Scale 1:%d" % k, 2.4)
+    pg.scale_bar(x0 + 22, y0 - 15, k, 100 if k <= 3 else (200 if k <= 6 else 1000))
+    pg.t(x0 + w - 2, y0 + h - 2, "Bread box - 12 mm ash - page %d of %d" % (num, total), 2.0, "end", "small")
+    if files:
+        pg.t(x0 + 130, y0 + 4.5, ".nc files in run order (cam\\param_v2\\per_op\\%s-*.nc)" % job, 2.2)
+        per_col = max(8, (len(files) + 1) // 2)
+        cw = (w - 132) / 2
+        dy = min(3.0, 31.0 / per_col)
+        for i, f in enumerate(files):
+            c, r = divmod(i, per_col)
+            pg.t(x0 + 130 + c * cw, y0 + 8.5 + r * dy, f, 1.65)
+
+
+def _fit(wmm, hmm, aw, ah):
+    for k in SCALES:
+        if wmm / k <= aw and hmm / k <= ah:
+            return k
+    return SCALES[-1]
+
+
+def _legend(pg, x, y):
+    items = [("blank", "Panel / CNC blank outline (finished size)"),
+             ("board", "Board strip (glue-up) or crosscut piece"),
+             ("part", "Part profile as nested in the CAM job (cut through)"),
+             ("feat", "Internal feature: dado, groove, rabbet, slot (pocket)"),
+             ("rip", "Rip line: slat strip 9 mm"), ("rip2", "Rip line: tongue strip 6 mm")]
+    pg.t(x, y - 3, "Legend (all pages)", 2.6)
+    for i, (cls, s) in enumerate(items):
+        yy = y + i * 4
+        pg.rect(x, yy - 1.2, 10, 2.4, cls)
+        pg.t(x + 13, yy + 0.8, s, 2.1)
+    yy = y + len(items) * 4
+    pg.a('<circle cx="%.2f" cy="%.2f" r="0.8" class="tab"/>' % (x + 5, yy))
+    pg.t(x + 13, yy + 0.8, "Tab, 12 mm wide x 6 mm high (3 mm on the drawer bottom); 8 per part, on the cutter path", 2.1)
+    yy += 4
+    pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="grain" marker-end="url(#ar)"/>' % (x, yy, x + 10, yy))
+    pg.t(x + 13, yy + 0.8, "Grain direction", 2.1)
+    yy += 4
+    pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="dim" marker-start="url(#da)" marker-end="url(#da)"/>' % (x, yy, x + 10, yy))
+    pg.t(x + 13, yy + 0.8, "Dimension (mm and inches)", 2.1)
+    yy += 4
+    pg.a('<circle cx="%.2f" cy="%.2f" r="0.9" class="origin"/>' % (x + 5, yy))
+    pg.t(x + 13, yy + 0.8, "X0 Y0 origin of the blank", 2.1)
+
+
+def _boards_page(m, total):
+    pg = Page()
+    k = 12
+    s = IN / k
+    ox, y = 14.0, 22.0
+    pg.t(10, 12, "1. Breaking down the four ash boards - crosscut first, then rip", 4)
+    pg.t(10, 17, "1 in end trim at each board end, 1/4 in straight-line rip on each edge, 1/8 in kerf. "
+                 "Every crosscut is 4 in longer than its panel (2 in spare at each end).", 2.3, cls="small")
+    for b in "ABCD":
+        Wb = m.BOARDS[b]
+        pg.t(ox, y + 3, "Board %s - %g in x 9 ft (%.0f x %.0f mm)" % (b, Wb, Wb * IN, m.BOARD_L * IN), 2.4)
+        y += 5
+        pg.rect(ox, y, m.BOARD_L * s, Wb * s, "raw")
+        x = ox + m.END_TRIM * s
+        for p, rips in m.PLAN[b]:
+            L = m.cutlen(p)
+            yy = y + m.STRAIGHTEN * s
+            for w, lab in rips:
+                key = "spare" if lab == "spare" else ("P4" if lab.startswith("P4") else p)
+                pg.a('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="%s" stroke="#444" stroke-width="0.12"/>' % (
+                    x, yy, L * s, w * s, m.COL[key]))
+                short = lab.split(" (")[0]
+                pg.t(x + 1, yy + w * s / 2 + 0.7, "%s  %g x %.2f in" % (short, L, w), 1.9)
+                yy += (w + m.KERF) * s
+            x += (L + m.KERF) * s
+        pg.t(x + 1.5, y + Wb * s / 2 + 0.8, "%.0f in left" % m.leftover(b), 2.0, cls="small")
+        y += Wb * s + 4
+    pg.t(ox, y + 2, "Board B: cut the 18 in P4 piece from the spare P1b half strip; 14 in of that strip is left.", 2.1, cls="small")
+    _legend(pg, 150, y + 12)
+    _title_block(pg, 1, total, "Board breakdown (boards A-D)", None, "4/4 rough ash, planed to 12 mm after glue-up", k, [],
+                 ["Strip labels give the glue order (P1a-1, -2 ...); alternate the growth rings strip to strip.",
+                  "Details: cutlist_ash_boards.md. Drawing in mm; inch sizes in the labels."])
+    return pg, k
+
+
+def _gaps(parts):
+    out = []
+    for a in parts:
+        ax0, ay0, ax1, ay1 = a["bbox"]
+        for b in parts:
+            if a is b:
+                continue
+            bx0, by0, bx1, by1 = b["bbox"]
+            lo, hi = max(ay0, by0), min(ay1, by1)
+            if hi - lo > 5 and bx0 >= ax1 - 0.1:
+                if not any(c is not a and c is not b and c["bbox"][0] >= ax1 - 0.1 and c["bbox"][2] <= bx0 + 0.1
+                           and min(c["bbox"][3], hi) - max(c["bbox"][1], lo) > 0 for c in parts):
+                    out.append(("h", ax1, bx0, (lo + hi) / 2))
+            lo, hi = max(ax0, bx0), min(ax1, bx1)
+            if hi - lo > 5 and by0 >= ay1 - 0.1:
+                out.append(("v", ay1, by0, (lo + hi) / 2))
+    return out
+
+
+def _panel_page(num, total, pid, d, m, strips):
+    pg = Page()
+    JOINT = m.JOINT * IN
+    ENDT = (m.LEN_ADD / 2) * IN
+    L, Wb, T = d["blank"]
+    st = strips[pid]
+    n = len(st)
+    glued = sum(w * IN for _, _, w in st) - JOINT * (n - 1)
+    tot_w, tot_h = L + 2 * ENDT, max(glued, Wb)
+    aw, ah = PAGE_W - 20 - 34 - 22, PAGE_H - 52 - 22 - 22
+    k = _fit(tot_w, tot_h, aw, ah)
+    ox = 10 + 34 + (aw - tot_w / k) / 2
+    oy = 24 + (ah - tot_h / k) / 2
+
+    def P(x, y):
+        return ox + x / k, oy + y / k
+
+    pg.t(10, 12, "%d. %s %s" % (num, pid, d["title"]), 4)
+    pg.t(10, 17, "Blank %s x %s x %g mm. Glued from %d strips, %s wide after jointing; crosscut pieces %g in long." % (
+        _mi(L), _mi(Wb), T, n, _mi(glued), m.cutlen(pid)), 2.3, cls="small")
+    by = (glued - Wb) / 2
+    y = 0.0
+    for i, (lab, b, w) in enumerate(st):
+        ww = w * IN - (JOINT / 2 if i > 0 else 0) - (JOINT / 2 if i < n - 1 else 0)
+        x0, y0 = P(0, y)
+        pg.rect(x0, y0, tot_w / k, ww / k, "board")
+        pg.t(x0 - 1.5, y0 + ww / k / 2 - 0.4, "%s  board %s" % (lab, b), 2.0, "end")
+        pg.t(x0 - 1.5, y0 + ww / k / 2 + 2.3, "%.2f in (%.1f mm)" % (w, w * IN), 1.8, "end", "small")
+        pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="grain" marker-end="url(#ar)"/>' % (
+            x0 + 1, y0 + ww / k / 2, x0 + 7, y0 + ww / k / 2))
+        y += ww
+    bx, byy = P(ENDT, by)
+    pg.rect(bx, byy, L / k, Wb / k, "blank")
+    pg.a('<circle cx="%.2f" cy="%.2f" r="0.9" class="origin"/>' % (bx, byy + Wb / k))
+    pg.t(bx + 1.2, byy + Wb / k + 3, "X0 Y0", 2.0, cls="origin-t")
+
+    def M(x, yv):
+        return P(ENDT + x, by + Wb - yv)
+
+    def pts(poly):
+        return " ".join("%.2f,%.2f" % M(x, yv) for x, yv in poly)
+
+    for p in d["parts"]:
+        pg.a('<polygon points="%s" class="part"/>' % pts(p["outline"]))
+        for h in p["holes"]:
+            pg.a('<polygon points="%s" class="feat"/>' % pts(h))
+        for f in p["features"]:
+            dd = " ".join("M" + pts(w).replace(" ", " L") + " Z" for w in f)
+            pg.a('<path d="%s" class="feat" fill-rule="evenodd"/>' % dd)
+        for tx, ty in p["tabs"]:
+            cx, cy = M(tx, ty)
+            pg.a('<circle cx="%.2f" cy="%.2f" r="0.7" class="tab"/>' % (cx, cy))
+        x0, y0, x1, y1 = p["bbox"]
+        cx, cy = M((x0 + x1) / 2, (y0 + y1) / 2)
+        pg.t(cx, cy - 0.5, p["name"], 2.6, "middle", "plbl")
+        pg.t(cx, cy + 2.6, "%.0f x %.0f mm (%.2f x %.2f in)" % (x1 - x0, y1 - y0, (x1 - x0) / IN, (y1 - y0) / IN), 1.9, "middle", "plbl")
+        pg.t(cx, cy + 5.2, "at X %.1f, Y %.1f" % (x0, y0), 1.7, "middle", "small")
+    for kind, a, b, c in _gaps(d["parts"]):
+        if kind == "h":
+            (xa, yc), (xb, _) = M(a, c), M(b, c)
+            pg.hdim(xa, xb, yc, "%.1f mm" % (b - a), 1.8)
+            pg.t((xa + xb) / 2, yc + 2.4, "%.2f in" % ((b - a) / IN), 1.8, "middle")
+        else:
+            (xc, ya), (_, yb) = M(c, a), M(c, b)
+            pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="dim" marker-start="url(#da)" marker-end="url(#da)"/>' % (xc, yb, xc, ya))
+            pg.t(xc + 1.2, (ya + yb) / 2 + 0.7, "%.1f mm (%.2f in)" % (b - a, (b - a) / IN), 1.8)
+    # blank size
+    pg.hdim(bx, bx + L / k, P(0, 0)[1] - 3, "blank " + _mi(L), 2.0)
+    xr = P(tot_w, 0)[0] + 5
+    pg.vdim(xr, byy, byy + Wb / k, "blank " + _mi(Wb), 2.0)
+    pg.vdim(xr + 7, P(0, 0)[1], P(0, glued)[1], "glued " + _mi(glued), 2.0)
+    note = ["Edge gaps 12 mm (BackTop: 10 mm front and back). Between parts: 49.4 mm = 1 in + 2 tab widths;",
+            "Top above Shelf 38.1 mm. Every gap leaves at least 1 in of solid wood between the cutter paths.",
+            "Trim the glue-up square to the blank size before it goes on the CNC. Legend on page 1."]
+    thick = "%g mm (%.3f in)" % (T, T / IN) + (" - plane a 12 mm glue-up down" if T < 12 else "")
+    _title_block(pg, num, total, "%s - %s" % (pid, d["title"]), d["job"], thick, k, _nc_files(d["job"]), note)
+    return pg, k
+
+
+def _p4_page(num, total, m):
+    pg = Page()
+    L4 = 338.0
+    cut = m.cutlen("P4") * IN
+    pieces = [("B full width", m.usable("B") * IN), ("B half (from the P1b piece)", m.halves("B") * IN)]
+    tot_h = sum(w for _, w in pieces) + 20
+    aw, ah = PAGE_W - 20 - 50, PAGE_H - 52 - 22 - 22
+    k = _fit(cut, tot_h, aw, ah)
+    ox, oy = 10 + 42 + (aw - cut / k) / 2, 30.0
+    pg.t(10, 12, "%d. P4 Slats and tongues - two %g in pieces of board B, planed to 12 mm, NOT glued" % (num, m.cutlen("P4")), 4)
+    pg.t(10, 17, "Rip on the table saw: 20 strips 338 x 9 mm (plane to 8 mm -> 18 slats 338 x 12 x 8 + 2 spare); "
+                 "3 strips 338 x 6 mm -> 36 tongues 20 x 8 x 6 (+6 spare).", 2.3, cls="small")
+    y = oy
+    tops = []
+    for b, w in pieces:
+        pg.rect(ox, y, cut / k, w / k, "board")
+        pg.t(ox - 1.5, y + w / k / 2, b, 2.0, "end")
+        pg.t(ox - 1.5, y + w / k / 2 + 2.6, "%.2f in (%.1f mm)" % (w / IN, w), 1.8, "end", "small")
+        tops.append(y)
+        y += (w + 20) / k
+    kerf = m.KERF * IN
+    piece, used = 0, 0.0
+    rips = [("slat", 9.0)] * 20 + [("tongue", 6.0)] * 3
+    for kind, w in rips:
+        if used + w > pieces[piece][1]:
+            piece += 1
+            used = 0.0
+        y0 = tops[piece] + used / k
+        pg.rect(ox + (cut - L4) / 2 / k, y0, L4 / k, w / k, "rip" if kind == "slat" else "rip2")
+        used += w + kerf
+    pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="grain" marker-end="url(#ar)"/>' % (
+        ox + cut / k - 20, oy - 2, ox + cut / k - 8, oy - 2))
+    pg.hdim(ox, ox + cut / k, oy - 5, "piece %g in (%.0f mm)" % (m.cutlen("P4"), cut), 2.0)
+    pg.hdim(ox + (cut - L4) / 2 / k, ox + (cut + L4) / 2 / k, y + 2, "strips " + _mi(L4), 2.0)
+    _title_block(pg, num, total, "P4 - Slats and tongue strips (table saw)", None, "12 mm (0.472 in), planed board B", k, [],
+                 ["Rip widths: slats 9 mm, tongues 6 mm, 1/8 in kerf. Slat strips are planed from 9 to 8 mm;",
+                  "the 12 mm board thickness is the slat width. Tongues are crosscut at 20 mm. Legend on page 1."])
+    return pg, k
+
+
+def _browser():
+    for c in (os.path.expandvars(r"%LOCALAPPDATA%\BraveSoftware\Brave-Browser\Application\brave.exe"),
+              r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+              r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+              r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"):
+        if os.path.exists(c):
+            return c
+    return None
+
+
+def pdf(data):
+    """Writes panels_layout.pdf: page 1 the boards, then one page per panel (US Letter landscape)."""
+    import subprocess
+    import tempfile
+    m, strips = boards()
+    total = 7
+    pages = [_boards_page(m, total)]
+    for i, pid in enumerate(("P1a", "P1b", "P2a", "P2b", "P3")):
+        pages.append(_panel_page(i + 2, total, pid, data[pid], m, strips))
+    pages.append(_p4_page(7, total, m))
+    html = ('<!doctype html><html><head><meta charset="utf-8"><style>@page{size:11in 8.5in;margin:0}'
+            'body{margin:0}svg{display:block;page-break-after:always}svg:last-child{page-break-after:auto}%s</style>'
+            '</head><body>%s</body></html>') % (PAGE_CSS, "\n".join(p.svg() for p, _ in pages))
+    tmp = os.path.join(tempfile.gettempdir(), "panels_layout_pages.html")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(html)
+    exe = _browser()
+    if exe is None:
+        raise RuntimeError("no Edge/Chrome/Brave found to print the PDF; open %s and print it" % tmp)
+    if os.path.exists(PDF):
+        os.remove(PDF)
+    subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer", "--print-to-pdf=" + PDF,
+                    "file:///" + tmp.replace("\\", "/")], check=True, capture_output=True, timeout=120)
+    import time
+    for _ in range(60):                 # Edge can hand the job to a running instance and return early
+        if os.path.exists(PDF) and os.path.getsize(PDF) > 0:
+            break
+        time.sleep(0.5)
+    return PDF, [k for _, k in pages]
+
+
 def run():
     try:
         import FreeCAD  # noqa: F401
@@ -270,7 +620,9 @@ def run():
     except ImportError:
         with open(JSON) as f:
             data = json.load(f)
-    return draw(data)
+    out = draw(data)
+    print(pdf(data))
+    return out
 
 
 if __name__ == "__main__" or __name__ == "__builtin__" or "FreeCAD" in globals():
