@@ -67,7 +67,7 @@ python cutlist_ash.py                                             # 4. cut list 
 ```
 
 ```python
-exec(open(r"D:\projects\breadbox\panels_layout.py").read())       # 5. panel layout (in FreeCAD)
+exec(open(r"D:\projects\breadbox\panels_layout.py").read())       # 5. panel layout SVG + PDF (in FreeCAD)
 ```
 
 If the CAM rebuild stops with "label ... is taken", save, close and reopen the CAM document, then
