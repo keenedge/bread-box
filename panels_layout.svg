@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100mm" height="2268mm" viewBox="0 0 1100 2268">
+<style>
+  .blank{fill:none;stroke:#000;stroke-width:1.6}
+  .board{fill:#f6ead2;stroke:#8a6d3b;stroke-width:0.6;stroke-dasharray:6 3}
+  .part{fill:#fff;fill-opacity:0.85;stroke:#1f5fbf;stroke-width:0.8}
+  .feat{fill:#cfe0f7;stroke:#1f5fbf;stroke-width:0.35;stroke-dasharray:1 1.2}
+  .rip{fill:#fff7e6;stroke:#b24a00;stroke-width:0.25}
+  .rip2{fill:#fde3d0;stroke:#b24a00;stroke-width:0.25;stroke-dasharray:2 1}
+  .tab{fill:#d62728;stroke:none}
+  .origin{fill:#d62728;stroke:none}
+  .grain{stroke:#8a6d3b;stroke-width:0.6}
+  text{font-family:Arial,Helvetica,sans-serif;fill:#222}
+  .small{fill:#777}.plbl{fill:#1f3f7f}
+</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a6d3b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="20.0" y="16.0" font-size="9" text-anchor="start" class="lbl">Bread box - glued panels, board strips and CNC parts (12 mm ash, 1/4 in bit)</text>
+<text x="20.0" y="27.0" font-size="5" text-anchor="start" class="lbl">Drawn 1:1 in mm (inch values in labels). X0 Y0 = front-left corner of each blank. Grain runs along X (left-right).</text>
+<text x="40.0" y="52.0" font-size="7" text-anchor="start" class="lbl">P1a Box sides - blank 624 x 224 x 12 mm (24.57 x 8.82 x 0.472 in), job J12_BoxSides</text>
+<rect x="40.0" y="62.0" width="674.8" height="90.5" class="board"/>
+<text x="37.0" y="109.2" font-size="5" text-anchor="end" class="lbl">A 3.69in</text>
+<text x="717.8" y="109.2" font-size="4" text-anchor="start" class="small">P1a-1</text>
+<line x1="43.0" y1="107.2" x2="61.0" y2="107.2" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="152.5" width="674.8" height="108.0" class="board"/>
+<text x="37.0" y="208.5" font-size="5" text-anchor="end" class="lbl">C 4.50in</text>
+<text x="717.8" y="208.5" font-size="4" text-anchor="start" class="small">P1a-2</text>
+<line x1="43.0" y1="206.5" x2="61.0" y2="206.5" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="260.4" width="674.8" height="90.5" class="board"/>
+<text x="37.0" y="307.7" font-size="5" text-anchor="end" class="lbl">A 3.69in</text>
+<text x="717.8" y="307.7" font-size="4" text-anchor="start" class="small">P1a-3</text>
+<line x1="43.0" y1="305.7" x2="61.0" y2="305.7" class="grain" marker-end="url(#ar)"/>
+<rect x="65.4" y="94.5" width="624.0" height="224.0" class="blank"/>
+<circle cx="65.4" cy="318.5" r="2.5" class="origin"/>
+<text x="68.4" y="326.5" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
+<polygon points="271.40,106.46 77.40,106.46 77.40,306.46 371.40,306.46 371.40,206.46 371.04,197.94 369.95,189.49 368.15,181.15 365.64,173.01 362.45,165.10 358.59,157.50 354.10,150.25 349.02,143.41 343.36,137.02 337.19,131.15 330.53,125.82 323.45,121.07 315.99,116.95 308.20,113.48 300.15,110.68 291.89,108.58 283.47,107.19 277.45,106.64 271.40,106.46" class="part"/>
+<path d="M371.40,306.46 L371.40,206.46 L364.80,206.46 L364.80,306.46 L371.40,306.46 Z" class="feat" fill-rule="evenodd"/>
+<path d="M167.40,303.96 L179.40,303.96 L179.40,131.86 L167.40,131.86 L167.40,303.96 Z" class="feat" fill-rule="evenodd"/>
+<path d="M179.40,120.96 L271.40,120.96 L279.68,121.36 L287.48,122.49 L295.15,124.32 L302.61,126.86 L309.81,130.07 L316.68,133.94 L323.17,138.41 L326.21,140.84 L330.43,144.83 L334.11,149.33 L337.21,154.24 L339.67,159.51 L341.46,165.04 L342.54,170.75 L342.90,176.53 L342.90,265.46 L342.54,268.57 L341.47,271.50 L339.76,274.12 L337.49,276.27 L334.78,277.84 L331.79,278.75 L329.40,278.96 L183.40,278.96 L183.40,285.96 L329.40,285.96 L333.24,285.60 L336.94,284.52 L340.38,282.77 L343.42,280.41 L345.98,277.52 L347.94,274.20 L349.25,270.58 L349.90,265.46 L349.90,176.53 L349.54,170.30 L348.45,164.16 L346.66,158.19 L344.19,152.47 L341.06,147.07 L337.33,142.08 L333.05,137.55 L330.69,135.46 L324.17,130.49 L317.24,126.12 L309.95,122.37 L302.35,119.29 L294.51,116.89 L286.48,115.20 L278.34,114.22 L271.40,113.96 L179.40,113.96 L179.40,120.96 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="322.4" cy="309.9" r="2" class="tab"/>
+<circle cx="224.4" cy="309.9" r="2" class="tab"/>
+<circle cx="126.4" cy="309.9" r="2" class="tab"/>
+<circle cx="73.9" cy="206.5" r="2" class="tab"/>
+<circle cx="125.9" cy="103.0" r="2" class="tab"/>
+<circle cx="222.9" cy="103.0" r="2" class="tab"/>
+<circle cx="311.0" cy="110.9" r="2" class="tab"/>
+<circle cx="374.9" cy="256.5" r="2" class="tab"/>
+<text x="224.4" y="208.5" font-size="6" text-anchor="middle" class="plbl">SideLeft  294 x 200</text>
+<polygon points="677.40,106.46 383.40,106.46 383.40,306.46 577.40,306.46 585.92,306.10 594.37,305.01 602.71,303.21 610.85,300.70 618.76,297.51 626.36,293.65 633.61,289.16 640.45,284.08 646.84,278.42 652.71,272.25 658.04,265.59 662.79,258.51 666.91,251.05 670.38,243.26 673.18,235.21 675.28,226.95 676.67,218.53 677.34,210.03 677.40,206.46 677.40,106.46" class="part"/>
+<path d="M677.40,206.46 L677.40,106.46 L670.80,106.46 L670.80,206.46 L677.40,206.46 Z" class="feat" fill-rule="evenodd"/>
+<path d="M577.40,291.96 L485.40,291.96 L485.40,297.21 L485.40,298.96 L577.40,298.96 L585.59,298.60 L593.72,297.51 L601.72,295.71 L609.52,293.20 L617.08,290.02 L624.32,286.17 L631.20,281.71 L636.69,277.46 L641.24,273.19 L645.26,268.42 L648.69,263.22 L651.50,257.65 L653.64,251.79 L655.08,245.73 L655.81,239.54 L655.90,236.39 L655.90,147.46 L655.54,143.62 L654.46,139.92 L652.71,136.48 L650.35,133.44 L647.46,130.88 L644.14,128.92 L640.52,127.61 L635.40,126.96 L489.40,126.96 L489.40,133.96 L635.40,133.96 L638.51,134.32 L641.44,135.39 L644.06,137.10 L646.21,139.37 L647.78,142.08 L648.69,145.07 L648.90,147.46 L648.90,236.39 L648.54,242.19 L647.45,247.90 L645.67,253.43 L643.20,258.70 L640.10,263.61 L636.41,268.10 L632.21,272.08 L625.93,276.85 L619.24,281.02 L612.20,284.56 L604.86,287.43 L597.28,289.62 L589.54,291.09 L581.69,291.85 L577.40,291.96 Z" class="feat" fill-rule="evenodd"/>
+<path d="M485.40,108.96 L473.40,108.96 L473.40,281.06 L485.40,281.06 L485.40,108.96 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="432.4" cy="103.0" r="2" class="tab"/>
+<circle cx="530.4" cy="103.0" r="2" class="tab"/>
+<circle cx="628.4" cy="103.0" r="2" class="tab"/>
+<circle cx="680.9" cy="156.5" r="2" class="tab"/>
+<circle cx="650.6" cy="279.6" r="2" class="tab"/>
+<circle cx="528.9" cy="309.9" r="2" class="tab"/>
+<circle cx="431.9" cy="309.9" r="2" class="tab"/>
+<circle cx="379.9" cy="206.5" r="2" class="tab"/>
+<text x="530.4" y="208.5" font-size="6" text-anchor="middle" class="plbl">SideRight  294 x 200</text>
+<text x="65.4" y="334.5" font-size="5" text-anchor="start" class="lbl">Glued width 289 mm (11.38 in) from 3 strips; blank 624 x 224 mm. Cut pieces 27 in long.</text>
+<text x="40.0" y="392.9" font-size="7" text-anchor="start" class="lbl">P1b Box back, shelf and top - blank 665 x 354 x 12 mm (26.20 x 13.94 x 0.472 in), job J12_BoxBackTop</text>
+<rect x="40.0" y="402.9" width="716.2" height="90.5" class="board"/>
+<text x="37.0" y="450.2" font-size="5" text-anchor="end" class="lbl">A 3.69in</text>
+<text x="759.2" y="450.2" font-size="4" text-anchor="start" class="small">P1b-1</text>
+<line x1="43.0" y1="448.2" x2="61.0" y2="448.2" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="493.4" width="716.2" height="87.3" class="board"/>
+<text x="37.0" y="539.1" font-size="5" text-anchor="end" class="lbl">B 3.69in</text>
+<text x="759.2" y="539.1" font-size="4" text-anchor="start" class="small">P1b-2</text>
+<line x1="43.0" y1="537.1" x2="61.0" y2="537.1" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="580.7" width="716.2" height="98.6" class="board"/>
+<text x="37.0" y="632.0" font-size="5" text-anchor="end" class="lbl">C 4.13in</text>
+<text x="759.2" y="632.0" font-size="4" text-anchor="start" class="small">P1b-3 (rip to 4.13")</text>
+<line x1="43.0" y1="630.0" x2="61.0" y2="630.0" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="679.3" width="716.2" height="90.5" class="board"/>
+<text x="37.0" y="726.5" font-size="5" text-anchor="end" class="lbl">A 3.69in</text>
+<text x="759.2" y="726.5" font-size="4" text-anchor="start" class="small">P1b-4</text>
+<line x1="43.0" y1="724.5" x2="61.0" y2="724.5" class="grain" marker-end="url(#ar)"/>
+<rect x="65.4" y="409.3" width="665.4" height="354.0" class="blank"/>
+<circle cx="65.4" cy="763.3" r="2.5" class="origin"/>
+<text x="68.4" y="771.3" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
+<polygon points="364.80,421.34 77.40,421.34 77.40,751.34 364.80,751.34 364.80,421.34" class="part"/>
+<path d="M179.40,751.34 L179.40,421.34 L167.40,421.34 L167.40,751.34 L179.40,751.34 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="368.3" cy="476.3" r="2" class="tab"/>
+<circle cx="368.3" cy="586.3" r="2" class="tab"/>
+<circle cx="368.3" cy="696.3" r="2" class="tab"/>
+<circle cx="221.1" cy="754.8" r="2" class="tab"/>
+<circle cx="73.9" cy="696.3" r="2" class="tab"/>
+<circle cx="73.9" cy="586.3" r="2" class="tab"/>
+<circle cx="73.9" cy="476.3" r="2" class="tab"/>
+<circle cx="221.1" cy="417.9" r="2" class="tab"/>
+<text x="221.1" y="588.3" font-size="6" text-anchor="middle" class="plbl">Back  287 x 330</text>
+<polygon points="382.80,719.44 382.80,751.34 712.80,751.34 712.80,719.44 718.80,719.44 718.80,557.34 376.80,557.34 376.80,719.44 382.80,719.44" class="part"/>
+<circle cx="433.8" cy="553.9" r="2" class="tab"/>
+<circle cx="547.8" cy="553.9" r="2" class="tab"/>
+<circle cx="661.8" cy="553.9" r="2" class="tab"/>
+<circle cx="722.3" cy="638.4" r="2" class="tab"/>
+<circle cx="657.8" cy="754.8" r="2" class="tab"/>
+<circle cx="547.8" cy="754.8" r="2" class="tab"/>
+<circle cx="437.8" cy="754.8" r="2" class="tab"/>
+<circle cx="373.3" cy="638.4" r="2" class="tab"/>
+<text x="547.8" y="656.3" font-size="6" text-anchor="middle" class="plbl">Shelf  342 x 194</text>
+<polygon points="718.80,445.34 376.80,445.34 376.80,545.34 718.80,545.34 718.80,445.34" class="part"/>
+<path d="M382.80,445.34 L376.80,445.34 L376.80,545.34 L718.80,545.34 L718.80,445.34 L712.80,445.34 L712.80,533.34 L382.80,533.34 L382.80,445.34 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="676.0" cy="548.8" r="2" class="tab"/>
+<circle cx="590.5" cy="548.8" r="2" class="tab"/>
+<circle cx="505.0" cy="548.8" r="2" class="tab"/>
+<circle cx="419.5" cy="548.8" r="2" class="tab"/>
+<circle cx="419.5" cy="441.9" r="2" class="tab"/>
+<circle cx="505.0" cy="441.9" r="2" class="tab"/>
+<circle cx="590.5" cy="441.9" r="2" class="tab"/>
+<circle cx="676.0" cy="441.9" r="2" class="tab"/>
+<text x="547.8" y="497.3" font-size="6" text-anchor="middle" class="plbl">Top  342 x 100</text>
+<text x="65.4" y="779.3" font-size="5" text-anchor="start" class="lbl">Glued width 367 mm (14.44 in) from 4 strips; blank 665 x 354 mm. Cut pieces 28 in long.</text>
+<text x="40.0" y="811.8" font-size="7" text-anchor="start" class="lbl">P2a Drawer - blank 536 x 212 x 12 mm (21.10 x 8.35 x 0.472 in), job J12_Drawer</text>
+<rect x="40.0" y="821.8" width="586.8" height="90.5" class="board"/>
+<text x="37.0" y="869.0" font-size="5" text-anchor="end" class="lbl">B 3.69in</text>
+<text x="629.8" y="869.0" font-size="4" text-anchor="start" class="small">P2a-1</text>
+<line x1="43.0" y1="867.0" x2="61.0" y2="867.0" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="912.3" width="586.8" height="108.0" class="board"/>
+<text x="37.0" y="968.2" font-size="5" text-anchor="end" class="lbl">C 4.50in</text>
+<text x="629.8" y="968.2" font-size="4" text-anchor="start" class="small">P2a-2</text>
+<line x1="43.0" y1="966.2" x2="61.0" y2="966.2" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="1020.2" width="586.8" height="90.5" class="board"/>
+<text x="37.0" y="1067.4" font-size="5" text-anchor="end" class="lbl">B 3.69in</text>
+<text x="629.8" y="1067.4" font-size="4" text-anchor="start" class="small">P2a-3</text>
+<line x1="43.0" y1="1065.4" x2="61.0" y2="1065.4" class="grain" marker-end="url(#ar)"/>
+<rect x="65.4" y="860.2" width="536.0" height="212.0" class="blank"/>
+<circle cx="65.4" cy="1072.2" r="2.5" class="origin"/>
+<text x="68.4" y="1080.2" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
+<polygon points="403.40,972.23 77.40,972.23 77.40,1060.23 403.40,1060.23 403.40,972.23" class="part"/>
+<path d="M400.40,1060.23 L400.40,972.23 L388.40,972.23 L388.40,978.23 L92.40,978.23 L92.40,972.23 L80.40,972.23 L80.40,1060.23 L400.40,1060.23 Z M388.40,1048.23 L92.40,1048.23 L92.40,984.83 L388.40,984.83 L388.40,1048.23 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="362.6" cy="1063.7" r="2" class="tab"/>
+<circle cx="281.1" cy="1063.7" r="2" class="tab"/>
+<circle cx="199.7" cy="1063.7" r="2" class="tab"/>
+<circle cx="118.2" cy="1063.7" r="2" class="tab"/>
+<circle cx="118.2" cy="968.7" r="2" class="tab"/>
+<circle cx="199.7" cy="968.7" r="2" class="tab"/>
+<circle cx="281.1" cy="968.7" r="2" class="tab"/>
+<circle cx="362.6" cy="968.7" r="2" class="tab"/>
+<text x="240.4" y="1018.2" font-size="6" text-anchor="middle" class="plbl">DrawerFront  326 x 88</text>
+<polygon points="77.40,872.23 77.40,960.23 385.40,960.23 385.40,872.23 77.40,872.23" class="part"/>
+<path d="M385.40,947.63 L77.40,947.63 L77.40,954.23 L385.40,954.23 L385.40,947.63 Z" class="feat" fill-rule="evenodd"/>
+<path d="M382.40,872.23 L80.40,872.23 L80.40,884.23 L382.40,884.23 L382.40,872.23 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="346.9" cy="963.7" r="2" class="tab"/>
+<circle cx="269.9" cy="963.7" r="2" class="tab"/>
+<circle cx="192.9" cy="963.7" r="2" class="tab"/>
+<circle cx="115.9" cy="963.7" r="2" class="tab"/>
+<circle cx="115.9" cy="868.7" r="2" class="tab"/>
+<circle cx="192.9" cy="868.7" r="2" class="tab"/>
+<circle cx="269.9" cy="868.7" r="2" class="tab"/>
+<circle cx="346.9" cy="868.7" r="2" class="tab"/>
+<text x="231.4" y="918.2" font-size="6" text-anchor="middle" class="plbl">DrawerBack  308 x 88</text>
+<polygon points="415.40,972.23 415.40,1060.23 589.40,1060.23 589.40,972.23 415.40,972.23" class="part"/>
+<path d="M571.40,1047.63 L415.40,1047.63 L415.40,1054.23 L571.40,1054.23 L571.40,1060.23 L583.40,1060.23 L583.40,972.23 L418.40,972.23 L418.40,984.23 L571.40,984.23 L571.40,1047.63 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="560.4" cy="1063.7" r="2" class="tab"/>
+<circle cx="502.4" cy="1063.7" r="2" class="tab"/>
+<circle cx="444.4" cy="1063.7" r="2" class="tab"/>
+<circle cx="411.9" cy="1016.2" r="2" class="tab"/>
+<circle cx="444.4" cy="968.7" r="2" class="tab"/>
+<circle cx="502.4" cy="968.7" r="2" class="tab"/>
+<circle cx="560.4" cy="968.7" r="2" class="tab"/>
+<circle cx="592.9" cy="1016.2" r="2" class="tab"/>
+<text x="502.4" y="1018.2" font-size="6" text-anchor="middle" class="plbl">DrawerSideL  174 x 88</text>
+<polygon points="589.40,960.23 589.40,872.23 415.40,872.23 415.40,960.23 589.40,960.23" class="part"/>
+<path d="M418.40,960.23 L583.40,960.23 L583.40,872.23 L571.40,872.23 L571.40,878.23 L415.40,878.23 L415.40,884.83 L571.40,884.83 L571.40,948.23 L418.40,948.23 L418.40,960.23 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="560.4" cy="963.7" r="2" class="tab"/>
+<circle cx="502.4" cy="963.7" r="2" class="tab"/>
+<circle cx="444.4" cy="963.7" r="2" class="tab"/>
+<circle cx="411.9" cy="916.2" r="2" class="tab"/>
+<circle cx="444.4" cy="868.7" r="2" class="tab"/>
+<circle cx="502.4" cy="868.7" r="2" class="tab"/>
+<circle cx="560.4" cy="868.7" r="2" class="tab"/>
+<circle cx="592.9" cy="916.2" r="2" class="tab"/>
+<text x="502.4" y="918.2" font-size="6" text-anchor="middle" class="plbl">DrawerSideR  174 x 88</text>
+<text x="65.4" y="1088.2" font-size="5" text-anchor="start" class="lbl">Glued width 289 mm (11.38 in) from 3 strips; blank 536 x 212 mm. Cut pieces 23 in long.</text>
+<text x="40.0" y="1152.7" font-size="7" text-anchor="start" class="lbl">P2b Slicing board - blank 179 x 325 x 12 mm (7.05 x 12.80 x 0.472 in), job J12_SlicingBoard</text>
+<rect x="40.0" y="1162.7" width="229.8" height="90.5" class="board"/>
+<text x="37.0" y="1209.9" font-size="5" text-anchor="end" class="lbl">A 3.69in</text>
+<text x="272.8" y="1209.9" font-size="4" text-anchor="start" class="small">P2b-1</text>
+<line x1="43.0" y1="1207.9" x2="61.0" y2="1207.9" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="1253.2" width="229.8" height="87.3" class="board"/>
+<text x="37.0" y="1298.8" font-size="5" text-anchor="end" class="lbl">B 3.69in</text>
+<text x="272.8" y="1298.8" font-size="4" text-anchor="start" class="small">P2b-2</text>
+<line x1="43.0" y1="1296.8" x2="61.0" y2="1296.8" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="1340.5" width="229.8" height="87.3" class="board"/>
+<text x="37.0" y="1386.1" font-size="5" text-anchor="end" class="lbl">A 3.69in</text>
+<text x="272.8" y="1386.1" font-size="4" text-anchor="start" class="small">P2b-3</text>
+<line x1="43.0" y1="1384.1" x2="61.0" y2="1384.1" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="1427.8" width="229.8" height="90.5" class="board"/>
+<text x="37.0" y="1475.0" font-size="5" text-anchor="end" class="lbl">B 3.69in</text>
+<text x="272.8" y="1475.0" font-size="4" text-anchor="start" class="small">P2b-4</text>
+<line x1="43.0" y1="1473.0" x2="61.0" y2="1473.0" class="grain" marker-end="url(#ar)"/>
+<rect x="65.4" y="1178.0" width="179.0" height="325.0" class="blank"/>
+<circle cx="65.4" cy="1503.0" r="2.5" class="origin"/>
+<text x="68.4" y="1511.0" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
+<polygon points="82.40,1192.48 81.11,1192.83 80.19,1193.80 79.89,1194.93 79.89,1194.99 79.89,1485.99 80.24,1487.28 81.21,1488.20 82.34,1488.50 82.40,1488.50 227.40,1488.50 228.69,1488.15 229.61,1487.18 229.91,1486.05 229.91,1485.99 229.91,1194.99 229.56,1193.70 228.59,1192.78 227.46,1192.48 227.40,1192.48 82.40,1192.48" class="part"/>
+<polygon points="217.40,1353.79 92.40,1353.79 92.40,1348.84 92.40,1347.19 217.40,1347.19 217.40,1353.79" class="feat"/>
+<polygon points="217.40,1473.79 92.40,1473.79 92.40,1468.84 92.40,1467.19 217.40,1467.19 217.40,1473.79" class="feat"/>
+<polygon points="217.40,1453.79 92.40,1453.79 92.40,1448.84 92.40,1447.19 217.40,1447.19 217.40,1453.79" class="feat"/>
+<polygon points="217.40,1433.79 92.40,1433.79 92.40,1428.84 92.40,1427.19 217.40,1427.19 217.40,1433.79" class="feat"/>
+<polygon points="217.40,1413.79 92.40,1413.79 92.40,1408.84 92.40,1407.19 217.40,1407.19 217.40,1413.79" class="feat"/>
+<polygon points="217.40,1393.79 92.40,1393.79 92.40,1388.84 92.40,1387.19 217.40,1387.19 217.40,1393.79" class="feat"/>
+<polygon points="217.40,1373.79 92.40,1373.79 92.40,1368.84 92.40,1367.19 217.40,1367.19 217.40,1373.79" class="feat"/>
+<polygon points="217.40,1333.79 92.40,1333.79 92.40,1328.84 92.40,1327.19 217.40,1327.19 217.40,1333.79" class="feat"/>
+<polygon points="217.40,1313.79 92.40,1313.79 92.40,1308.84 92.40,1307.19 217.40,1307.19 217.40,1313.79" class="feat"/>
+<polygon points="217.40,1293.79 92.40,1293.79 92.40,1288.84 92.40,1287.19 217.40,1287.19 217.40,1293.79" class="feat"/>
+<polygon points="217.40,1273.79 92.40,1273.79 92.40,1268.84 92.40,1267.19 217.40,1267.19 217.40,1273.79" class="feat"/>
+<polygon points="217.40,1253.79 92.40,1253.79 92.40,1248.84 92.40,1247.19 217.40,1247.19 217.40,1253.79" class="feat"/>
+<polygon points="217.40,1233.79 92.40,1233.79 92.40,1228.84 92.40,1227.19 217.40,1227.19 217.40,1233.79" class="feat"/>
+<polygon points="217.40,1213.79 92.40,1213.79 92.40,1208.84 92.40,1207.19 217.40,1207.19 217.40,1213.79" class="feat"/>
+<path d="M92.40,1473.79 L217.40,1473.79 L217.40,1467.19 L92.40,1467.19 L92.40,1473.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1453.79 L217.40,1453.79 L217.40,1447.19 L92.40,1447.19 L92.40,1453.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1433.79 L217.40,1433.79 L217.40,1427.19 L92.40,1427.19 L92.40,1433.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1413.79 L217.40,1413.79 L217.40,1407.19 L92.40,1407.19 L92.40,1413.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1393.79 L217.40,1393.79 L217.40,1387.19 L92.40,1387.19 L92.40,1393.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1373.79 L217.40,1373.79 L217.40,1367.19 L92.40,1367.19 L92.40,1373.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1353.79 L217.40,1353.79 L217.40,1347.19 L92.40,1347.19 L92.40,1353.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1293.79 L217.40,1293.79 L217.40,1287.19 L92.40,1287.19 L92.40,1293.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1273.79 L217.40,1273.79 L217.40,1267.19 L92.40,1267.19 L92.40,1273.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1253.79 L217.40,1253.79 L217.40,1247.19 L92.40,1247.19 L92.40,1253.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1233.79 L217.40,1233.79 L217.40,1227.19 L92.40,1227.19 L92.40,1233.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1213.79 L217.40,1213.79 L217.40,1207.19 L92.40,1207.19 L92.40,1213.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1333.79 L217.40,1333.79 L217.40,1327.19 L92.40,1327.19 L92.40,1333.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M92.40,1313.79 L217.40,1313.79 L217.40,1307.19 L92.40,1307.19 L92.40,1313.79 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="235.9" cy="1243.5" r="2" class="tab"/>
+<circle cx="235.9" cy="1340.5" r="2" class="tab"/>
+<circle cx="235.9" cy="1437.5" r="2" class="tab"/>
+<circle cx="154.9" cy="1494.5" r="2" class="tab"/>
+<circle cx="73.9" cy="1437.5" r="2" class="tab"/>
+<circle cx="73.9" cy="1340.5" r="2" class="tab"/>
+<circle cx="73.9" cy="1243.5" r="2" class="tab"/>
+<circle cx="154.9" cy="1186.5" r="2" class="tab"/>
+<text x="154.9" y="1342.5" font-size="6" text-anchor="middle" class="plbl">SlicingBoard  155 x 301</text>
+<text x="65.4" y="1519.0" font-size="5" text-anchor="start" class="lbl">Glued width 356 mm (14.00 in) from 4 strips; blank 179 x 325 mm. Cut pieces 9 in long.</text>
+<text x="40.0" y="1560.3" font-size="7" text-anchor="start" class="lbl">P3 Drawer bottom - blank 332 x 186 x 6.35 mm (13.07 x 7.32 x 0.250 in), job J6_DrawerBottom</text>
+<rect x="40.0" y="1570.3" width="382.8" height="90.5" class="board"/>
+<text x="37.0" y="1617.5" font-size="5" text-anchor="end" class="lbl">A 3.69in</text>
+<text x="425.8" y="1617.5" font-size="4" text-anchor="start" class="small">P3-1</text>
+<line x1="43.0" y1="1615.5" x2="61.0" y2="1615.5" class="grain" marker-end="url(#ar)"/>
+<rect x="40.0" y="1660.8" width="382.8" height="111.1" class="board"/>
+<text x="37.0" y="1718.3" font-size="5" text-anchor="end" class="lbl">C 4.50in</text>
+<text x="425.8" y="1718.3" font-size="4" text-anchor="start" class="small">P3-2</text>
+<line x1="43.0" y1="1716.3" x2="61.0" y2="1716.3" class="grain" marker-end="url(#ar)"/>
+<rect x="65.4" y="1578.1" width="332.0" height="186.0" class="blank"/>
+<circle cx="65.4" cy="1764.1" r="2.5" class="origin"/>
+<text x="68.4" y="1772.1" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
+<polygon points="77.40,1590.10 77.40,1752.10 385.40,1752.10 385.40,1590.10 77.40,1590.10" class="part"/>
+<circle cx="334.1" cy="1755.6" r="2" class="tab"/>
+<circle cx="231.4" cy="1755.6" r="2" class="tab"/>
+<circle cx="128.7" cy="1755.6" r="2" class="tab"/>
+<circle cx="73.9" cy="1671.1" r="2" class="tab"/>
+<circle cx="128.7" cy="1586.6" r="2" class="tab"/>
+<circle cx="231.4" cy="1586.6" r="2" class="tab"/>
+<circle cx="334.1" cy="1586.6" r="2" class="tab"/>
+<circle cx="388.9" cy="1671.1" r="2" class="tab"/>
+<text x="231.4" y="1673.1" font-size="6" text-anchor="middle" class="plbl">DrawerBottom  308 x 162</text>
+<text x="65.4" y="1780.1" font-size="5" text-anchor="start" class="lbl">Glued width 202 mm (7.94 in) from 2 strips; blank 332 x 186 mm. Cut pieces 15 in long.</text>
+<text x="40.0" y="1813.9" font-size="7" text-anchor="start" class="lbl">P4 Slats and tongues - two 15 in pieces of board B planed to 12 mm, NOT glued; ripped on the table saw</text>
+<rect x="40.0" y="1823.9" width="381.0" height="190.5" class="board"/>
+<text x="425.0" y="1919.2" font-size="5" text-anchor="start" class="lbl">B 7.50in x 15in</text>
+<rect x="40.0" y="2034.4" width="381.0" height="93.7" class="board"/>
+<text x="425.0" y="2081.2" font-size="5" text-anchor="start" class="lbl">B half 3.69in x 15in</text>
+<rect x="61.5" y="1823.9" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1836.1" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1848.3" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1860.4" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1872.6" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1884.8" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1897.0" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1909.1" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1921.3" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1933.5" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1945.7" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1957.8" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1970.0" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1982.2" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="1994.4" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="2034.4" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="2046.6" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="2058.8" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="2070.9" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="2083.1" width="338.0" height="9.0" class="rip"/>
+<rect x="61.5" y="2095.3" width="338.0" height="6.0" class="rip2"/>
+<rect x="61.5" y="2104.5" width="338.0" height="6.0" class="rip2"/>
+<rect x="61.5" y="2113.6" width="338.0" height="6.0" class="rip2"/>
+<line x1="361.0" y1="1820.9" x2="391.0" y2="1820.9" class="grain" marker-end="url(#ar)"/>
+<text x="40.0" y="2140.1" font-size="5" text-anchor="start" class="lbl">20 strips 338 x 9 mm (plane to 8 -> 18 slats 338 x 12 x 8 + 2 spare); 3 strips 338 x 6 mm -> 36 tongues 20 x 8 x 6 (+6 spare). Rip lines thin.</text>
+<line x1="40" y1="2168.1" x2="80" y2="2168.1" class="blank"/>
+<text x="86.0" y="2170.1" font-size="5" text-anchor="start" class="lbl">Panel / CNC blank outline (finished size)</text>
+<line x1="40" y1="2178.1" x2="80" y2="2178.1" class="board"/>
+<text x="86.0" y="2180.1" font-size="5" text-anchor="start" class="lbl">Board strip (glue-up), label = board and width</text>
+<line x1="40" y1="2188.1" x2="80" y2="2188.1" class="part"/>
+<text x="86.0" y="2190.1" font-size="5" text-anchor="start" class="lbl">Part profile as nested in the CAM job (cut through)</text>
+<line x1="40" y1="2198.1" x2="80" y2="2198.1" class="feat"/>
+<text x="86.0" y="2200.1" font-size="5" text-anchor="start" class="lbl">Internal feature: dado, groove, rabbet, slot (pocket)</text>
+<line x1="40" y1="2208.1" x2="80" y2="2208.1" class="rip"/>
+<text x="86.0" y="2210.1" font-size="5" text-anchor="start" class="lbl">Rip line: slat strip 9 mm</text>
+<line x1="40" y1="2218.1" x2="80" y2="2218.1" class="rip2"/>
+<text x="86.0" y="2220.1" font-size="5" text-anchor="start" class="lbl">Rip line: tongue strip 6 mm</text>
+<circle cx="60" cy="2228.1" r="2" class="tab"/>
+<text x="86.0" y="2230.1" font-size="5" text-anchor="start" class="lbl">Tab, 12 mm wide x 6 mm high (3 mm on the drawer bottom); 8 per part, on the cutter path</text>
+<line x1="45.0" y1="2238.1" x2="75.0" y2="2238.1" class="grain" marker-end="url(#ar)"/>
+<text x="86.0" y="2240.1" font-size="5" text-anchor="start" class="lbl">Grain direction</text>
+<circle cx="60" cy="2248.1" r="2.5" class="origin"/>
+<text x="86.0" y="2250.1" font-size="5" text-anchor="start" class="lbl">X0 Y0 origin (front-left of the blank; the machined face is up = inside face; show face down)</text>
+</svg>

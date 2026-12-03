@@ -1,0 +1,20 @@
+# Dated copies made by hand before big changes; git history replaces them
+backups/
+cam/backup_*/
+
+# FreeCAD backup files
+*.FCBak
+*.FCStd1
+
+# Python
+__pycache__/
+*.pyc
+
+# Temp and lock files
+*.tmp
+*.bak
+~$*
+*.lock
+.~lock.*
+Thumbs.db
+desktop.ini

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="898" height="202" font-family="sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="30.0" y="50.0" width="159.2" height="59.2" fill="#f3e3c3" stroke="#8a6d3b"/>
+<text x="30.0" y="44.0" font-size="12">P1a 25.07 x 9.32 in</text>
+<rect x="31.6" y="51.6" width="156.0" height="56.0" fill="none" stroke="#6b4f23" stroke-dasharray="4 3"/>
+<text x="36.0" y="70.0" font-size="10">SideLeft, SideRight</text>
+<rect x="219.2" y="50.0" width="169.5" height="91.7" fill="#f3e3c3" stroke="#8a6d3b"/>
+<text x="219.2" y="44.0" font-size="12">P1b 26.70 x 14.44 in</text>
+<rect x="220.8" y="51.6" width="166.3" height="88.5" fill="none" stroke="#6b4f23" stroke-dasharray="4 3"/>
+<text x="225.2" y="70.0" font-size="10">Back, Shelf, Top</text>
+<rect x="418.7" y="50.0" width="137.2" height="56.2" fill="#f3e3c3" stroke="#8a6d3b"/>
+<text x="418.7" y="44.0" font-size="12">P2a 21.60 x 8.85 in</text>
+<rect x="420.3" y="51.6" width="134.0" height="53.0" fill="none" stroke="#6b4f23" stroke-dasharray="4 3"/>
+<text x="424.7" y="70.0" font-size="10">DrawerFront, DrawerBack</text>
+<text x="424.7" y="82.0" font-size="10">DrawerSideL, DrawerSideR</text>
+<rect x="585.9" y="50.0" width="47.9" height="84.4" fill="#f3e3c3" stroke="#8a6d3b"/>
+<text x="585.9" y="44.0" font-size="12">P2b 7.55 x 13.30 in</text>
+<rect x="587.5" y="51.6" width="44.8" height="81.2" fill="none" stroke="#6b4f23" stroke-dasharray="4 3"/>
+<text x="591.9" y="70.0" font-size="10"></text>
+<text x="591.9" y="82.0" font-size="10">SlicingBoard (grain along X</text>
+<text x="591.9" y="94.0" font-size="10">the short side)</text>
+<rect x="663.8" y="50.0" width="86.2" height="49.7" fill="#f3e3c3" stroke="#8a6d3b"/>
+<text x="663.8" y="44.0" font-size="12">P3 13.57 x 7.82 in</text>
+<rect x="665.4" y="51.6" width="83.0" height="46.5" fill="none" stroke="#6b4f23" stroke-dasharray="4 3"/>
+<text x="669.8" y="70.0" font-size="10">DrawerBottom</text>
+<rect x="780.0" y="50.0" width="87.7" height="70.1" fill="#f3e3c3" stroke="#8a6d3b"/>
+<text x="780.0" y="44.0" font-size="12">P4 13.81 x 11.05 in</text>
+<rect x="781.6" y="51.6" width="84.5" height="67.0" fill="none" stroke="#6b4f23" stroke-dasharray="4 3"/>
+<text x="786.0" y="70.0" font-size="10"></text>
+<text x="786.0" y="82.0" font-size="10">20 strips 338 x 9 -> slats 338 x 12 x 8 (18 + 2 spare); 3 strips 338 x 6 -> 42 tongues 20 x 8 x 6</text>
+<text x="30" y="181.7" font-size="12">Grain runs left to right in every panel. Dashed: finished blank. Scale 1:4 (mm).</text>
+</svg>

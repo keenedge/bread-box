@@ -1,0 +1,6 @@
+# FreeCAD documents, STEP exports and renders: binary, never diffed or merged as text
+*.FCStd binary
+*.step  binary
+*.png   binary
+# G-code: text, stored and checked out with LF line ends (the Masso G3 reads LF)
+*.nc    text eol=lf

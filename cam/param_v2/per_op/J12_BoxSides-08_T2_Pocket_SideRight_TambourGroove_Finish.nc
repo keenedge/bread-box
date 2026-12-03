@@ -1,0 +1,50 @@
+(Exported by FreeCAD)
+(Post Processor: refactored_masso_g3_post)
+(Cam File: BreadBox_CAM_12mm.FCStd)
+(Output Time: 2026-12-03 14:37:33.984881)
+(Begin preamble)
+G17 G54 G40 G80 G90 G94 G20
+G0 Z0.6693
+(Begin operation: Fixture)
+(Machine units: in/min)
+G54
+(Finish operation: Fixture)
+(Begin operation: T2 1/4in flat J12_BoxSides)
+(Machine units: in/min)
+(T2 1/4in flat J12_BoxSides)
+(Begin toolchange)
+M5
+T2 M6
+M3 S18000
+(Finish operation: T2 1/4in flat J12_BoxSides)
+(Begin operation: 08_T2_Pocket_SideRight_TambourGroove_Finish)
+(Machine units: in/min)
+(08_T2_Pocket_SideRight_TambourGroove_Finish)
+(Compensated Tool Path. Diameter: 6.35)
+G0 Z0.6693
+G0 X22.9232 Y7.2146
+G0 Z0.5906
+G1 X22.9232 Y7.2146 Z0.2756 F35.0000
+G3 X22.4391 Y7.4144 Z0.2756 I-0.4824 J-0.4824 F145.0000
+G1 X16.8179 Y7.4144 Z0.2756 F145.0000
+G1 X16.8179 Y7.3888 Z0.2756 F145.0000
+G1 X22.4409 Y7.3888 Z0.2756 F145.0000
+G2 X23.0974 Y6.7323 Z0.2756 I-0.0002 J-0.6567 F145.0000
+G1 X23.0974 Y3.2310 Z0.2756 F145.0000
+G2 X22.3714 Y1.7108 Z0.2756 I-1.9535 J-0.0004 F145.0000
+G2 X20.1575 Y0.9183 Z0.2756 I-2.2130 J2.6935 F145.0000
+G1 X16.6604 Y0.9183 Z0.2756 F145.0000
+G1 X16.6604 Y0.8927 Z0.2756 F145.0000
+G1 X20.1566 Y0.8927 Z0.2756 F145.0000
+G3 X22.4687 Y1.7597 Z0.2756 I0.0019 J3.5116 F145.0000
+G3 X23.1230 Y3.2322 Z0.2756 I-1.3271 J1.4713 F145.0000
+G1 X23.1230 Y6.7304 Z0.2756 F145.0000
+G3 X22.9232 Y7.2146 Z0.2756 I-0.6822 J0.0017 F145.0000
+G0 Z0.6693
+G0 Z0.6693
+(Finish operation: 08_T2_Pocket_SideRight_TambourGroove_Finish)
+(Begin postamble)
+G0 Z0.6693
+M05
+G17 G54 G90 G80 G40
+M30
