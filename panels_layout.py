@@ -1,4 +1,4 @@
-# Panel layout drawing: each glued panel with the board strips it is made from, and the 2D
+# Panel layout drawing: first how the four boards are crosscut and ripped, then each glued panel with the board strips it is made from, and the 2D
 # profiles of the parts nested on it by the CAM jobs.
 #
 # Two steps, both rerunnable:
@@ -26,6 +26,9 @@ def export():
     import FreeCAD as App
     import Part
     from FreeCAD import Vector as V
+    import sys
+    sys.path.insert(0, os.path.join(HERE, "cam"))
+    import tab_spacing as TabSpacing
     name = os.path.basename(CAM_FILE)[:-6]
     doc = App.getDocument(name) if name in App.listDocuments() else App.openDocument(CAM_FILE, True)
 
@@ -41,10 +44,11 @@ def export():
         parts = []
         tabs = {}
         for op in job.Operations.Group:
-            if hasattr(op, "Positions") and not op.Label.endswith("_Finish"):    # finish = same tabs
+            t = TabSpacing.tags_of(op)        # Profile -> Tags -> Ramp: the tags sit under the ramp
+            if t is not None and not op.Label.endswith("_Finish"):    # finish = same tabs
                 part = op.Label.split("_")[3]
-                tabs[part] = [(round(p.x, 2), round(p.y, 2)) for p in op.Positions]
-                tabs[part + "_w"] = op.Width.Value
+                tabs[part] = [(round(p.x, 2), round(p.y, 2)) for p in t.Positions]
+                tabs[part + "_w"] = t.Width.Value
         for o in doc.Objects:
             if not o.Name.startswith(job_label + "_") or o.Name.endswith("_Parts"):
                 continue
@@ -91,6 +95,33 @@ def boards():
     return m, strips
 
 
+def board_section(m, y_off, text):
+    """The four boards (drawn 1:3), crosscut into panel pieces and ripped into strips."""
+    s = 1.0 / 3.0 * IN          # drawing mm per inch
+    ox = 40.0
+    els = [text(ox, y_off, "1. Breaking down the boards (drawn 1:3) - crosscut first, then rip. 1 in end trim, 1/4 in straight-line "
+                "rip each edge, 1/8 in kerf. Every piece is 4 in longer than its panel (2 in spare each end).", 7)]
+    y = y_off + 14
+    for b in "ABCD":
+        Wb = m.BOARDS[b]
+        els.append(text(ox, y - 3, "Board %s - %g in x 9 ft" % (b, Wb), 6))
+        els.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" class="raw"/>' % (ox, y, m.BOARD_L * s, Wb * s))
+        x = ox + m.END_TRIM * s
+        for p, rips in m.PLAN[b]:
+            L = m.cutlen(p)
+            yy = y + m.STRAIGHTEN * s
+            for w, lab in rips:
+                key = "spare" if lab == "spare" else ("P4" if lab.startswith("P4") else p)
+                els.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" stroke="#444" stroke-width="0.3"/>' % (
+                    x, yy, L * s, w * s, m.COL[key]))
+                els.append(text(x + 2, yy + w * s / 2 + 1.5, '%s  %g x %.2f in' % (lab.replace('"', " in"), L, w), 5))
+                yy += (w + m.KERF) * s
+            x += (L + m.KERF) * s
+        els.append(text(x + 3, y + Wb * s / 2 + 1.5, "%.0f in left over" % m.leftover(b), 4.5, "start", "small"))
+        y += Wb * s + 14
+    return els, y + 6
+
+
 def draw(data):
     m, strips = boards()
     TRIM = m.EDGE_TRIM / 2 * IN        # per edge
@@ -110,16 +141,18 @@ def draw(data):
         return ('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" class="grain" marker-end="url(#ar)"/>' % (x, y, x + L, y))
 
     els.append(text(20, 16, "Bread box - glued panels, board strips and CNC parts (12 mm ash, 1/4 in bit)", 9))
-    els.append(text(20, 27, "Drawn 1:1 in mm (inch values in labels). X0 Y0 = front-left corner of each blank. Grain runs along X (left-right).", 5))
+    els.append(text(20, 27, "Panels drawn 1:1 in mm (inch values in labels). X0 Y0 = front-left corner of each blank. Grain runs along X (left-right).", 5))
+    sec, y_off = board_section(m, y_off + 12, text)
+    els += sec
     for pid in ("P1a", "P1b", "P2a", "P2b", "P3", "P4"):
         if pid == "P4":
             L4 = 338.0
-            cut = 15.0 * IN
+            cut = m.cutlen("P4") * IN
             pieces = [("B", m.usable("B") * IN), ("B half", m.halves("B") * IN)]
             H = sum(w for _, w in pieces) + 20
             oy = y_off + 22
             ox = 40.0
-            els.append(text(ox, oy - 10, "P4 Slats and tongues - two 15 in pieces of board B planed to 12 mm, NOT glued; ripped on the table saw", 7))
+            els.append(text(ox, oy - 10, "2. P4 Slats and tongues - two %g in pieces of board B" % m.cutlen("P4") + " planed to 12 mm, NOT glued; ripped on the table saw", 7))
             y = 0.0
             for b, w in pieces:
                 yy = oy + y
@@ -151,7 +184,7 @@ def draw(data):
         glued = sum(w * IN for _, _, w in st) - JOINT * (n - 1)
         rough_w = glued
         ox = 40.0 + ENDT
-        title = "%s %s - blank %.0f x %.0f x %g mm (%.2f x %.2f x %.3f in), job %s" % (
+        title = "2. %s %s - blank %.0f x %.0f x %g mm (%.2f x %.2f x %.3f in), job %s" % (
             pid, d["title"], L, Wb, T, L / IN, Wb / IN, T / IN, d["job"])
         oy = y_off + 22
         H = rough_w
@@ -209,6 +242,7 @@ def draw(data):
     Ht = y + 20
     css = """
   .blank{fill:none;stroke:#000;stroke-width:1.6}
+  .raw{fill:#fbf6ec;stroke:#6b4f23;stroke-width:0.6}
   .board{fill:#f6ead2;stroke:#8a6d3b;stroke-width:0.6;stroke-dasharray:6 3}
   .part{fill:#fff;fill-opacity:0.85;stroke:#1f5fbf;stroke-width:0.8}
   .feat{fill:#cfe0f7;stroke:#1f5fbf;stroke-width:0.35;stroke-dasharray:1 1.2}

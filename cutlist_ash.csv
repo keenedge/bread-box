@@ -14,9 +14,9 @@ Slat,18,338.0,12.0,8.0,13.31,0.47,0.315,along the slat (338),P4,"rip 9 mm strips
 Tongue,36,20.0,8.0,6.0,0.79,0.31,0.236,along the slat (20),P4,"rip 6 mm strips from the 12 mm panel, plane the 12 mm face to 8, crosscut at 20"
 
 Panel,Title,Rough length mm,Rough width mm,Rough length in,Rough width in,Finished (blank) mm,Yields
-P1a,Box sides blank (J12_BoxSides),636.7,236.7,25.07,9.32,624 x 224 x 12,"SideLeft, SideRight"
-P1b,"Box back, shelf and top blank (J12_BoxBackTop)",678.1,366.7,26.70,14.44,665 x 354 x 12,"Back, Shelf, Top"
-P2a,Drawer blank (J12_Drawer),548.7,224.7,21.60,8.85,536 x 212 x 12,"DrawerFront, DrawerBack, DrawerSideL, DrawerSideR"
-P2b,Slicing board blank (J12_SlicingBoard),191.7,337.7,7.55,13.30,179 x 325 x 12,"SlicingBoard (grain along X, the short side)"
-P3,Drawer bottom blank (J6_DrawerBottom),344.7,198.7,13.57,7.82,332 x 186 x 6.35,DrawerBottom
-P4,Slats and tongue strips (table saw),350.7,280.6,13.81,11.05,338 x 268 x 12,20 strips 338 x 9 -> slats 338 x 12 x 8 (18 + 2 spare); 3 strips 338 x 6 -> 42 tongues 20 x 8 x 6
+P1a,Box sides blank (J12_BoxSides),763.0,236.7,30.04,9.32,661 x 224 x 12,"SideLeft, SideRight"
+P1b,"Box back, shelf and top blank (J12_BoxBackTop)",804.4,364.8,31.67,14.36,703 x 352 x 12,"Back, Shelf, Top"
+P2a,Drawer blank (J12_Drawer),675.0,262.1,26.57,10.32,573 x 249 x 12,"DrawerFront, DrawerBack, DrawerSideL, DrawerSideR"
+P2b,Slicing board blank (J12_SlicingBoard),280.6,337.7,11.05,13.30,179 x 325 x 12,"SlicingBoard (grain along X, the short side)"
+P3,Drawer bottom blank (J6_DrawerBottom),433.6,198.7,17.07,7.82,332 x 186 x 6.35,DrawerBottom
+P4,Slats and tongue strips (table saw),439.6,280.6,17.31,11.05,338 x 268 x 12,20 strips 338 x 9 -> slats 338 x 12 x 8 (18 + 2 spare); 3 strips 338 x 6 -> 42 tongues 20 x 8 x 6

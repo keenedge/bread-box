@@ -6,7 +6,8 @@
 # Per file: G20 and no G21, no G43/G49, only tool T2, M3 S18000, M30 at the end;
 # every cutter position inside the blank; the deepest Z equals the operation's final depth;
 # no cutting move (sampled every 1.5 mm) where the cutter touches a finished part (gouge);
-# no rapid move across the blank below the blank top; profiles reach their tab top (final + tab height).
+# no rapid move across the blank below the blank top; profiles reach their tab top (final + tab height);
+# per job, the nearest tabs of two different parts are at least 1 in apart (tab_spacing.py).
 # Also estimates run time.
 
 import glob
@@ -17,6 +18,9 @@ import re
 import FreeCAD as App
 import Part
 from FreeCAD import Vector as V
+import sys
+sys.path.insert(0, r"D:\projects\breadbox\cam")
+import tab_spacing as TabSpacing
 
 ROOT = r"D:\projects\breadbox"
 DIR = os.path.join(ROOT, "cam", "param_v2", "per_op")
@@ -118,8 +122,9 @@ def check_job(job):
         while not hasattr(base, "FinalDepth"):    # ramp and tag dressups sit on top of the operation
             base = base.Base
         finals[op.Label] = base.FinalDepth.Value
-        if hasattr(op, "Positions"):
-            tabs[op.Label] = (base.FinalDepth.Value + op.Height.Value, len(op.Positions) - len(op.Disabled))
+        tg = TabSpacing.tags_of(op)
+        if tg is not None:
+            tabs[op.Label] = (base.FinalDepth.Value + tg.Height.Value, len(tg.Positions) - len(tg.Disabled))
     rows = []
     total = 0.0
     for f in sorted(glob.glob(os.path.join(DIR, job + "-*.nc"))):
@@ -171,7 +176,16 @@ def check_job(job):
                 errs.append("tabs missing (want %d at Z %.2f)" % (ntab, ztab))
         total += t
         rows.append((label, zmin, levels, t, len(pts), errs))
-    return dict(job=job, blank=(L, W, T), rows=rows, minutes=total)
+    clear = TabSpacing.min_clearance(jobobj)
+    # solid wood left between the finish cuts of two neighbouring parts: edge-to-edge gap minus a
+    # cutter width on each side
+    solid = (float("inf"), "", "")
+    for i in range(len(parts)):
+        for k in range(i + 1, len(parts)):
+            gap = parts[i][1].distToShape(parts[k][1])[0] - 2 * 2 * R
+            if gap < solid[0]:
+                solid = (gap, parts[i][0], parts[k][0])
+    return dict(job=job, blank=(L, W, T), rows=rows, minutes=total, clear=clear, solid=solid)
 
 
 def report(results):
@@ -180,6 +194,13 @@ def report(results):
         L, W, T = r["blank"]
         lines.append("%s  blank %.0f x %.0f x %.2f mm (%.2f x %.2f x %.3f in)  estimated %.0f min" % (
             r["job"], L, W, T, L / IN, W / IN, T / IN, r["minutes"]))
+        g, a, b = r["solid"]
+        if a:
+            lines.append("  solid wood between neighbouring parts: %.1f mm (%.2f in), %s / %s" % (g, g / IN, a, b))
+        d, a, b = r["clear"]
+        lines.append("  tabs: nearest tabs of two different parts %s" % (
+            "- (one part)" if a == "" else "%.1f mm (%.2f in), %s / %s  %s" % (
+                d, d / IN, a, b, "OK" if d >= TabSpacing.MIN_CLEAR - 0.05 else "UNDER 1 in")))
         for label, zmin, levels, t, n, errs in r["rows"]:
             lines.append("  %-48s deepest Z %7.3f mm (%.4f in)  passes %s  %5.1f min  %s" % (
                 label, zmin, zmin / IN, "/".join("%g" % z for z in levels), t, "OK" if not errs else "; ".join(errs)))

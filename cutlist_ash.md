@@ -2,7 +2,7 @@
 
 Finished sizes are from BreadBox_param_v2 at 12 mm, 330 x 180 x 180 chamber (2026-12-03). Grain runs along the length of
 every part; on the CNC blanks it runs along the blank's long side (X). Panels are edge-glued, at most
-48" long and at most 14.5" wide (one pass on a 15" planer), with 1/4" trim on each edge. P1a-P3 finish to the CNC blank sizes in cam\README_CAM.txt.
+48" long and at most 14.5" wide (one pass on a 15" planer), with 2" spare at each end and 1/4" trim on each long edge. P1a-P3 finish to the CNC blank sizes in cam\README_CAM.txt.
 
 ## Parts
 
@@ -35,22 +35,22 @@ Not wood: crumb tray (sheet metal), drawer pull and tambour handle (round bar, 1
 
 | Panel | For | Rough L x W (in) | Rough L x W (mm) | Finished (mm) | Yields |
 |---|---|---|---|---|---|
-| P1a | Box sides blank (J12_BoxSides) | 25.07 x 9.32 | 637 x 237 | 624 x 224 x 12 | SideLeft, SideRight |
-| P1b | Box back, shelf and top blank (J12_BoxBackTop) | 26.70 x 14.44 | 678 x 367 | 665 x 354 x 12 | Back, Shelf, Top |
-| P2a | Drawer blank (J12_Drawer) | 21.60 x 8.85 | 549 x 225 | 536 x 212 x 12 | DrawerFront, DrawerBack, DrawerSideL, DrawerSideR |
-| P2b | Slicing board blank (J12_SlicingBoard) | 7.55 x 13.30 | 192 x 338 | 179 x 325 x 12 | SlicingBoard (grain along X, the short side) |
-| P3 | Drawer bottom blank (J6_DrawerBottom) | 13.57 x 7.82 | 345 x 199 | 332 x 186 x 6.35 | DrawerBottom |
-| P4 | Slats and tongue strips (table saw) | 13.81 x 11.05 | 351 x 281 | 338 x 268 x 12 | 20 strips 338 x 9 -> slats 338 x 12 x 8 (18 + 2 spare); 3 strips 338 x 6 -> 42 tongues 20 x 8 x 6 |
+| P1a | Box sides blank (J12_BoxSides) | 30.04 x 9.32 | 763 x 237 | 661 x 224 x 12 | SideLeft, SideRight |
+| P1b | Box back, shelf and top blank (J12_BoxBackTop) | 31.67 x 14.36 | 804 x 365 | 703 x 352 x 12 | Back, Shelf, Top |
+| P2a | Drawer blank (J12_Drawer) | 26.57 x 10.32 | 675 x 262 | 573 x 249 x 12 | DrawerFront, DrawerBack, DrawerSideL, DrawerSideR |
+| P2b | Slicing board blank (J12_SlicingBoard) | 11.05 x 13.30 | 281 x 338 | 179 x 325 x 12 | SlicingBoard (grain along X, the short side) |
+| P3 | Drawer bottom blank (J6_DrawerBottom) | 17.07 x 7.82 | 434 x 199 | 332 x 186 x 6.35 | DrawerBottom |
+| P4 | Slats and tongue strips (table saw) | 17.31 x 11.05 | 440 x 281 | 338 x 268 x 12 | 20 strips 338 x 9 -> slats 338 x 12 x 8 (18 + 2 spare); 3 strips 338 x 6 -> 42 tongues 20 x 8 x 6 |
 
 ## Board feet
 
 | | bf |
 |---|---|
 | Finished parts, net (bounding blocks at model thickness) | 2.66 |
-| Panels glued at 12 mm (8.12 sq ft of panel) | 3.84 |
-| **Buy: 4/4 rough, planed to 12 mm, +20%** | **9.7** |
-| Buy: 5/4 rough resawn into two 12 mm boards, +20% | 6.1 |
-| Buy: surfaced 1/2" billed on actual thickness, +20% | 4.6 |
+| Panels glued at 12 mm (10.28 sq ft of panel) | 4.86 |
+| **Buy: 4/4 rough, planed to 12 mm, +20%** | **12.3** |
+| Buy: 5/4 rough resawn into two 12 mm boards, +20% | 7.7 |
+| Buy: surfaced 1/2" billed on actual thickness, +20% | 5.8 |
 
 Assumptions: 1 bf = 144 cubic inches at nominal thickness; 4/4 rough is billed as 1" thick and planed
 down to 12 mm; 20% extra for defects, jointing glue lines and planer snipe. P3 (the drawer bottom) is

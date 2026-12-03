@@ -30,6 +30,7 @@ import Part
 import Path.Dressup.Gui.RampEntry as Ramp
 import Path.Dressup.Gui.Tags as TagsGui
 import Path.Dressup.Tags as Tags
+import tab_spacing as TabSpacing
 import Path.Main.Gui.Job as JobGui
 import Path.Main.Job as PJ
 import Path.Main.Stock as PStock
@@ -68,17 +69,42 @@ X, Y, Z = V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)
 
 # label, model object, grain axis in the model (None = longest in-plane axis)
 # columns are laid out left to right along X; parts in a column stack along Y.
+# Parts that face each other across the blank are PART_GAP apart edge to edge: 1 in of solid wood plus
+# two tab widths, so the tabs of the two parts never share the strip between them (Max, 2026-12-03).
+# The Top above the Shelf is closer (SOLID_GAP: 1 in of solid wood between the two finish cuts) so
+# the Back/Shelf/Top panel stays under 14.5 in glued (with 10 mm edge margins on that column).
+PART_GAP = 25.4 + 2 * 12.0
+SOLID_GAP = 25.4 + 2 * 6.35
+EDGE_TIGHT = 10.0
+
+
+def _place_boxsides(sz):
+    return {"SideLeft": (GAP, GAP), "SideRight": (GAP + sz["SideLeft"][0] + PART_GAP, GAP)}
+
+
+def _place_backtop(sz):
+    x = GAP + sz["Back"][0] + PART_GAP
+    return {"Back": (GAP, GAP), "Shelf": (x, EDGE_TIGHT),
+            "Top": (x, EDGE_TIGHT + sz["Shelf"][1] + SOLID_GAP)}
+
+
+def _place_drawer(sz):
+    x = GAP + max(sz["DrawerFront"][0], sz["DrawerBack"][0]) + PART_GAP
+    y = GAP + max(sz["DrawerFront"][1], sz["DrawerSideL"][1]) + PART_GAP
+    return {"DrawerFront": (GAP, GAP), "DrawerBack": (GAP, y), "DrawerSideL": (x, GAP), "DrawerSideR": (x, y)}
+
+
 JOBS = {
     # Every glued blank is at most about 14.5 in wide (with trim) to plane in one pass on a 15 in planer.
     "J12_BoxSides": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("SideLeft", "SideLeft", Z)],
-        [("SideRight", "SideRight", Z)]]),
+        [("SideRight", "SideRight", Z)]], place=_place_boxsides),
     "J12_BoxBackTop": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("Back", "Back", Z)],
-        [("Shelf", "Shelf", X), ("Top", "Top", X)]]),
+        [("Shelf", "Shelf", X), ("Top", "Top", X)]], place=_place_backtop, edge_y=EDGE_TIGHT),
     "J12_Drawer": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("DrawerFront", "DrawerFront", None), ("DrawerBack", "DrawerBackPanel", None)],
-        [("DrawerSideL", "DrawerSideLeft", None), ("DrawerSideR", "DrawerSideRight", None)]]),
+        [("DrawerSideL", "DrawerSideLeft", None), ("DrawerSideR", "DrawerSideRight", None)]], place=_place_drawer),
     # grain along the slots (the board's 155 side): its own blank keeps the drawer panel to 3 strips
     "J12_SlicingBoard": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("SlicingBoard", "SlicingBoard", Y)]]),
@@ -275,8 +301,23 @@ def set_depths(op, start, final, step):
     op.StepDown = step
 
 
-def nest(columns, model):
-    """Lay out the parts column by column. Returns [(label, body, placement, flat shape)], size."""
+def nest(columns, model, place=None, edge_y=None):
+    """Lay out the parts column by column (or at the lower-left corners place(sizes) gives).
+    Returns [(label, body, placement, flat shape)], size."""
+    if place is not None:
+        parts = [p for col in columns for p in col]
+        sizes = {}
+        for label, body, grain in parts:
+            _, s0, _ = lay_flat(model.getObject(body).Shape, grain, 0.0, 0.0)
+            sizes[label] = (s0.BoundBox.XLength, s0.BoundBox.YLength)
+        at = place(sizes)
+        out = []
+        for label, body, grain in parts:
+            pl, s, n = lay_flat(model.getObject(body).Shape, grain, at[label][0], at[label][1])
+            out.append((label, body, pl, s))
+        length = max(o[3].BoundBox.XMax for o in out) + GAP
+        width = max(o[3].BoundBox.YMax for o in out) + (GAP if edge_y is None else edge_y)
+        return out, (round(length, 1), round(width, 1))
     out = []
     x = GAP
     ymax = 0.0
@@ -456,7 +497,7 @@ def build(name, start_number=1):
     Gui.ActiveDocument = Gui.getDocument(doc.Name)
     remove_job(doc, name)
     thick = spec["thick"]
-    parts, (length, width) = nest(spec["columns"], model)
+    parts, (length, width) = nest(spec["columns"], model, spec.get("place"), spec.get("edge_y"))
 
     folder = doc.addObject("App::DocumentObjectGroup", name + "_Parts")
     models, cuts = [], []
@@ -571,18 +612,20 @@ def build(name, start_number=1):
         op.OffsetExtra = FINISH
         edit_panel(op, ProfileGui.Command)
         doc.recompute()
-        ramp = add_ramp(job, op)
-        ramp.Label = "%02d_T2_Profile_%s_ramp" % (n, label)
-        doc.recompute()
-        dress = Tags.Create(ramp)
+        # Profile -> Tags -> Ramp: the tags sit on the flat profile (they need one flat bottom loop,
+        # which a ramped path no longer has), the ramp entry goes on top of the tagged path.
+        dress = Tags.Create(op)
         dress.ViewObject.Proxy = TagsGui.PathDressupTagViewProvider(dress.ViewObject)
-        dress.Label = "%02d_T2_Profile_%s_outline" % (n, label)
+        dress.Label = "%02d_T2_Profile_%s_tags" % (n, label)
         dress.Height = TAB_H
         dress.Width = TAB_W
-        # The dressup needs its bases, so the plain profile and the ramp leave the list instead:
-        # posted as well, they would cut the tabs away.
-        drop_from_list(job, op, ramp)
-        ops.append(dict(label=dress.Label, op=dress.Name, part=label, feat="outline", final=-THROUGH,
+        doc.recompute()
+        ramp = add_ramp(job, dress)
+        ramp.Label = "%02d_T2_Profile_%s_outline" % (n, label)
+        # The dressups need their bases, so the plain profile and the tags leave the list instead:
+        # posted as well, they would cut twice (and the plain profile would cut the tabs away).
+        drop_from_list(job, op, dress)
+        ops.append(dict(label=ramp.Label, op=ramp.Name, part=label, feat="outline", final=-THROUGH,
                         kind="Profile", step=round(op.StepDown.Value, 3)))
         n += 1
         fin = finish_profile(job, tc, "%02d_T2_Profile_%s_outline_FinishBase" % (n, label), [(c, [best])],
@@ -595,7 +638,7 @@ def build(name, start_number=1):
         fdress.Width = TAB_W
         drop_from_list(job, fin)
         ops.append(dict(label=fdress.Label, op=fdress.Name, part=label, feat="outlineFinish", final=-THROUGH,
-                        kind="ProfileFinish", rough=dress.Name))
+                        kind="ProfileFinish", rough=ramp.Name))
         n += 1
 
     doc.recompute()
@@ -619,7 +662,8 @@ def refresh_tabs(doc, name, count=TABS):
     """Tabs are fixed X/Y points: regenerate them after any part moves. Each finish profile gets the
     tab positions of the roughing profile before it, so the same tabs hold the part through both."""
     job = find_job(doc, name)
-    tags = [o for o in job.Operations.Group if hasattr(o, "Positions")]
+    tags = [TabSpacing.tags_of(o) for o in job.Operations.Group]
+    tags = [t for t in tags if t is not None]
     rough = [t for t in tags if not t.Label.endswith("_Finish")]
     # 6 mm tabs on the 6.35 mm bottom would leave only 0.55 mm to cut at each tab: keep half thickness
     tab_h = TAB_H if name.startswith("J12") else TAB_H_J6
@@ -644,6 +688,24 @@ def refresh_tabs(doc, name, count=TABS):
         t.Proxy.pathData = None
         t.Positions = pos
         t.Disabled = []
+    doc.recompute()
+    # neighbouring parts: slide tabs along straight runs until they are 1 in clear of each other
+    avoid = []
+    for op in job.Operations.Group:
+        b = op
+        while not hasattr(b, "FinalDepth") and isinstance(getattr(b, "Base", None), App.DocumentObject):
+            b = b.Base
+        if hasattr(b, "StepOver") and b.FinalDepth.Value < -0.2 + tab_h:
+            for cl, names in b.Base:
+                for nm in names:
+                    f = cl.Shape.getElement(nm).copy()
+                    f.translate(V(0, 0, -f.BoundBox.ZMin))
+                    avoid.append(f)
+    moves, stuck = TabSpacing.stagger(job, avoid, clear=TabSpacing.STAGGER)
+    if stuck:
+        print("tabs not cleared:", stuck)
+    for t in rough:
+        t.Proxy.pathData = None
     doc.recompute()
     for t in tags:
         if t.Label.endswith("_Finish"):

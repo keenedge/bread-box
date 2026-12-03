@@ -2,7 +2,7 @@
 # Sizes are the finished parts of BreadBox_param_v2 at 12 mm, resized to a 330 x 180 x 180 chamber (read from the model on 2026-12-03).
 # The CNC parts are cut from three blanks (see cam\README_CAM.txt); each blank is one edge-glued
 # panel, with trim on every edge. Slats and tongues are cut on the table saw from a fourth panel.
-#   python cutlist_ash.py   ->  cutlist_ash.csv, cutlist_ash.md, cutlist_ash_panels.svg
+#   python cutlist_ash.py   ->  cutlist_ash.csv, cutlist_ash.md  (the drawing is panels_layout.svg)
 
 import csv
 import os
@@ -10,7 +10,8 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 IN = 25.4
 PANEL_T = 12.0          # finished panel thickness
-TRIM = 6.35             # 1/4" trim on each edge of a glue-up (matches cutlist_ash_boards.py)
+TRIM = 6.35             # 1/4" trim on each long edge of a glue-up (matches cutlist_ash_boards.py)
+END = 2 * IN            # 2" spare at each end of a crosscut (cutlist_ash_boards.py LEN_ADD)
 KERF = 3.175            # 1/8" saw kerf
 WASTE = 0.20            # defects and glue-line jointing
 MAX_L = 48 * IN
@@ -41,9 +42,9 @@ THICKNESS = {
 
 # Panels. P1-P3 are the CNC blanks (finished, flattened size = blank), P4 is for the table saw.
 PANELS = [
-    ("P1a", "Box sides blank (J12_BoxSides)", 624.0, 224.0, 12.0, "SideLeft, SideRight"),
-    ("P1b", "Box back, shelf and top blank (J12_BoxBackTop)", 665.4, 354.0, 12.0, "Back, Shelf, Top"),
-    ("P2a", "Drawer blank (J12_Drawer)", 536.0, 212.0, 12.0, "DrawerFront, DrawerBack, DrawerSideL, DrawerSideR"),
+    ("P1a", "Box sides blank (J12_BoxSides)", 661.4, 224.0, 12.0, "SideLeft, SideRight"),
+    ("P1b", "Box back, shelf and top blank (J12_BoxBackTop)", 702.8, 352.1, 12.0, "Back, Shelf, Top"),
+    ("P2a", "Drawer blank (J12_Drawer)", 573.4, 249.4, 12.0, "DrawerFront, DrawerBack, DrawerSideL, DrawerSideR"),
     ("P2b", "Slicing board blank (J12_SlicingBoard)", 179.0, 325.0, 12.0, "SlicingBoard (grain along X, the short side)"),
     ("P3", "Drawer bottom blank (J6_DrawerBottom)", 332.0, 186.0, 6.35, "DrawerBottom"),
 ]
@@ -64,7 +65,7 @@ def panels():
                     yields="%d strips %g x 9 -> slats %g x 12 x 8 (%d + 2 spare); %d strips %g x 6 -> %d tongues 20 x 8 x 6" % (
                         SLAT_STRIPS, length, length, SLAT_STRIPS - 2, TONGUE_STRIPS, length, TONGUE_STRIPS * int(length // (20 + KERF)))))
     for p in out:
-        p["rough_l"], p["rough_w"] = p["nest_l"] + 2 * TRIM, p["nest_w"] + 2 * TRIM
+        p["rough_l"], p["rough_w"] = p["nest_l"] + 2 * END, p["nest_w"] + 2 * TRIM
         assert p["rough_l"] <= MAX_L, p["id"]
     return out
 
@@ -102,7 +103,7 @@ def main():
     lines = ["# Bread box cut list - 12 mm laminated ash", "",
              "Finished sizes are from BreadBox_param_v2 at 12 mm, 330 x 180 x 180 chamber (2026-12-03). Grain runs along the length of",
              "every part; on the CNC blanks it runs along the blank's long side (X). Panels are edge-glued, at most",
-             "48\" long and at most 14.5\" wide (one pass on a 15\" planer), with 1/4\" trim on each edge. P1a-P3 finish to the CNC blank sizes in cam\\README_CAM.txt.", "",
+             "48\" long and at most 14.5\" wide (one pass on a 15\" planer), with 2\" spare at each end and 1/4\" trim on each long edge. P1a-P3 finish to the CNC blank sizes in cam\\README_CAM.txt.", "",
              "## Parts", "",
              "| Part | Qty | L x W x T (mm) | L x W x T (in) | Grain | Panel |", "|---|---|---|---|---|---|"]
     for name, q, L, W, T, grain, src in PARTS:
@@ -131,41 +132,7 @@ def main():
               "4/4 cannot. Surfaced 1/2\" stock planes to 12 mm.", ""]
     with open(os.path.join(HERE, "cutlist_ash.md"), "w") as f:
         f.write("\n".join(lines))
-    svg(plan)
     return net, area, panel_bf, buy_44, buy_54, buy_s2s, plan
-
-
-def svg(plan):
-    scale = 0.25
-    gap = 30
-    x = gap
-    shapes = []
-    height = 0
-    for p in plan:
-        L, W = p["rough_l"] * scale, p["rough_w"] * scale
-        y = gap + 20
-        shapes.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#f3e3c3" stroke="#8a6d3b"/>' % (x, y, L, W))
-        shapes.append('<text x="%.1f" y="%.1f" font-size="12">%s %s x %s in</text>' % (
-            x, y - 6, p["id"], fmt_in(p["rough_l"]), fmt_in(p["rough_w"])))
-        shapes.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="#6b4f23" stroke-dasharray="4 3"/>' % (
-            x + TRIM * scale, y + TRIM * scale, p["nest_l"] * scale, p["nest_w"] * scale))
-        words, line, rows = p["yields"].split(", "), "", []
-        for wd in words:
-            if len(line) + len(wd) > max(10, int(L / 6)):
-                rows.append(line)
-                line = ""
-            line += (", " if line else "") + wd
-        rows.append(line)
-        for k, r in enumerate(rows):
-            shapes.append('<text x="%.1f" y="%.1f" font-size="10">%s</text>' % (x + 6, y + 20 + 12 * k, r))
-        x += L + gap
-        height = max(height, W + 2 * gap + 20)
-    body = "\n".join(shapes)
-    note = ('<text x="%d" y="%.1f" font-size="12">Grain runs left to right in every panel. Dashed: finished blank. '
-            'Scale 1:4 (mm).</text>' % (gap, height + 10))
-    with open(os.path.join(HERE, "cutlist_ash_panels.svg"), "w") as f:
-        f.write('<svg xmlns="http://www.w3.org/2000/svg" width="%.0f" height="%.0f" font-family="sans-serif">\n'
-                '<rect width="100%%" height="100%%" fill="white"/>\n%s\n%s\n</svg>\n' % (x, height + 30, body, note))
 
 
 if __name__ == "__main__":
