@@ -1,0 +1,281 @@
+{
+ "gouge_cells": 0,
+ "gouge_depth": 0.0,
+ "uncut": [
+  {
+   "part": "SideLeft",
+   "x": 102.9,
+   "y": 15.6,
+   "area": 1.04,
+   "excess": 6.0,
+   "corner": true
+  },
+  {
+   "part": "SideLeft",
+   "x": 113.1,
+   "y": 15.6,
+   "area": 1.04,
+   "excess": 6.0,
+   "corner": true
+  },
+  {
+   "part": "SideRight",
+   "x": 462.2,
+   "y": 19.8,
+   "area": 1.24,
+   "excess": 5.0,
+   "corner": true
+  },
+  {
+   "part": "SideRight",
+   "x": 462.2,
+   "y": 26.2,
+   "area": 1.24,
+   "excess": 5.0,
+   "corner": true
+  },
+  {
+   "part": "SideLeft",
+   "x": 119.0,
+   "y": 32.8,
+   "area": 1.2,
+   "excess": 5.0,
+   "corner": true
+  },
+  {
+   "part": "SideRight",
+   "x": 453.4,
+   "y": 38.4,
+   "area": 1.2,
+   "excess": 6.0,
+   "corner": true
+  },
+  {
+   "part": "SideRight",
+   "x": 463.4,
+   "y": 38.4,
+   "area": 1.2,
+   "excess": 6.0,
+   "corner": true
+  },
+  {
+   "part": "SideLeft",
+   "x": 119.0,
+   "y": 39.2,
+   "area": 1.2,
+   "excess": 5.0,
+   "corner": true
+  },
+  {
+   "part": "SideRight",
+   "x": 657.8,
+   "y": 113.0,
+   "area": 1.2,
+   "excess": 6.0,
+   "corner": true
+  },
+  {
+   "part": "SideLeft",
+   "x": 307.4,
+   "y": 118.0,
+   "area": 1.2,
+   "excess": 6.0,
+   "corner": true
+  },
+  {
+   "part": "SideRight",
+   "x": 469.4,
+   "y": 191.8,
+   "area": 1.2,
+   "excess": 5.0,
+   "corner": true
+  },
+  {
+   "part": "SideLeft",
+   "x": 103.0,
+   "y": 192.6,
+   "area": 1.2,
+   "excess": 6.0,
+   "corner": true
+  },
+  {
+   "part": "SideLeft",
+   "x": 113.0,
+   "y": 192.6,
+   "area": 1.2,
+   "excess": 6.0,
+   "corner": true
+  },
+  {
+   "part": "SideRight",
+   "x": 469.4,
+   "y": 198.2,
+   "area": 1.2,
+   "excess": 5.0,
+   "corner": true
+  },
+  {
+   "part": "SideLeft",
+   "x": 111.8,
+   "y": 204.8,
+   "area": 1.24,
+   "excess": 5.0,
+   "corner": true
+  },
+  {
+   "part": "SideLeft",
+   "x": 111.8,
+   "y": 211.2,
+   "area": 1.24,
+   "excess": 5.0,
+   "corner": true
+  },
+  {
+   "part": "SideRight",
+   "x": 453.3,
+   "y": 215.4,
+   "area": 1.04,
+   "excess": 6.0,
+   "corner": true
+  },
+  {
+   "part": "SideRight",
+   "x": 463.5,
+   "y": 215.4,
+   "area": 1.04,
+   "excess": 6.0,
+   "corner": true
+  }
+ ],
+ "tabs": [
+  {
+   "x": 62.1,
+   "y": 8.9,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.2
+  },
+  {
+   "x": 162.5,
+   "y": 8.9,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.2
+  },
+  {
+   "x": 262.9,
+   "y": 8.9,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.2
+  },
+  {
+   "x": 412.7,
+   "y": 8.9,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.4
+  },
+  {
+   "x": 513.1,
+   "y": 8.9,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.3
+  },
+  {
+   "x": 636.2,
+   "y": 39.2,
+   "length": 14.0,
+   "height": 5.8,
+   "area": 71.4
+  },
+  {
+   "x": 316.1,
+   "y": 65.5,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.2
+  },
+  {
+   "x": 8.9,
+   "y": 115.5,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.2
+  },
+  {
+   "x": 359.3,
+   "y": 115.5,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.2
+  },
+  {
+   "x": 666.5,
+   "y": 165.5,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.2
+  },
+  {
+   "x": 252.3,
+   "y": 214.1,
+   "length": 15.4,
+   "height": 5.8,
+   "area": 72.0
+  },
+  {
+   "x": 62.3,
+   "y": 222.1,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.3
+  },
+  {
+   "x": 162.7,
+   "y": 222.1,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.3
+  },
+  {
+   "x": 412.5,
+   "y": 222.1,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.2
+  },
+  {
+   "x": 512.9,
+   "y": 222.1,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.2
+  },
+  {
+   "x": 613.3,
+   "y": 222.1,
+   "length": 15.0,
+   "height": 5.8,
+   "area": 71.2
+  }
+ ],
+ "through": 0.07558131336632966,
+ "vgrooves": null,
+ "job": "J12_BoxSides",
+ "files": 16,
+ "segments": 2999,
+ "tools": [
+  2
+ ],
+ "blank": [
+  675.4,
+  231.0,
+  12.0
+ ],
+ "t_sim": 0.7,
+ "t_total": 14.9,
+ "stl_tris": 72622,
+ "stl_mb": 3.6
+}

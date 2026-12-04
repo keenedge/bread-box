@@ -1,0 +1,94 @@
+{
+ "gouge_cells": 0,
+ "gouge_depth": 0.0,
+ "uncut": [],
+ "tabs": [
+  {
+   "x": 96.5,
+   "y": 6.9,
+   "length": 15.0,
+   "height": 2.8,
+   "area": 71.4
+  },
+  {
+   "x": 265.5,
+   "y": 6.9,
+   "length": 15.0,
+   "height": 2.8,
+   "area": 71.4
+  },
+  {
+   "x": 96.5,
+   "y": 28.0,
+   "length": 15.0,
+   "height": 2.8,
+   "area": 142.8
+  },
+  {
+   "x": 265.5,
+   "y": 28.0,
+   "length": 15.0,
+   "height": 2.8,
+   "area": 142.8
+  },
+  {
+   "x": 96.5,
+   "y": 52.0,
+   "length": 15.0,
+   "height": 2.8,
+   "area": 142.8
+  },
+  {
+   "x": 265.5,
+   "y": 52.0,
+   "length": 15.0,
+   "height": 2.8,
+   "area": 142.8
+  },
+  {
+   "x": 96.5,
+   "y": 76.0,
+   "length": 15.0,
+   "height": 2.8,
+   "area": 142.8
+  },
+  {
+   "x": 265.5,
+   "y": 76.0,
+   "length": 15.0,
+   "height": 2.8,
+   "area": 142.8
+  },
+  {
+   "x": 96.5,
+   "y": 97.1,
+   "length": 15.0,
+   "height": 2.8,
+   "area": 71.4
+  },
+  {
+   "x": 265.5,
+   "y": 97.1,
+   "length": 15.0,
+   "height": 2.8,
+   "area": 71.4
+  }
+ ],
+ "through": 0.4399426264343391,
+ "vgrooves": null,
+ "job": "J7_SlatStrips",
+ "files": 8,
+ "segments": 1340,
+ "tools": [
+  2
+ ],
+ "blank": [
+  362.0,
+  104.0,
+  7.0
+ ],
+ "t_sim": 0.3,
+ "t_total": 3.5,
+ "stl_tris": 30208,
+ "stl_mb": 1.5
+}

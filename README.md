@@ -51,6 +51,7 @@ work done by hand.
 | `cam/build_cam_12mm.py` | Builds the CAM jobs from the model (nesting, pockets, ramps, finish passes, tabs) |
 | `cam/post_per_op.py` | Posts every job to per-operation .nc files |
 | `cam/check_nc.py` | Checks the .nc files: units, tool, depths, gouges, blank limits, tabs, and the solid wood and tab spacing between parts; for the V-grooves, depth above the canvas and groove positions |
+| `cam/sim_nc.py`, `cam/sim_export_parts.py`, `cam/param_v2/sim/` | Simulation of the posted G-code (Z-map, 0.2 mm): per job the remaining stock as STL, top and isometric PNGs, and `sim_report.md` (gouges, uncut material, tabs as cut, V-groove depth). Export the reference with freecadcmd, then `python cam/sim_nc.py`. |
 | `cam/tab_spacing.py` | Staggers the tabs that face another part, so that no two parts' tabs are within 38 mm |
 | `cam/cam_ops_dump.py`, `cam/cam_ops.json` | Operation settings dumped from the CAM file (in FreeCAD) for the pass table |
 | `cam/cam_passes.py`, `cam/cam_passes.md` | Table of passes, feeds and run times |

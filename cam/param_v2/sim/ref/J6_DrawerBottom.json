@@ -1,0 +1,26 @@
+{
+ "job": "J6_DrawerBottom",
+ "blank": [
+  0.0,
+  0.0,
+  0.0,
+  332.0,
+  193.0,
+  6.35
+ ],
+ "parts": [
+  {
+   "name": "DrawerBottom",
+   "stl": "J6_DrawerBottom_DrawerBottom.stl",
+   "bbox": [
+    12.0,
+    12.0,
+    0.0,
+    320.0,
+    181.0,
+    6.35
+   ]
+  }
+ ],
+ "vlines": []
+}
