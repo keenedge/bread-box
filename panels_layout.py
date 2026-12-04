@@ -7,7 +7,7 @@
 #         then draws the SVG.
 #   2. Without FreeCAD:  python panels_layout.py   -> redraws panels_layout.svg from the JSON.
 # Both steps also write panels_layout.pdf: one US Letter landscape page per section (boards, P1a-P3,
-# P4), each at a standard scale, printed with headless Brave (or Chrome / Edge).
+# P4 slat strips, P5 slat mat), each at a standard scale, printed with headless Brave (or Chrome / Edge).
 # Board strips come from cutlist_ash_boards.py. Drawn in mm at 1:1 (prints to scale).
 
 import json
@@ -18,9 +18,14 @@ JSON = os.path.join(HERE, "panels_layout.json")
 SVG = os.path.join(HERE, "panels_layout.svg")
 CAM_FILE = os.path.join(HERE, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd")
 IN = 25.4
-JOBS = [("P1a", "J12_BoxSides", "Box sides"), ("P1b", "J12_BoxBackTop", "Box back, shelf and top"),
+JOBS = [("P1a", "J12_BoxSides", "Box sides"), ("P1b", "J12_BoxBackTop", "Box back and top"),
+        ("P1c", "J12_Shelf", "Shelf"),
         ("P2a", "J12_Drawer", "Drawer"), ("P2b", "J12_SlicingBoard", "Slicing board"),
-        ("P3", "J6_DrawerBottom", "Drawer bottom")]
+        ("P3", "J6_DrawerBottom", "Drawer bottom"),
+        ("P4", "J7_SlatStrips", "Slat strips, method B (one of 6 blanks)"),
+        ("P5", "J7_SlatMat", "Slat mat, method A (canvas under it)")]
+PIDS = [j[0] for j in JOBS]
+NOT_GLUED = ("P4",)     # six separate pieces of board D, each one blank
 
 
 # ------------------------------------------------------------------ FreeCAD export
@@ -51,10 +56,15 @@ def export():
                 part = op.Label.split("_")[3]
                 tabs[part] = [(round(p.x, 2), round(p.y, 2)) for p in t.Positions]
                 tabs[part + "_w"] = t.Width.Value
+        vlines = []
         for o in doc.Objects:
             if not o.Name.startswith(job_label + "_") or o.Name.endswith("_Parts"):
                 continue
             rest = o.Name[len(job_label) + 1:]
+            if rest == "VLines":
+                vlines = [[(round(e.Vertexes[0].X, 2), round(e.Vertexes[0].Y, 2)),
+                           (round(e.Vertexes[-1].X, 2), round(e.Vertexes[-1].Y, 2))] for e in o.Shape.Edges]
+                continue
             if "_" in rest or not hasattr(o, "Shape") or not o.Shape.Solids:
                 continue
             s = o.Shape
@@ -73,7 +83,7 @@ def export():
             parts.append(dict(name=rest, outline=poly(outer.OuterWire), features=fe,
                               holes=[poly(w) for w in holes], bbox=[pb.XMin, pb.YMin, pb.XMax, pb.YMax],
                               tabs=tabs.get(rest, []), tab_w=tabs.get(rest + "_w", 8.0)))
-        out[pid] = dict(job=job_label, title=title, blank=[bb.XLength, bb.YLength, T], parts=parts)
+        out[pid] = dict(job=job_label, title=title, blank=[bb.XLength, bb.YLength, T], parts=parts, vlines=vlines)
     with open(JSON, "w") as f:
         json.dump(out, f, indent=1)
     return out
@@ -86,10 +96,10 @@ def boards():
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     strips = {}
-    for b, cuts in m.PLAN.items():
+    for b, cuts in list(m.PLAN.items()) + [("D", m.PLAN_D_MAT)]:
         for p, rips in cuts:
             for w, lab in rips:
-                q = "P4" if lab.startswith("P4") else p
+                q = lab.split("-")[0] if lab[:2] in ("P1", "P4", "P5") else p
                 if lab.startswith(q):
                     strips.setdefault(q, []).append((lab, b, w))
     for p in strips:
@@ -97,12 +107,22 @@ def boards():
     return m, strips
 
 
+def _key(m, lab, p):
+    return "spare" if lab == "spare" else (lab[:3] if lab[:3] in m.COL else p)
+
+
+def _ends(m, pid, L):
+    """Spare length at each end of a crosscut piece (mm)."""
+    return (m.cutlen(pid) * IN - L) / 2
+
+
 def board_section(m, y_off, text):
     """The four boards (drawn 1:3), crosscut into panel pieces and ripped into strips."""
     s = 1.0 / 3.0 * IN          # drawing mm per inch
     ox = 40.0
     els = [text(ox, y_off, "1. Breaking down the boards (drawn 1:3) - crosscut first, then rip. 1 in end trim, 1/4 in straight-line "
-                "rip each edge, 1/8 in kerf. Every piece is 4 in longer than its panel (2 in spare each end).", 7)]
+                "rip each edge, 1/8 in kerf. Pieces are 4 in longer than their panel (2 in spare each end); the 15 in P4 slat pieces"
+                " are cut after board D is planed to 7 mm. Board D is shown for method B.", 7)]
     y = y_off + 14
     for b in "ABCD":
         Wb = m.BOARDS[b]
@@ -113,7 +133,7 @@ def board_section(m, y_off, text):
             L = m.cutlen(p)
             yy = y + m.STRAIGHTEN * s
             for w, lab in rips:
-                key = "spare" if lab == "spare" else ("P4" if lab.startswith("P4") else p)
+                key = _key(m, lab, p)
                 els.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" stroke="#444" stroke-width="0.3"/>' % (
                     x, yy, L * s, w * s, m.COL[key]))
                 els.append(text(x + 2, yy + w * s / 2 + 1.5, '%s  %g x %.2f in' % (lab.replace('"', " in"), L, w), 5))
@@ -142,49 +162,18 @@ def draw(data):
     def arrow(x, y, L=30):
         return ('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" class="grain" marker-end="url(#ar)"/>' % (x, y, x + L, y))
 
-    els.append(text(20, 16, "Bread box - glued panels, board strips and CNC parts (12 mm ash, 1/4 in bit)", 9))
+    els.append(text(20, 16, "Bread box - glued panels, board strips and CNC parts (12 mm ash, 1/4 in bit; 30 deg V-bit on the slat mat)", 9))
     els.append(text(20, 27, "Panels drawn 1:1 in mm (inch values in labels). X0 Y0 = front-left corner of each blank. Grain runs along X (left-right).", 5))
     sec, y_off = board_section(m, y_off + 12, text)
     els += sec
-    for pid in ("P1a", "P1b", "P2a", "P2b", "P3", "P4"):
-        if pid == "P4":
-            L4 = 338.0
-            cut = m.cutlen("P4") * IN
-            pieces = [("B", m.usable("B") * IN), ("B half", m.halves("B") * IN)]
-            H = sum(w for _, w in pieces) + 20
-            oy = y_off + 22
-            ox = 40.0
-            els.append(text(ox, oy - 10, "2. P4 Slats and tongues - two %g in pieces of board B" % m.cutlen("P4") + " planed to 12 mm, NOT glued; ripped on the table saw", 7))
-            y = 0.0
-            for b, w in pieces:
-                yy = oy + y
-                els.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" class="board"/>' % (ox, yy, cut, w))
-                els.append(text(ox + cut + 4, yy + w / 2, "%s %.2fin x 15in" % (b, w / IN), 5))
-                y += w + 20
-            # rip lines: 20 slat strips of 9 mm, 3 tongue strips of 6 mm, kerf 3.2
-            kerf = m.KERF * IN
-            yy, piece, used = oy, 0, 0.0
-            rips = [("slat", 9.0)] * 20 + [("tongue", 6.0)] * 3
-            for i, (kind, w) in enumerate(rips):
-                if used + w > pieces[piece][1]:
-                    piece += 1
-                    used = 0.0
-                    yy = oy + pieces[0][1] + 20
-                y0 = yy + used
-                els.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" class="%s"/>' % (
-                    ox + (cut - L4) / 2, y0, L4, w, "rip" if kind == "slat" else "rip2"))
-                used += w + kerf
-            els.append(arrow(ox + cut - 60, oy - 3))
-            els.append(text(ox, oy + H + 12, "20 strips 338 x 9 mm (plane to 8 -> 18 slats 338 x 12 x 8 + 2 spare); "
-                                              "3 strips 338 x 6 mm -> 36 tongues 20 x 8 x 6 (+6 spare). Rip lines thin.", 5))
-            y_off = oy + H + 30
-            continue
+    for pid in PIDS:
         d = data[pid]
         L, Wb, T = d["blank"]
-        st = strips[pid]
+        st = strips[pid][:1] if pid in NOT_GLUED else strips[pid]
         n = len(st)
         glued = sum(w * IN for _, _, w in st) - JOINT * (n - 1)
         rough_w = glued
+        ENDT = _ends(m, pid, L)
         ox = 40.0 + ENDT
         title = "2. %s %s - blank %.0f x %.0f x %g mm (%.2f x %.2f x %.3f in), job %s" % (
             pid, d["title"], L, Wb, T, L / IN, Wb / IN, T / IN, d["job"])
@@ -218,8 +207,14 @@ def draw(data):
                 els.append('<circle cx="%.1f" cy="%.1f" r="2" class="tab"/>' % (ox + tx, by + Wb - ty))
             x0, y0, x1, y1 = p["bbox"]
             els.append(text(ox + (x0 + x1) / 2, by + Wb - (y0 + y1) / 2 + 2, "%s  %.0f x %.0f" % (p["name"], x1 - x0, y1 - y0), 6, "middle", "plbl"))
-        els.append(text(ox, by + Wb + 16, "Glued width %.0f mm (%.2f in) from %d strips; blank %.0f x %.0f mm. Cut pieces %.0f in long."
-                        % (rough_w, rough_w / IN, n, L, Wb, m.cutlen(pid)), 5))
+        for (xa, ya), (xb, yb) in d.get("vlines", []):
+            els.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" class="vg"/>' % (ox + xa, by + Wb - ya, ox + xb, by + Wb - yb))
+        if pid in NOT_GLUED:
+            els.append(text(ox, by + Wb + 16, "One piece of board D, %.0f mm (%.2f in) wide, NOT glued; blank %.0f x %.0f mm. Six such"
+                            " pieces, 15 in long, cut after D is planed to 7 mm: run the job once per piece." % (rough_w, rough_w / IN, L, Wb), 5))
+        else:
+            els.append(text(ox, by + Wb + 16, "Glued width %.0f mm (%.2f in) from %d strips; blank %.0f x %.0f mm. Cut pieces %.0f in long."
+                            % (rough_w, rough_w / IN, n, L, Wb, m.cutlen(pid)), 5))
         y_off = oy + H + 30
     # legend
     lg = y_off + 10
@@ -227,14 +222,14 @@ def draw(data):
              ("board", "Board strip (glue-up), label = board and width"),
              ("part", "Part profile as nested in the CAM job (cut through)"),
              ("feat", "Internal feature: dado, groove, rabbet, slot (pocket)"),
-             ("rip", "Rip line: slat strip 9 mm"), ("rip2", "Rip line: tongue strip 6 mm")]
+             ("vg", "V-groove (T3, 30 deg V-bit) between slats on the mat")]
     for i, (cls, s) in enumerate(items):
         y = lg + i * 10
         els.append('<line x1="40" y1="%.1f" x2="80" y2="%.1f" class="%s"/>' % (y, y, cls))
         els.append(text(86, y + 2, s, 5))
     y = lg + len(items) * 10
     els.append('<circle cx="60" cy="%.1f" r="2" class="tab"/>' % y)
-    els.append(text(86, y + 2, "Tab, 12 mm wide x 6 mm high (3 mm on the drawer bottom); 8 per part, on the cutter path", 5))
+    els.append(text(86, y + 2, "Tab, 12 mm wide x 6 mm high, 8 per part (3 mm high on the drawer bottom; 4 per slat strip, 3 mm high; none on the mat)", 5))
     y += 10
     els.append(arrow(45, y))
     els.append(text(86, y + 2, "Grain direction", 5))
@@ -248,8 +243,7 @@ def draw(data):
   .board{fill:#f6ead2;stroke:#8a6d3b;stroke-width:0.6;stroke-dasharray:6 3}
   .part{fill:#fff;fill-opacity:0.85;stroke:#1f5fbf;stroke-width:0.8}
   .feat{fill:#cfe0f7;stroke:#1f5fbf;stroke-width:0.35;stroke-dasharray:1 1.2}
-  .rip{fill:#fff7e6;stroke:#b24a00;stroke-width:0.25}
-  .rip2{fill:#fde3d0;stroke:#b24a00;stroke-width:0.25;stroke-dasharray:2 1}
+  .vg{stroke:#b24a00;stroke-width:0.5;fill:none}
   .tab{fill:#d62728;stroke:none}
   .origin{fill:#d62728;stroke:none}
   .grain{stroke:#8a6d3b;stroke-width:0.6}
@@ -276,8 +270,7 @@ PAGE_CSS = """
   .board{fill:#f6ead2;stroke:#8a6d3b;stroke-width:0.2;stroke-dasharray:1.5 0.8}
   .part{fill:#fff;fill-opacity:0.85;stroke:#1f5fbf;stroke-width:0.25}
   .feat{fill:#cfe0f7;stroke:#1f5fbf;stroke-width:0.12;stroke-dasharray:0.4 0.4}
-  .rip{fill:#fff7e6;stroke:#b24a00;stroke-width:0.1}
-  .rip2{fill:#fde3d0;stroke:#b24a00;stroke-width:0.1;stroke-dasharray:0.6 0.3}
+  .vg{stroke:#b24a00;stroke-width:0.2;fill:none}
   .tab{fill:#d62728;stroke:none}
   .origin{fill:#d62728;stroke:none}
   .grain{stroke:#8a6d3b;stroke-width:0.25}
@@ -351,7 +344,8 @@ def _title_block(pg, num, total, title, job, thick, k, files, note):
     if job:
         pg.a('<circle cx="%.2f" cy="%.2f" r="0.9" class="origin"/>' % (x0 + 3, y0 + 21.6))
         pg.t(x0 + 5, y0 + 22.4, "X0 Y0 = front-left corner of the blank (G54); Z0 = spoilboard", 2.0)
-        pg.t(x0 + 5, y0 + 25.4, "Machined face up = inside face; show face down", 2.0)
+        pg.t(x0 + 5, y0 + 25.4, "Canvas down: the wood face up is the OUTSIDE of the door (V-joints show)" if job == "J7_SlatMat"
+             else ("Either face up (plain strips)" if job == "J7_SlatStrips" else "Machined face up = inside face; show face down"), 2.0)
     for i, ln in enumerate(note):
         pg.t(x0 + 2, y0 + 29 + i * 3, ln, 1.9, cls="small")
     pg.t(x0 + 2, y0 - 13, "Scale 1:%d" % k, 2.4)
@@ -379,7 +373,7 @@ def _legend(pg, x, y):
              ("board", "Board strip (glue-up) or crosscut piece"),
              ("part", "Part profile as nested in the CAM job (cut through)"),
              ("feat", "Internal feature: dado, groove, rabbet, slot (pocket)"),
-             ("rip", "Rip line: slat strip 9 mm"), ("rip2", "Rip line: tongue strip 6 mm")]
+             ("vg", "V-groove (T3, 30 deg V-bit) between slats on the mat")]
     pg.t(x, y - 3, "Legend (all pages)", 2.6)
     for i, (cls, s) in enumerate(items):
         yy = y + i * 4
@@ -387,7 +381,7 @@ def _legend(pg, x, y):
         pg.t(x + 13, yy + 0.8, s, 2.1)
     yy = y + len(items) * 4
     pg.a('<circle cx="%.2f" cy="%.2f" r="0.8" class="tab"/>' % (x + 5, yy))
-    pg.t(x + 13, yy + 0.8, "Tab, 12 mm wide x 6 mm high (3 mm on the drawer bottom); 8 per part, on the cutter path", 2.1)
+    pg.t(x + 13, yy + 0.8, "Tab, 12 mm wide x 6 mm high, 8 per part (3 mm high on the drawer bottom; 4 per slat strip; none on the mat)", 2.1)
     yy += 4
     pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="grain" marker-end="url(#ar)"/>' % (x, yy, x + 10, yy))
     pg.t(x + 13, yy + 0.8, "Grain direction", 2.1)
@@ -406,29 +400,32 @@ def _boards_page(m, total):
     ox, y = 14.0, 22.0
     pg.t(10, 12, "1. Breaking down the four ash boards - crosscut first, then rip", 4)
     pg.t(10, 17, "1 in end trim at each board end, 1/4 in straight-line rip on each edge, 1/8 in kerf. "
-                 "Every crosscut is 4 in longer than its panel (2 in spare at each end).", 2.3, cls="small")
-    for b in "ABCD":
+                 "Crosscuts are 4 in longer than their panel (2 in spare at each end), except the 15 in P4 slat pieces.", 2.3, cls="small")
+    rows = [(b, m.PLAN[b], "") for b in "ABCD"] + [("D", m.PLAN_D_MAT, " - method A instead")]
+    for b, plan, extra in rows:
         Wb = m.BOARDS[b]
-        pg.t(ox, y + 3, "Board %s - %g in x 9 ft (%.0f x %.0f mm)" % (b, Wb, Wb * IN, m.BOARD_L * IN), 2.4)
+        pg.t(ox, y + 3, "Board %s%s - %g in x 9 ft (%.0f x %.0f mm)%s" % (
+            b, extra, Wb, Wb * IN, m.BOARD_L * IN, ": plane to 7 mm FIRST, then cut the 15 in P4 pieces" if b == "D" and not extra else ""), 2.4)
         y += 5
         pg.rect(ox, y, m.BOARD_L * s, Wb * s, "raw")
         x = ox + m.END_TRIM * s
-        for p, rips in m.PLAN[b]:
+        for p, rips in plan:
             L = m.cutlen(p)
             yy = y + m.STRAIGHTEN * s
             for w, lab in rips:
-                key = "spare" if lab == "spare" else ("P4" if lab.startswith("P4") else p)
+                key = _key(m, lab, p)
                 pg.a('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="%s" stroke="#444" stroke-width="0.12"/>' % (
                     x, yy, L * s, w * s, m.COL[key]))
                 short = lab.split(" (")[0]
                 pg.t(x + 1, yy + w * s / 2 + 0.7, "%s  %g x %.2f in" % (short, L, w), 1.9)
                 yy += (w + m.KERF) * s
             x += (L + m.KERF) * s
-        pg.t(x + 1.5, y + Wb * s / 2 + 0.8, "%.0f in left" % m.leftover(b), 2.0, cls="small")
+        pg.t(x + 1.5, y + Wb * s / 2 + 0.8, "%.0f in left" % m.leftover(b, plan), 2.0, cls="small")
         y += Wb * s + 4
-    pg.t(ox, y + 2, "Board B: cut the 18 in P4 piece from the spare P1b half strip; 14 in of that strip is left.", 2.1, cls="small")
+    pg.t(ox, y + 2, "Board B: cut the 19 in P1c-3 strip from the spare half of the P1b piece; 13 in of it is left. "
+                    "Board D makes the slats by ONE method: P4 (six 15 in pieces) or P5 (three 19 in pieces glued).", 2.1, cls="small")
     _legend(pg, 150, y + 12)
-    _title_block(pg, 1, total, "Board breakdown (boards A-D)", None, "4/4 rough ash, planed to 12 mm after glue-up", k, [],
+    _title_block(pg, 1, total, "Board breakdown (boards A-D)", None, "4/4 rough ash: A-C planed to 12 mm, D to 7 mm", k, [],
                  ["Strip labels give the glue order (P1a-1, -2 ...); alternate the growth rings strip to strip.",
                   "Details: cutlist_ash_boards.md. Drawing in mm; inch sizes in the labels."])
     return pg, k
@@ -458,7 +455,8 @@ def _panel_page(num, total, pid, d, m, strips):
     JOINT = m.JOINT * IN
     ENDT = (m.LEN_ADD / 2) * IN
     L, Wb, T = d["blank"]
-    st = strips[pid]
+    ENDT = _ends(m, pid, L)
+    st = strips[pid][:1] if pid in NOT_GLUED else strips[pid]
     n = len(st)
     glued = sum(w * IN for _, _, w in st) - JOINT * (n - 1)
     tot_w, tot_h = L + 2 * ENDT, max(glued, Wb)
@@ -471,8 +469,12 @@ def _panel_page(num, total, pid, d, m, strips):
         return ox + x / k, oy + y / k
 
     pg.t(10, 12, "%d. %s %s" % (num, pid, d["title"]), 4)
-    pg.t(10, 17, "Blank %s x %s x %g mm. Glued from %d strips, %s wide after jointing; crosscut pieces %g in long." % (
-        _mi(L), _mi(Wb), T, n, _mi(glued), m.cutlen(pid)), 2.3, cls="small")
+    if pid in NOT_GLUED:
+        pg.t(10, 17, "Blank %s x %s x %g mm. One piece of board D (planed to 7 mm), %s wide, NOT glued; six pieces %g in long, "
+                     "the job runs once per piece." % (_mi(L), _mi(Wb), T, _mi(glued), m.cutlen(pid)), 2.3, cls="small")
+    else:
+        pg.t(10, 17, "Blank %s x %s x %g mm. Glued from %d strips, %s wide after jointing; crosscut pieces %g in long." % (
+            _mi(L), _mi(Wb), T, n, _mi(glued), m.cutlen(pid)), 2.3, cls="small")
     by = (glued - Wb) / 2
     y = 0.0
     for i, (lab, b, w) in enumerate(st):
@@ -510,6 +512,9 @@ def _panel_page(num, total, pid, d, m, strips):
         pg.t(cx, cy - 0.5, p["name"], 2.6, "middle", "plbl")
         pg.t(cx, cy + 2.6, "%.0f x %.0f mm (%.2f x %.2f in)" % (x1 - x0, y1 - y0, (x1 - x0) / IN, (y1 - y0) / IN), 1.9, "middle", "plbl")
         pg.t(cx, cy + 5.2, "at X %.1f, Y %.1f" % (x0, y0), 1.7, "middle", "small")
+    for (xa, ya), (xb, yb) in d.get("vlines", []):
+        (x1_, y1_), (x2_, y2_) = M(xa, ya), M(xb, yb)
+        pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="vg"/>' % (x1_, y1_, x2_, y2_))
     for kind, a, b, c in _gaps(d["parts"]):
         if kind == "h":
             (xa, yc), (xb, _) = M(a, c), M(b, c)
@@ -524,51 +529,21 @@ def _panel_page(num, total, pid, d, m, strips):
     xr = P(tot_w, 0)[0] + 5
     pg.vdim(xr, byy, byy + Wb / k, "blank " + _mi(Wb), 2.0)
     pg.vdim(xr + 7, P(0, 0)[1], P(0, glued)[1], "glued " + _mi(glued), 2.0)
-    note = ["Edge gaps 12 mm (BackTop: 10 mm front and back). Between parts: 49.4 mm = 1 in + 2 tab widths;",
-            "Top above Shelf 38.1 mm. Every gap leaves at least 1 in of solid wood between the cutter paths.",
+    note = ["Edge gaps 12 mm. Between parts: 49.4 mm = 1 in + 2 tab widths. Every gap leaves at least",
+            "1 in of solid wood between the cutter paths.",
             "Trim the glue-up square to the blank size before it goes on the CNC. Legend on page 1."]
     thick = "%g mm (%.3f in)" % (T, T / IN) + (" - plane a 12 mm glue-up down" if T < 12 else "")
+    if pid == "P4":
+        note = ["4 strips 338 x 12 x 7 per blank, 12 mm apart (10 mm edge margins). 4 tabs per strip, 3 mm high.",
+                "Run the job on all six pieces: 24 strips, 20 needed + 4 spare. Cut the tabs with a knife, sand flush.",
+                "Legend on page 1."]
+        thick = "7 mm (0.276 in) - board D planed to 7 mm"
+    elif pid == "P5":
+        note = ["Canvas DOWN on the spoilboard; Z0 = spoilboard, stock top Z 8 = 7 mm wood + 1 mm canvas (measure it).",
+                "No tabs: tape or clamp the mat OUTSIDE the trim line. T3 (30 deg V-bit) first: 19 V-grooves at 12 mm,",
+                "stopping 0.2 mm above the canvas; then T2 trims the edges and ends (wood only). Legend on page 1."]
+        thick = "8 mm (0.315 in): 7 mm ash glued up from 3 strips of D + 1 mm canvas"
     _title_block(pg, num, total, "%s - %s" % (pid, d["title"]), d["job"], thick, k, _nc_files(d["job"]), note)
-    return pg, k
-
-
-def _p4_page(num, total, m):
-    pg = Page()
-    L4 = 338.0
-    cut = m.cutlen("P4") * IN
-    pieces = [("B full width", m.usable("B") * IN), ("B half (from the P1b piece)", m.halves("B") * IN)]
-    tot_h = sum(w for _, w in pieces) + 20
-    aw, ah = PAGE_W - 20 - 50, PAGE_H - 52 - 22 - 22
-    k = _fit(cut, tot_h, aw, ah)
-    ox, oy = 10 + 42 + (aw - cut / k) / 2, 30.0
-    pg.t(10, 12, "%d. P4 Slats and tongues - two %g in pieces of board B, planed to 12 mm, NOT glued" % (num, m.cutlen("P4")), 4)
-    pg.t(10, 17, "Rip on the table saw: 20 strips 338 x 9 mm (plane to 8 mm -> 18 slats 338 x 12 x 8 + 2 spare); "
-                 "3 strips 338 x 6 mm -> 36 tongues 20 x 8 x 6 (+6 spare).", 2.3, cls="small")
-    y = oy
-    tops = []
-    for b, w in pieces:
-        pg.rect(ox, y, cut / k, w / k, "board")
-        pg.t(ox - 1.5, y + w / k / 2, b, 2.0, "end")
-        pg.t(ox - 1.5, y + w / k / 2 + 2.6, "%.2f in (%.1f mm)" % (w / IN, w), 1.8, "end", "small")
-        tops.append(y)
-        y += (w + 20) / k
-    kerf = m.KERF * IN
-    piece, used = 0, 0.0
-    rips = [("slat", 9.0)] * 20 + [("tongue", 6.0)] * 3
-    for kind, w in rips:
-        if used + w > pieces[piece][1]:
-            piece += 1
-            used = 0.0
-        y0 = tops[piece] + used / k
-        pg.rect(ox + (cut - L4) / 2 / k, y0, L4 / k, w / k, "rip" if kind == "slat" else "rip2")
-        used += w + kerf
-    pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="grain" marker-end="url(#ar)"/>' % (
-        ox + cut / k - 20, oy - 2, ox + cut / k - 8, oy - 2))
-    pg.hdim(ox, ox + cut / k, oy - 5, "piece %g in (%.0f mm)" % (m.cutlen("P4"), cut), 2.0)
-    pg.hdim(ox + (cut - L4) / 2 / k, ox + (cut + L4) / 2 / k, y + 2, "strips " + _mi(L4), 2.0)
-    _title_block(pg, num, total, "P4 - Slats and tongue strips (table saw)", None, "12 mm (0.472 in), planed board B", k, [],
-                 ["Rip widths: slats 9 mm, tongues 6 mm, 1/8 in kerf. Slat strips are planed from 9 to 8 mm;",
-                  "the 12 mm board thickness is the slat width. Tongues are crosscut at 20 mm. Legend on page 1."])
     return pg, k
 
 
@@ -587,11 +562,10 @@ def pdf(data):
     import subprocess
     import tempfile
     m, strips = boards()
-    total = 7
+    total = 1 + len(PIDS)
     pages = [_boards_page(m, total)]
-    for i, pid in enumerate(("P1a", "P1b", "P2a", "P2b", "P3")):
+    for i, pid in enumerate(PIDS):
         pages.append(_panel_page(i + 2, total, pid, data[pid], m, strips))
-    pages.append(_p4_page(7, total, m))
     html = ('<!doctype html><html><head><meta charset="utf-8"><style>@page{size:11in 8.5in;margin:0}'
             'body{margin:0}svg{display:block;page-break-after:always}svg:last-child{page-break-after:auto}%s</style>'
             '</head><body>%s</body></html>') % (PAGE_CSS, "\n".join(p.svg() for p, _ in pages))

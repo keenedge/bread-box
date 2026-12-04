@@ -9,10 +9,13 @@
 # Jobs
 #   All three jobs are in one CAM file, cam\param_v2\BreadBox_CAM_12mm.FCStd; the model has no CAM.
 #   J12_BoxSides     SideLeft, SideRight (end to end)                        12 mm blank
-#   J12_BoxBackTop   Back, Shelf, Top                                        12 mm blank
+#   J12_BoxBackTop   Back, Top (side by side)                                12 mm blank
+#   J12_Shelf        Shelf                                                   12 mm blank
 #   J12_Drawer       DrawerFront, DrawerBack, DrawerSideL/R                      12 mm blank
 #   J12_SlicingBoard SlicingBoard (grain along the slots)                        12 mm blank
 #   J6_DrawerBottom  DrawerBottom                                                6.35 mm blank
+#   J7_SlatStrips    4 loose slat strips per run (run it 6 times)                7 mm blank
+#   J7_SlatMat       canvas-backed slat mat: T3 V-grooves, T2 trim               7 mm + canvas
 #
 # Each part is copied from the model, laid flat with its machined face up and nested on the
 # blank with the grain along X (the blank's long side). Z0 is the spoilboard top, so the part
@@ -83,15 +86,43 @@ def _place_boxsides(sz):
 
 
 def _place_backtop(sz):
-    x = GAP + sz["Back"][0] + PART_GAP
-    return {"Back": (GAP, GAP), "Shelf": (x, EDGE_TIGHT),
-            "Top": (x, EDGE_TIGHT + sz["Shelf"][1] + SOLID_GAP)}
+    # Back and Top side by side. Since the 2026-12-04 resize (box 207 deep) the Shelf no longer fits
+    # above the Top within a 14.5 in glue-up, so it has its own blank (J12_Shelf).
+    return {"Back": (GAP, GAP), "Top": (GAP + sz["Back"][0] + PART_GAP, GAP)}
 
 
 def _place_drawer(sz):
     x = GAP + max(sz["DrawerFront"][0], sz["DrawerBack"][0]) + PART_GAP
     y = GAP + max(sz["DrawerFront"][1], sz["DrawerSideL"][1]) + PART_GAP
     return {"DrawerFront": (GAP, GAP), "DrawerBack": (GAP, y), "DrawerSideL": (x, GAP), "DrawerSideR": (x, y)}
+
+
+# Slats: two ways to make the 20 tambour strips (Max, 2026-12-04). Both from a 7 mm planed board.
+# J7_SlatStrips: loose 12 mm strips, 4 per blank (fits board D's 4.5 in), 12 mm apart: the two cutter paths
+#   in each channel (6.35 each) overlap 0.35 mm, so the channel clears fully, and the facing tabs (same X,
+#   not staggered) join into one bridge from strip to strip; the outer strips' tabs hold the set to the
+#   frame. Run the job as many times as needed (SlatCount + 2 strips).
+# J7_SlatMat: the board with canvas glued to its back, canvas down: a 30 deg V-bit (T3) cuts a V at every
+#   slat joint down to 0.2 mm above the canvas, then T2 trims the ends and edges (wood only, no tabs:
+#   tape or clamp it outside the trim line; the canvas holds the slats together).
+SLAT_STRIPS_PER_BLANK = 4
+SLAT_STRIP_GAP = 12.0
+T3 = dict(num=3, label="T3 30deg V-bit", angle=30.0, dia=6.35, feed=60 * 25.4, plunge=20 * 25.4, rpm=18000)
+V_ABOVE_CANVAS = 0.2
+V_STEP = 1.7
+
+
+def _dims(model):
+    return model.getObject("Dims")
+
+
+def _strip(model):
+    d = _dims(model)
+    return Part.makeBox(d.SlatLen.Value, d.SlatWidth.Value, d.SlatThick.Value)
+
+
+def _place_strips(sz):
+    return {"Strip%02d" % (k + 1): (GAP, EDGE_TIGHT + k * (12.0 + SLAT_STRIP_GAP)) for k in range(len(sz))}
 
 
 JOBS = {
@@ -101,7 +132,9 @@ JOBS = {
         [("SideRight", "SideRight", Z)]], place=_place_boxsides),
     "J12_BoxBackTop": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("Back", "Back", Z)],
-        [("Shelf", "Shelf", X), ("Top", "Top", X)]], place=_place_backtop, edge_y=EDGE_TIGHT),
+        [("Top", "Top", X)]], place=_place_backtop),
+    "J12_Shelf": dict(doc=CAM_DOC, thick=12.0, columns=[
+        [("Shelf", "Shelf", X)]]),
     "J12_Drawer": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("DrawerFront", "DrawerFront", None), ("DrawerBack", "DrawerBackPanel", None)],
         [("DrawerSideL", "DrawerSideLeft", None), ("DrawerSideR", "DrawerSideRight", None)]], place=_place_drawer),
@@ -110,6 +143,10 @@ JOBS = {
         [("SlicingBoard", "SlicingBoard", Y)]]),
     "J6_DrawerBottom": dict(doc=CAM_DOC, thick=6.35, columns=[
         [("DrawerBottom", "DrawerBottomPanel", None)]]),
+    "J7_SlatStrips": dict(doc=CAM_DOC, thick=7.0, columns=[
+        [("Strip%02d" % (k + 1), _strip, X) for k in range(SLAT_STRIPS_PER_BLANK)]],
+        place=_place_strips, edge_y=EDGE_TIGHT, tabs=4, tab_h=3.0, stagger=False),
+    "J7_SlatMat": dict(doc=CAM_DOC, thick=None, builder="build_mat"),
 }
 
 # model feature name (after the body name) -> name used in operation labels
@@ -301,6 +338,11 @@ def set_depths(op, start, final, step):
     op.StepDown = step
 
 
+def _body_shape(model, body):
+    """A model body by name, or a shape made by a function of the model (the loose slat strips)."""
+    return body(model) if callable(body) else model.getObject(body).Shape
+
+
 def nest(columns, model, place=None, edge_y=None):
     """Lay out the parts column by column (or at the lower-left corners place(sizes) gives).
     Returns [(label, body, placement, flat shape)], size."""
@@ -308,12 +350,12 @@ def nest(columns, model, place=None, edge_y=None):
         parts = [p for col in columns for p in col]
         sizes = {}
         for label, body, grain in parts:
-            _, s0, _ = lay_flat(model.getObject(body).Shape, grain, 0.0, 0.0)
+            _, s0, _ = lay_flat(_body_shape(model, body), grain, 0.0, 0.0)
             sizes[label] = (s0.BoundBox.XLength, s0.BoundBox.YLength)
         at = place(sizes)
         out = []
         for label, body, grain in parts:
-            pl, s, n = lay_flat(model.getObject(body).Shape, grain, at[label][0], at[label][1])
+            pl, s, n = lay_flat(_body_shape(model, body), grain, at[label][0], at[label][1])
             out.append((label, body, pl, s))
         length = max(o[3].BoundBox.XMax for o in out) + GAP
         width = max(o[3].BoundBox.YMax for o in out) + (GAP if edge_y is None else edge_y)
@@ -325,7 +367,7 @@ def nest(columns, model, place=None, edge_y=None):
         y = GAP
         width = 0.0
         for label, body, grain in col:
-            pl, s, n = lay_flat(model.getObject(body).Shape, grain, x, y)
+            pl, s, n = lay_flat(_body_shape(model, body), grain, x, y)
             out.append((label, body, pl, s))
             y += s.BoundBox.YLength + GAP
             width = max(width, s.BoundBox.XLength)
@@ -507,7 +549,7 @@ def build(name, start_number=1):
         o.Shape = s
         folder.addObject(o)
         models.append(o)
-        removed = removed_volumes(model, body)
+        removed = removed_volumes(model, body) if isinstance(body, str) else []
         inv = pl.inverse()
         groups = {}
         for z, f in floors(s):
@@ -658,15 +700,17 @@ def find_job(doc, name):
             and o.Label == name][0]
 
 
-def refresh_tabs(doc, name, count=TABS):
+def refresh_tabs(doc, name, count=None):
     """Tabs are fixed X/Y points: regenerate them after any part moves. Each finish profile gets the
     tab positions of the roughing profile before it, so the same tabs hold the part through both."""
+    spec = JOBS.get(name, {})
+    count = count or spec.get("tabs", TABS)
     job = find_job(doc, name)
     tags = [TabSpacing.tags_of(o) for o in job.Operations.Group]
     tags = [t for t in tags if t is not None]
     rough = [t for t in tags if not t.Label.endswith("_Finish")]
     # 6 mm tabs on the 6.35 mm bottom would leave only 0.55 mm to cut at each tab: keep half thickness
-    tab_h = TAB_H if name.startswith("J12") else TAB_H_J6
+    tab_h = spec.get("tab_h", TAB_H if name.startswith("J12") else TAB_H_J6)
     for t in tags:
         t.Height = tab_h
         t.Width = TAB_W
@@ -701,7 +745,7 @@ def refresh_tabs(doc, name, count=TABS):
                     f = cl.Shape.getElement(nm).copy()
                     f.translate(V(0, 0, -f.BoundBox.ZMin))
                     avoid.append(f)
-    moves, stuck = TabSpacing.stagger(job, avoid, clear=TabSpacing.STAGGER)
+    moves, stuck = TabSpacing.stagger(job, avoid, clear=TabSpacing.STAGGER) if spec.get("stagger", True) else ([], [])
     if stuck:
         print("tabs not cleared:", stuck)
     for t in rough:
@@ -749,6 +793,136 @@ def save(name):
 def build_all():
     out = {}
     for name in JOBS:
-        out[name] = build(name)
+        out[name] = globals()[JOBS[name]["builder"]](name) if JOBS[name].get("builder") else build(name)
         save(name)
     return out
+
+
+def v_controller(job):
+    """T3, the 30 deg V-bit, as a second tool controller of the job."""
+    from Path.Tool.toolbit import ToolBit
+    import Path.Tool.Controller as TCm
+    doc = job.Document
+    tb = ToolBit.from_shape_id("v-bit", T3["label"])
+    tool = tb.attach_to_doc(doc)
+    for prop, val in (("CuttingEdgeAngle", "%g deg" % T3["angle"]), ("Diameter", "%g mm" % T3["dia"]),
+                      ("ShankDiameter", "%g mm" % T3["dia"]), ("TipDiameter", "0 mm"), ("Flutes", 2),
+                      ("CuttingEdgeHeight", "%g mm" % (T3["dia"] / 2 / math.tan(math.radians(T3["angle"] / 2)))),
+                      ("Length", "40 mm")):
+        if hasattr(tool, prop):
+            setattr(tool, prop, val)
+    tc = TCm.Create("%s %s" % (T3["label"], job.Label), tool=tool, toolNumber=T3["num"])
+    job.Proxy.addToolController(tc)
+    tc.HorizFeed = "%g mm/min" % T3["feed"]
+    tc.VertFeed = "%g mm/min" % T3["plunge"]
+    tc.HorizRapid = "5000 mm/min"
+    tc.VertRapid = "2000 mm/min"
+    tc.SpindleSpeed = T3["rpm"]
+    tc.SpindleDir = "Forward"
+    return tc
+
+
+def v_groove_gcode(lines_xy, thick, stop):
+    """G-code (mm, feeds in mm/s as FreeCAD stores them) for straight V-grooves: every line from
+    thick down to stop in equal passes of at most V_STEP, cutting back and forth along the line."""
+    n = max(1, int(math.ceil((thick - stop) / V_STEP - 1e-6)))
+    zs = [thick - (thick - stop) * (i + 1) / n for i in range(n)]
+    safe = thick + SAFE_ABOVE
+    f, fz = T3["feed"] / 60.0, T3["plunge"] / 60.0
+    g = ["G0 Z%.4f" % safe]
+    x = None
+    for x0, x1, y in lines_xy:
+        # start each groove at the end nearer to where the last one finished: least travel
+        a, b = (x0, x1) if x is None or abs(x - x0) <= abs(x - x1) else (x1, x0)
+        g.append("G0 X%.4f Y%.4f" % (a, y))
+        g.append("G0 Z%.4f" % (thick + 1.0))
+        x = a
+        for z in zs:
+            g.append("G1 Z%.4f F%.4f" % (z, fz))
+            x = b if x == a else a
+            g.append("G1 X%.4f Y%.4f F%.4f" % (x, y, f))
+        g.append("G0 Z%.4f" % safe)
+    return g
+
+
+def build_mat(name="J7_SlatMat"):
+    """The canvas-backed slat mat: V-grooves with T3, then a T2 trim to the slat length and door width.
+    Canvas down on the spoilboard, so Z = canvas thickness is the underside of the wood."""
+    import Path.Op.Custom as CU
+    import Path.Op.Gui.Custom as CustomGui
+    model = App.getDocument(MODEL)
+    d = _dims(model)
+    doc = get_doc(CAM_DOC)
+    App.setActiveDocument(doc.Name)
+    Gui.ActiveDocument = Gui.getDocument(doc.Name)
+    remove_job(doc, name)
+    L, pitch, n = d.SlatLen.Value, d.SlatPitch.Value, int(d.SlatCount)
+    canvas = d.CanvasT.Value
+    thick = d.SlatThick.Value + canvas
+    W = n * pitch
+    length, width = L + 2 * GAP, W + 2 * GAP
+    stop = canvas + V_ABOVE_CANVAS
+    folder = doc.addObject("App::DocumentObjectGroup", name + "_Parts")
+    mat = doc.addObject("Part::Feature", "%s_Mat" % name)
+    mat.Shape = Part.makeBox(L, W, thick, V(GAP, GAP, 0))
+    folder.addObject(mat)
+    # one line per slat joint, run 5 mm past each end into the waste
+    lines_xy = [(GAP - 5, GAP + L + 5, GAP + k * pitch) for k in range(1, n)]
+    lines = [Part.LineSegment(V(x0, y, thick), V(x1, y, thick)).toShape() for x0, x1, y in lines_xy]
+    vl = doc.addObject("Part::Feature", "%s_VLines" % name)
+    vl.Shape = Part.Compound(lines)
+    folder.addObject(vl)
+    job = PJ.Create("Job", [mat, vl])
+    job.Label = name
+    if job.Label != name:
+        raise RuntimeError("label %s is taken (got %s): save and reopen the document, then rebuild" % (name, job.Label))
+    job.ViewObject.Proxy = JobGui.ViewProvider(job.ViewObject)
+    clones = dict(zip([mat.Name, vl.Name], job.Model.Group))
+    old = job.Stock
+    job.Stock = PStock.CreateBox(job, V(length, width, thick), Placement())
+    if old:
+        doc.removeObject(old.Name)
+    tc2 = controller(job)
+    # Every op is created while the job has only T2: with two tool controllers, op creation opens a
+    # "choose a tool controller" dialog (that is what stalled FreeCAD on 2026-12-04). T3 is added last.
+    ops = []
+    # The V-grooves are a Custom op: plain G-code straight along each joint line (simpler and
+    # predictable). Each line is cut in equal passes, back and forth, entering and leaving in
+    # the waste past the mat ends; Z stops V_ABOVE_CANVAS over the canvas.
+    eng = CU.Create("Custom", parentJob=job)
+    eng.Label = "01_T3_VGroove_Mat_joints"
+    eng.Source = "Text"
+    eng.Gcode = v_groove_gcode(lines_xy, thick, stop)
+    edit_panel(eng, CustomGui.Command)
+    ops.append(dict(label=eng.Label, op=eng.Name, part="Mat", feat="VGroove", final=stop, kind="VGroove",
+                    step=round((thick - stop) / max(1, math.ceil((thick - stop) / V_STEP - 1e-6)), 3)))
+    c = clones[mat.Name]
+    best = max(face_names_at(c.Shape, thick), key=lambda k: c.Shape.getElement(k).Area)
+    op = PR.Create("Profile", parentJob=job)
+    op.Label = "02_T2_Profile_Mat_trim_base"
+    op.Base = [(c, [best])]
+    op.ToolController = tc2
+    op.Side = "Outside"
+    op.Direction = "CW"
+    op.processHoles = False
+    op.processPerimeter = True
+    set_depths(op, thick, stop, equal_step(thick - stop, STEP_PROFILE))
+    op.OffsetExtra = FINISH
+    edit_panel(op, ProfileGui.Command)
+    doc.recompute()
+    ramp = add_ramp(job, op)
+    ramp.Label = "02_T2_Profile_Mat_trim"
+    drop_from_list(job, op)
+    ops.append(dict(label=ramp.Label, op=ramp.Name, part="Mat", feat="trim", final=stop, kind="Profile",
+                    step=round(op.StepDown.Value, 3)))
+    fin = finish_profile(job, tc2, "03_T2_Profile_Mat_trim_Finish", [(c, [best])], "Outside", thick, stop)
+    ops.append(dict(label=fin.Label, op=fin.Name, part="Mat", feat="trimFinish", final=stop, kind="ProfileFinish"))
+    tc3 = v_controller(job)
+    eng.ToolController = tc3
+    folder.ViewObject.Visibility = False
+    mat.ViewObject.Visibility = False
+    vl.ViewObject.Visibility = False
+    set_post(job, thick)
+    doc.recompute()
+    return dict(job=job.Name, doc=doc.Name, blank=(length, width, thick), ops=ops,
+                parts=[("Mat", [GAP, GAP, L, W])])

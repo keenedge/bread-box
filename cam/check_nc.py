@@ -3,11 +3,16 @@
 #   freecadcmd -c "exec(open(r'D:\projects\breadbox\cam\check_nc.py').read())"
 # Writes cam\param_v2\per_op\check_report.txt.
 #
-# Per file: G20 and no G21, no G43/G49, only tool T2, M3 S18000, M30 at the end;
+# Per file: G20 and no G21, no G43/G49, only the tool its label names (T2, or T3 for the V-grooves),
+# M3 S18000, M30 at the end;
 # every cutter position inside the blank; the deepest Z equals the operation's final depth;
 # no cutting move (sampled every 1.5 mm) where the cutter touches a finished part (gouge);
 # no rapid move across the blank below the blank top; profiles reach their tab top (final + tab height);
 # per job, the nearest tabs of two different parts are at least 1 in apart (tab_spacing.py).
+# V-groove files (T3, J7_SlatMat) cut into the mat on purpose, so instead of the gouge check: no
+# cutting move goes below canvas + 0.2 mm (never into the canvas), the deepest Z is exactly that,
+# each groove sits on a slat joint (a whole number of slat pitches from the mat edge) and runs past
+# both mat ends, and there is one groove per joint.
 # Also estimates run time.
 
 import glob
@@ -29,12 +34,23 @@ R = 6.35 / 2
 RAPID = 5000.0    # mm/min, assumed for the time estimate
 JOBS = {
     "J12_BoxSides": (os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), ["SideLeft", "SideRight"]),
-    "J12_BoxBackTop": (os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), ["Back", "Shelf", "Top"]),
+    "J12_BoxBackTop": (os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), ["Back", "Top"]),
+    "J12_Shelf": (os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), ["Shelf"]),
     "J12_Drawer": (os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"),
                    ["DrawerFront", "DrawerBack", "DrawerSideL", "DrawerSideR"]),
     "J12_SlicingBoard": (os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), ["SlicingBoard"]),
     "J6_DrawerBottom": (os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), ["DrawerBottom"]),
+    "J7_SlatStrips": (os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"),
+                      ["Strip01", "Strip02", "Strip03", "Strip04"]),
+    "J7_SlatMat": (os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), ["Mat"]),
 }
+MODEL = os.path.join(ROOT, "BreadBox_param_v2.FCStd")
+
+
+def _dims():
+    name = os.path.basename(MODEL)[:-6]
+    doc = App.getDocument(name) if name in App.listDocuments() else App.openDocument(MODEL, True)
+    return doc.getObject("Dims")
 WORD = re.compile(r"([A-Z])(-?\d+(?:\.\d*)?)")
 
 
@@ -108,6 +124,31 @@ def gouges(pts, parts, top):
     return bad
 
 
+def vgroove_errors(moves, parts, zmin):
+    d = _dims()
+    stop = d.CanvasT.Value + 0.2
+    pitch = d.SlatPitch.Value
+    errs = []
+    if zmin < stop - 0.003:    # 0.0001 in: the inch rounding of the posted Z
+        errs.append("V below canvas + 0.2 (%.3f < %.3f)" % (zmin, stop))
+    if abs(zmin - stop) > 0.01:
+        errs.append("V deepest %.3f, want %.3f" % (zmin, stop))
+    bb = parts[0][1].BoundBox
+    cuts = [m for m in moves if m[0] == "G1" and abs(m[1].y - m[2].y) < 1e-6 and abs(m[1].x - m[2].x) > 1]
+    ys = sorted(set(round(m[1].y, 2) for m in cuts))
+    for y in ys:
+        k = (y - bb.YMin) / pitch
+        if abs(k - round(k)) > 0.01 or not 0 < round(k) < round(bb.YLength / pitch):
+            errs.append("groove at Y %.3f is not on a slat joint" % y)
+        xs = [x for m in cuts if abs(m[1].y - y) < 0.01 for x in (m[1].x, m[2].x)]
+        if min(xs) > bb.XMin - 1 or max(xs) < bb.XMax + 1:
+            errs.append("groove at Y %.3f does not run past both ends" % y)
+    want = round(bb.YLength / pitch) - 1
+    if len(ys) != want:
+        errs.append("%d grooves, want %d" % (len(ys), want))
+    return errs
+
+
 def check_job(job):
     path, labels = JOBS[job]
     doc = App.openDocument(path, True) if os.path.basename(path)[:-6] not in App.listDocuments() else \
@@ -119,8 +160,11 @@ def check_job(job):
     finals, tabs = {}, {}
     for op in jobobj.Operations.Group:
         base = op
-        while not hasattr(base, "FinalDepth"):    # ramp and tag dressups sit on top of the operation
+        while not hasattr(base, "FinalDepth") and hasattr(base, "Base"):    # dressups sit on top
             base = base.Base
+        if not hasattr(base, "FinalDepth"):    # a Custom op (the V-grooves): its own deepest Z
+            finals[op.Label] = min(c.Parameters["Z"] for c in op.Path.Commands if "Z" in c.Parameters)
+            continue
         finals[op.Label] = base.FinalDepth.Value
         tg = TabSpacing.tags_of(op)
         if tg is not None:
@@ -137,8 +181,9 @@ def check_job(job):
         for bad in ("G21", "G43", "G49"):
             if re.search(r"\b%s\b" % bad, text):
                 errs.append(bad)
+        vgroove = "_T3_" in label
         tools = set(re.findall(r"\bT(\d+)", text))
-        if tools != {"2"}:
+        if tools != ({"3"} if vgroove else {"2"}):
             errs.append("tools %s" % sorted(tools))
         if not re.search(r"\bM0?3\b.*S18000|S18000.*\bM0?3\b", text):
             errs.append("no M3 S18000")
@@ -166,7 +211,11 @@ def check_job(job):
         want = finals.get(label)
         if want is None or abs(zmin - want) > 0.01:
             errs.append("deepest %.3f, operation final depth %s" % (zmin, want))
-        g = gouges(pts, parts, T)
+        if vgroove:
+            errs += vgroove_errors(moves, parts, zmin)
+            g = []
+        else:
+            g = gouges(pts, parts, T)
         if g:
             errs.append("%d gouges, first %s" % (len(g), g[0]))
         levels = sorted(set(round(z, 3) for z in zs if z < T - 1e-3), reverse=True)
@@ -195,6 +244,13 @@ def report(results):
         lines.append("%s  blank %.0f x %.0f x %.2f mm (%.2f x %.2f x %.3f in)  estimated %.0f min" % (
             r["job"], L, W, T, L / IN, W / IN, T / IN, r["minutes"]))
         g, a, b = r["solid"]
+        if r["job"] == "J7_SlatStrips":
+            lines.append("  slat strips are 12 mm apart: the two cutter paths in each channel overlap %.2f mm and the"
+                         " facing tabs line up and join (by design, not staggered)" % (-g / 2))
+            for label, zmin, levels, t, n, errs in r["rows"]:
+                lines.append("  %-48s deepest Z %7.3f mm (%.4f in)  passes %s  %5.1f min  %s" % (
+                    label, zmin, zmin / IN, "/".join("%g" % z for z in levels), t, "OK" if not errs else "; ".join(errs)))
+            continue
         if a:
             lines.append("  solid wood between neighbouring parts: %.1f mm (%.2f in), %s / %s" % (g, g / IN, a, b))
         d, a, b = r["clear"]

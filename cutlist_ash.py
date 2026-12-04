@@ -1,7 +1,9 @@
 # Cut list and glue-up panel plan for the bread box in 12 mm laminated ash.
-# Sizes are the finished parts of BreadBox_param_v2 at 12 mm, resized to a 330 x 180 x 180 chamber (read from the model on 2026-12-03).
-# The CNC parts are cut from three blanks (see cam\README_CAM.txt); each blank is one edge-glued
-# panel, with trim on every edge. Slats and tongues are cut on the table saw from a fourth panel.
+# Sizes are the finished parts of BreadBox_param_v2 at 12 mm: 354 x 207 x 301 outside, 330 x 180 x 180
+# chamber, 8.4 mm tambour groove, plain 7 x 12 slats on canvas (read from the model on 2026-12-04).
+# The CNC parts are cut from six blanks (see cam\README_CAM.txt); each blank is one edge-glued
+# panel, with trim on every edge. The slats are cut on the CNC too, from board D planed to 7 mm, one of
+# two ways: loose strips (J7_SlatStrips) or a canvas-backed mat V-grooved into slats (J7_SlatMat).
 #   python cutlist_ash.py   ->  cutlist_ash.csv, cutlist_ash.md  (the drawing is panels_layout.svg)
 
 import csv
@@ -18,54 +20,58 @@ MAX_L = 48 * IN
 
 # name, qty, finished length (along grain), width, thickness, grain note, panel
 PARTS = [
-    ("SideLeft", 1, 294.0, 200.0, 12.0, "vertical, along the 294 height", "P1a"),
-    ("SideRight", 1, 294.0, 200.0, 12.0, "vertical, along the 294 height", "P1a"),
-    ("Back", 1, 287.4, 330.0, 12.0, "vertical, parallel to the sides (not the long side)", "P1b"),
-    ("Shelf", 1, 342.0, 194.0, 12.0, "left to right, along 342", "P1b"),
-    ("Top", 1, 342.0, 100.0, 12.0, "left to right, along 342", "P1b"),
+    ("SideLeft", 1, 301.0, 207.0, 12.0, "vertical, along the 301 height", "P1a"),
+    ("SideRight", 1, 301.0, 207.0, 12.0, "vertical, along the 301 height", "P1a"),
+    ("Back", 1, 294.4, 330.0, 12.0, "vertical, parallel to the sides (not the long side)", "P1b"),
+    ("Top", 1, 342.0, 107.0, 12.0, "left to right, along 342", "P1b"),
+    ("Shelf", 1, 342.0, 201.0, 12.0, "left to right, along 342", "P1c"),
     ("DrawerFront", 1, 326.0, 88.0, 12.0, "left to right, along 326", "P2a"),
     ("DrawerBack", 1, 308.0, 88.0, 12.0, "left to right, along 308", "P2a"),
-    ("DrawerSideL", 1, 174.0, 88.0, 12.0, "front to back, along 174", "P2a"),
-    ("DrawerSideR", 1, 174.0, 88.0, 12.0, "front to back, along 174", "P2a"),
-    ("SlicingBoard", 1, 155.0, 301.0, 12.0, "along the slots (155, not the long side)", "P2b"),
-    ("DrawerBottom", 1, 308.0, 162.0, 6.35, "side to side, along 308", "P3"),
-    ("Slat", 18, 338.0, 12.0, 8.0, "along the slat (338)", "P4"),
-    ("Tongue", 36, 20.0, 8.0, 6.0, "along the slat (20)", "P4"),
+    ("DrawerSideL", 1, 181.0, 88.0, 12.0, "front to back, along 181", "P2a"),
+    ("DrawerSideR", 1, 181.0, 88.0, 12.0, "front to back, along 181", "P2a"),
+    ("SlicingBoard", 1, 162.0, 301.0, 12.0, "along the slots (162, not the long side)", "P2b"),
+    ("DrawerBottom", 1, 308.0, 169.0, 6.35, "side to side, along 308", "P3"),
+    ("Slat", 20, 338.0, 12.0, 7.0, "along the slat (338)", "P4 or P5"),
 ]
 
 THICKNESS = {
     12.0: "12 mm panel as is",
     6.35: "glue up at 12 mm and plane to 6.35 (1/4\"), or resaw",
-    8.0: "rip 9 mm strips from the 12 mm panel, plane to 8; the 12 mm panel thickness is the slat width",
-    6.0: "rip 6 mm strips from the 12 mm panel, plane the 12 mm face to 8, crosscut at 20",
+    7.0: "board D planed to 7 mm; the CNC cuts the 12 mm slat width (J7_SlatStrips or J7_SlatMat)",
 }
 
-# Panels. P1-P3 are the CNC blanks (finished, flattened size = blank), P4 is for the table saw.
+# Panels. P1-P3 are glued CNC blanks (finished, flattened size = blank). P4 and P5 are the two slat
+# methods; make one of them. P4 is not glued: 6 pieces of board D, each one J7_SlatStrips blank.
 PANELS = [
-    ("P1a", "Box sides blank (J12_BoxSides)", 661.4, 224.0, 12.0, "SideLeft, SideRight"),
-    ("P1b", "Box back, shelf and top blank (J12_BoxBackTop)", 702.8, 352.1, 12.0, "Back, Shelf, Top"),
-    ("P2a", "Drawer blank (J12_Drawer)", 573.4, 249.4, 12.0, "DrawerFront, DrawerBack, DrawerSideL, DrawerSideR"),
-    ("P2b", "Slicing board blank (J12_SlicingBoard)", 179.0, 325.0, 12.0, "SlicingBoard (grain along X, the short side)"),
-    ("P3", "Drawer bottom blank (J6_DrawerBottom)", 332.0, 186.0, 6.35, "DrawerBottom"),
+    ("P1a", "Box sides blank (J12_BoxSides)", 675.4, 231.0, 12.0, "SideLeft, SideRight"),
+    ("P1b", "Box back and top blank (J12_BoxBackTop)", 709.8, 354.0, 12.0, "Back, Top"),
+    ("P1c", "Shelf blank (J12_Shelf)", 366.0, 225.0, 12.0, "Shelf"),
+    ("P2a", "Drawer blank (J12_Drawer)", 580.4, 249.4, 12.0, "DrawerFront, DrawerBack, DrawerSideL, DrawerSideR"),
+    ("P2b", "Slicing board blank (J12_SlicingBoard)", 186.0, 325.0, 12.0, "SlicingBoard (grain along X, the short side)"),
+    ("P3", "Drawer bottom blank (J6_DrawerBottom)", 332.0, 193.0, 6.35, "DrawerBottom"),
 ]
-SLAT_L = 338.0
-SLAT_STRIPS = 20       # 18 + 2 spare
-SLAT_RIP = 9.0
-TONGUE_STRIPS = 3      # 6 mm wide; 14 tongues per strip
-TONGUE_RIP = 6.0
+SLAT_BLANK = (362.0, 104.0, 7.0)      # J7_SlatStrips: 4 strips per blank
+SLAT_RUNS = 6                         # 24 strips: 20 + spares
+MAT_BLANK = (362.0, 264.0, 7.0)       # J7_SlatMat wood (canvas 1 mm under it: stock 8.0 in the CAM)
 
 
 def panels():
     out = []
     for pid, title, length, width, t, yields in PANELS:
         out.append(dict(id=pid, title=title, nest_l=length, nest_w=width, t=t, yields=yields))
-    length = SLAT_L
-    width = SLAT_STRIPS * SLAT_RIP + TONGUE_STRIPS * TONGUE_RIP + KERF * (SLAT_STRIPS + TONGUE_STRIPS - 1)
-    out.append(dict(id="P4", title="Slats and tongue strips (table saw)", nest_l=length, nest_w=width, t=12.0,
-                    yields="%d strips %g x 9 -> slats %g x 12 x 8 (%d + 2 spare); %d strips %g x 6 -> %d tongues 20 x 8 x 6" % (
-                        SLAT_STRIPS, length, length, SLAT_STRIPS - 2, TONGUE_STRIPS, length, TONGUE_STRIPS * int(length // (20 + KERF)))))
+    l, w, t = SLAT_BLANK
+    out.append(dict(id="P4", title="Slat strip blanks, method B (J7_SlatStrips, run %d times)" % SLAT_RUNS,
+                    nest_l=l, nest_w=w, t=t, n=SLAT_RUNS, glued=False,
+                    yields="%d pieces of board D, each 4 strips 338 x 12 x 7 -> %d strips (20 + %d spare)" % (
+                        SLAT_RUNS, 4 * SLAT_RUNS, 4 * SLAT_RUNS - 20)))
+    l, w, t = MAT_BLANK
+    out.append(dict(id="P5", title="Slat mat blank, method A (J7_SlatMat), canvas glued under it",
+                    nest_l=l, nest_w=w, t=t,
+                    yields="20 slats 338 x 12 x 7 on canvas, V-grooved apart (3 strips of board D glued up)"))
     for p in out:
-        p["rough_l"], p["rough_w"] = p["nest_l"] + 2 * END, p["nest_w"] + 2 * TRIM
+        # P4 pieces are cut from board D after it is planed to 7 mm (no snipe allowance needed): 15"
+        p["rough_l"] = p["nest_l"] + (0.75 * IN if p["id"] == "P4" else 2 * END)
+        p["rough_w"] = p["nest_w"] + (0 if p.get("glued") is False else 2 * TRIM)
         assert p["rough_l"] <= MAX_L, p["id"]
     return out
 
@@ -81,8 +87,10 @@ def fmt_in(mm):
 def main():
     plan = panels()
     net = sum(q * bf(L, W, T / IN) for _, q, L, W, T, _, _ in PARTS)
-    area = sum((p["rough_l"] / IN) * (p["rough_w"] / IN) for p in plan) / 144.0    # sq ft
-    panel_bf = sum(bf(p["rough_l"], p["rough_w"], PANEL_T / IN) for p in plan)      # all glued at 12 mm
+    # only one slat method is made: count P4 (the larger of the two in board area, x its runs)
+    used = [p for p in plan if p["id"] != "P5"]
+    area = sum(p.get("n", 1) * (p["rough_l"] / IN) * (p["rough_w"] / IN) for p in used) / 144.0    # sq ft
+    panel_bf = sum(p.get("n", 1) * bf(p["rough_l"], p["rough_w"], PANEL_T / IN) for p in used)      # at 12 mm
     buy_44 = area * 1.0 * (1 + WASTE)              # 4/4 rough planed to 12 mm
     buy_54 = area / 2 * 1.25 * (1 + WASTE)         # 5/4 rough resawn into two 12 mm boards
     buy_s2s = panel_bf * (1 + WASTE)               # surfaced 1/2" billed on actual thickness
@@ -101,15 +109,19 @@ def main():
                         fmt_in(p["rough_w"]), "%.0f x %.0f x %g" % (p["nest_l"], p["nest_w"], p["t"]), p["yields"]])
 
     lines = ["# Bread box cut list - 12 mm laminated ash", "",
-             "Finished sizes are from BreadBox_param_v2 at 12 mm, 330 x 180 x 180 chamber (2026-12-03). Grain runs along the length of",
+             "Finished sizes are from BreadBox_param_v2 at 12 mm: 354 x 207 x 301 outside, 330 x 180 x 180 chamber (2026-12-04). Grain runs along the length of",
              "every part; on the CNC blanks it runs along the blank's long side (X). Panels are edge-glued, at most",
-             "48\" long and at most 14.5\" wide (one pass on a 15\" planer), with 2\" spare at each end and 1/4\" trim on each long edge. P1a-P3 finish to the CNC blank sizes in cam\\README_CAM.txt.", "",
+             "48\" long and at most 14.5\" wide (one pass on a 15\" planer), with 2\" spare at each end and 1/4\" trim on each long edge. P1a-P3 finish to the CNC blank sizes in cam\\README_CAM.txt.",
+             "The slats come from board D planed to 7 mm, by ONE of two CNC methods: P4 (loose strips, J7_SlatStrips, run 6 times)",
+             "or P5 (a glued-up mat with canvas under it, J7_SlatMat). Board feet below count P4.", "",
              "## Parts", "",
              "| Part | Qty | L x W x T (mm) | L x W x T (in) | Grain | Panel |", "|---|---|---|---|---|---|"]
     for name, q, L, W, T, grain, src in PARTS:
         lines.append("| %s | %d | %g x %g x %g | %s x %s x %.3f | %s | %s |" % (
             name, q, L, W, T, fmt_in(L), fmt_in(W), T / IN, grain, src))
-    lines += ["", "Not wood: crumb tray (sheet metal), drawer pull and tambour handle (round bar, 10 and 8 mm).", "",
+    lines += ["", "Not wood: crumb tray (sheet metal), drawer pull and tambour handle (round bar, 10 and 8 mm),",
+              "tambour canvas (about 1 mm cotton duck or linen: 308 x 240 mm for method B, glued to the back of the slats",
+              "15 mm in from each end; for method A, the whole 362 x 264 mat, cut back 15 mm from each slat end after).", "",
               "## Thickness", ""]
     for t, text in sorted(THICKNESS.items()):
         lines.append("- %g mm parts: %s" % (t, text))
@@ -128,7 +140,8 @@ def main():
               "| Buy: surfaced 1/2\" billed on actual thickness, +20%% | %.1f |" % buy_s2s, "",
               "Assumptions: 1 bf = 144 cubic inches at nominal thickness; 4/4 rough is billed as 1\" thick and planed",
               "down to 12 mm; 20% extra for defects, jointing glue lines and planer snipe. P3 (the drawer bottom) is",
-              "counted as a 12 mm glue-up planed to 6.35. 5/4 rough (about 32 mm) resaws into two 12 mm boards;",
+              "counted as a 12 mm glue-up planed to 6.35, the slat blanks as 12 mm planed to 7.",
+              "5/4 rough (about 32 mm) resaws into two 12 mm boards;",
               "4/4 cannot. Surfaced 1/2\" stock planes to 12 mm.", ""]
     with open(os.path.join(HERE, "cutlist_ash.md"), "w") as f:
         f.write("\n".join(lines))

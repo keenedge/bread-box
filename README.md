@@ -3,22 +3,33 @@
 A parametric bread box in ash, modelled in FreeCAD 1.1 and cut on an Onefinity Elite Foreman
 (48 x 48) with a Masso G3 controller.
 
-The box is 354 W x 200 D x 294 H mm (a 330 x 180 x 180 chamber). It has:
+The box is 354 W x 207 D x 301 H mm (a 330 x 180 x 180 chamber). It has:
 
-- a tambour door running in grooves in the sides;
+- a tambour door of 20 plain ash slats (338 x 12 x 7 mm) on a canvas backing, running in 8.4 mm
+  grooves in the sides;
 - a shelf;
 - a Top that laps the Back;
 - a drawer with a slicing board.
 
 ## Current spec
 
-- Stock: 12 mm (0.472 in) ash. The drawer bottom is 6.35 mm (1/4 in). The panels are glued up from
-  4/4 boards, each panel at most 14.5 in wide so it fits a 15 in planer.
-- Tool: one 1/4 in (6.35 mm) 2-flute flat endmill (T2) for every operation.
+- Stock: 12 mm (0.472 in) ash. The drawer bottom is 6.35 mm (1/4 in); the slats are 7 mm, from
+  board D. The panels are glued up from 4/4 boards, each panel at most 14.5 in wide so it fits a
+  15 in planer.
+- Tool: one 1/4 in (6.35 mm) 2-flute flat endmill (T2) for every operation, except the V-grooves of
+  the slat mat (method A), which use T3, a 30 deg V-bit.
+- Slats, made on the CNC one of two ways (pick one):
+  - Method B, J7_SlatStrips: loose 12 mm strips, 4 per 15 in piece of board D planed to 7 mm. Run
+    it on 6 pieces (24 strips, 20 needed), then glue the strips to the canvas.
+  - Method A, J7_SlatMat: glue up a 7 mm mat from 3 strips of board D, glue the canvas over its
+    back, lay it canvas down; T3 cuts a V at every slat joint down to 0.2 mm above the canvas, T2
+    trims the edges. No tabs: tape or clamp it outside the trim.
 - Speeds and feeds: 18000 rpm spindle, 145 in/min feed, 35 in/min plunge and ramp.
   - Roughing enters on a 5 deg ramp and leaves 0.3 mm on the walls.
   - A full-depth climb finish pass follows each roughing pass.
-  - Each part is held by 8 tabs, 12 x 6 mm. Facing tabs of neighbouring parts are staggered.
+  - Each part is held by 8 tabs, 12 x 6 mm (3 mm high on the drawer bottom). Facing tabs of
+    neighbouring parts are staggered. Slat strips: 4 tabs each, 3 mm high, lined up so facing
+    tabs join.
 - Nesting: neighbouring parts are 1 in + 2 tab widths (49.4 mm) apart, which leaves at least
   1 in of solid wood between cuts.
 - Post: Masso G3, inches (G20), one .nc file per operation.
@@ -35,18 +46,20 @@ work done by hand.
 | `BreadBox_param_v2.FCStd` | The current parametric model. Edit its `Dims` spreadsheet to change sizes. |
 | `BreadBox_param_v2.step`, `BreadBox_param_v2_*.png` | STEP export and renders of the current model (closed, open, rear and joint details) |
 | `validate_model.py` | Checks the model for overlaps, joint clashes and the tambour track |
-| `cam/param_v2/BreadBox_CAM_12mm.FCStd` | The CAM file with all 5 jobs: BoxSides, BoxBackTop, Drawer, SlicingBoard, DrawerBottom |
+| `cam/param_v2/BreadBox_CAM_12mm.FCStd` | The CAM file with all 8 jobs: BoxSides, BoxBackTop, Shelf, Drawer, SlicingBoard, DrawerBottom, SlatStrips, SlatMat |
 | `cam/param_v2/per_op/` | The posted G-code, one file per operation, and `check_report.txt` |
 | `cam/build_cam_12mm.py` | Builds the CAM jobs from the model (nesting, pockets, ramps, finish passes, tabs) |
 | `cam/post_per_op.py` | Posts every job to per-operation .nc files |
-| `cam/check_nc.py` | Checks the .nc files: units, tool, depths, gouges, blank limits, tabs, and the solid wood and tab spacing between parts |
+| `cam/check_nc.py` | Checks the .nc files: units, tool, depths, gouges, blank limits, tabs, and the solid wood and tab spacing between parts; for the V-grooves, depth above the canvas and groove positions |
 | `cam/tab_spacing.py` | Staggers the tabs that face another part, so that no two parts' tabs are within 38 mm |
+| `cam/cam_ops_dump.py`, `cam/cam_ops.json` | Operation settings dumped from the CAM file (in FreeCAD) for the pass table |
 | `cam/cam_passes.py`, `cam/cam_passes.md` | Table of passes, feeds and run times |
+| `cam/readme_cam_write.py`, `cam/readme_cam_runorder.py`, `cam/README_CAM.tmpl` | Rewrite `README_CAM.txt` (run order, run times, check result) from the template and the check report |
 | `cam/README_CAM.txt` | Shop sheet for running the jobs |
 | `cutlist_ash.py`, `cutlist_ash.md/.csv` | Cut list and glued panels |
-| `cutlist_ash_boards.py`, `cutlist_ash_boards.md`, `boards_layout.svg` | How the four 9 ft boards break down into strips. Each crosscut is 4 in longer than its panel (2 in spare each end). The same drawing is section 1 of `panels_layout.svg`. |
+| `cutlist_ash_boards.py`, `cutlist_ash_boards.md`, `boards_layout.svg` | How the four 9 ft boards break down into strips: A-C for the panels, D for the slats. Each crosscut is 4 in longer than its panel (2 in spare each end), except the 15 in slat pieces. The same drawing is section 1 of `panels_layout.svg`. |
 | `panels_layout.py`, `panels_layout.svg/.json` | The shop drawing. It shows the board breakdown first, then each panel with its strips and the parts nested on it, tabs included. |
-| `panels_layout.pdf` | The same drawing for printing: one US Letter landscape page per section (boards, P1a to P3, P4). Each page is at a fixed scale (1:3 to 1:12) with a scale bar, dimensions and a title block listing that job's .nc files. Print it at 100%. |
+| `panels_layout.pdf` | The same drawing for printing: one US Letter landscape page per section (boards, P1a to P3, P4 slat strips, P5 slat mat), 9 pages. Each page is at a fixed scale (1:2 to 1:12) with a scale bar, dimensions and a title block listing that job's .nc files. Print it at 100%. |
 | `backups/` (not in git) | Dated local copies from before the repo existed |
 
 ## Rebuild after a model change
@@ -62,13 +75,40 @@ exec(open(r"D:\projects\breadbox\cam\check_nc.py").read())        # 3. check the
 
 Then rebuild the cut list and the drawings:
 
+```python
+import cam_ops_dump; cam_ops_dump.run()                           # 4. operation settings -> cam_ops.json
 ```
-python cutlist_ash.py                                             # 4. cut list (plain Python)
+
+```
+python cutlist_ash.py                                             # 5. cut list (plain Python)
+python cutlist_ash_boards.py                                      # 6. board breakdown
+python cam\cam_passes.py                                          # 7. pass table
 ```
 
 ```python
-exec(open(r"D:\projects\breadbox\panels_layout.py").read())       # 5. panel layout SVG + PDF (in FreeCAD)
+exec(open(r"D:\projects\breadbox\panels_layout.py").read())       # 8. panel layout SVG + PDF (in FreeCAD)
 ```
 
+`check_nc.py` takes several minutes; it can also run outside the GUI:
+`freecadcmd -c "exec(open(r'D:\projects\breadbox\cam\check_nc.py').read())"`.
+
+## Build steps
+
+1. Boards: follow `cutlist_ash_boards.md`. Plane A-C to 12 mm and glue up the panels; plane
+   board D to 7 mm for the slats.
+2. CNC: run the jobs in `cam/README_CAM.txt` (J12 and J6 jobs, then ONE of the two slat jobs).
+3. Cut the parts free of their tabs and sand the tab stubs flush. Hand work: the slicing board's
+   underside corner ease, the crumb tray, the pull and the handle.
+4. Slats:
+   - Method B: lay the 20 strips face down on a flat board, tight edge to edge and square, with
+     their ends lined up; glue the canvas (308 x 240 mm) on with its ends 15 mm in from each slat
+     end, so only wood runs in the grooves. Flex the door once the glue is dry.
+   - Method A: after the job, cut the canvas back 15 mm from each slat end and flex the mat
+     joint by joint: the 0.2 mm of wood left over the canvas at each V breaks cleanly.
+5. Dry-fit the box. The grooves are closed, so the tambour door goes in at glue-up: glue the
+   Shelf, Back and Top to one side, slide the door into that side's groove, then add the other
+   side. Fit the drawer and the slicing board last.
+
 If the CAM rebuild stops with "label ... is taken", save, close and reopen the CAM document, then
-run it again.
+run it again. Do not open the CAM operations' task panels while a script runs: an operation created
+in a job with two tool controllers asks which to use, and that dialog stalls a script.

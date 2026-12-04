@@ -21,11 +21,9 @@ from Path.Post.Utils import FilenameGenerator
 
 ROOT = r"D:\projects\breadbox"
 OUT_DIR = os.path.join(ROOT, "cam", "param_v2", "per_op")
-JOBS = [("BreadBox_CAM_12mm", os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), "J12_BoxSides"),
-        ("BreadBox_CAM_12mm", os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), "J12_BoxBackTop"),
-        ("BreadBox_CAM_12mm", os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), "J12_Drawer"),
-        ("BreadBox_CAM_12mm", os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), "J12_SlicingBoard"),
-        ("BreadBox_CAM_12mm", os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"), "J6_DrawerBottom")]
+_CAM = ("BreadBox_CAM_12mm", os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"))
+JOBS = [_CAM + (label,) for label in ("J12_BoxSides", "J12_BoxBackTop", "J12_Shelf", "J12_Drawer",
+                                      "J12_SlicingBoard", "J6_DrawerBottom", "J7_SlatStrips", "J7_SlatMat")]
 
 
 def _doc(name, path):
