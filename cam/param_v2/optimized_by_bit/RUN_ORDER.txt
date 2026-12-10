@@ -1,0 +1,89 @@
+Bits: T2 = 1/4in DOWNCUT, T4 = 1/4in UPCUT (same 6.35 mm diameter), T3 = 30deg V-bit (slat mat only).
+Re-zero Z on the spoilboard after every bit change (no tool-length offset in the files).
+The toolpaths are the checked ones in cam\param_v2\per_op; only the bit and the order differ.
+
+
+P1b J12_BoxBackTop
+  J12_BoxBackTop-01_T2_Pocket_Back_EndRabbetAndShelfDado.nc
+  J12_BoxBackTop-02_T2_Pocket_Back_EndRabbetAndShelfDado_Finish.nc
+  J12_BoxBackTop-03_T2_Pocket_Back_EndRabbet.nc
+  J12_BoxBackTop-04_T2_Pocket_Back_EndRabbet_Finish.nc
+  J12_BoxBackTop-05_T2_Pocket_Back_ShelfDado.nc
+  J12_BoxBackTop-06_T2_Pocket_Back_ShelfDado_Finish.nc
+  J12_BoxBackTop-07_T2_Pocket_Top_LipRabbet.nc
+  J12_BoxBackTop-08_T2_Pocket_Top_LipRabbet_Finish.nc
+  J12_BoxBackTop-09_T2_Pocket_Top_LipEase.nc
+  J12_BoxBackTop-10_T2_Pocket_Top_LipEase_Finish.nc
+  J12_BoxBackTop-11_T4_Profile_Back_outline.nc
+  J12_BoxBackTop-12_T4_Profile_Top_outline.nc
+  J12_BoxBackTop-13_T2_Profile_Back_outline_Finish.nc
+  J12_BoxBackTop-14_T2_Profile_Top_outline_Finish.nc
+
+P1a J12_BoxSides
+  J12_BoxSides-01_T2_Pocket_SideLeft_TambourGroove.nc
+  J12_BoxSides-02_T2_Pocket_SideLeft_TambourGroove_Finish.nc
+  J12_BoxSides-03_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet.nc
+  J12_BoxSides-04_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet_Finish.nc
+  J12_BoxSides-05_T2_Pocket_SideRight_TambourGroove.nc
+  J12_BoxSides-06_T2_Pocket_SideRight_TambourGroove_Finish.nc
+  J12_BoxSides-07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet.nc
+  J12_BoxSides-08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish.nc
+  J12_BoxSides-09_T4_Profile_SideLeft_outline.nc
+  J12_BoxSides-10_T4_Profile_SideRight_outline.nc
+  J12_BoxSides-11_T2_Profile_SideLeft_outline_Finish.nc
+  J12_BoxSides-12_T2_Profile_SideRight_outline_Finish.nc
+
+P2a J12_Drawer
+  J12_Drawer-01_T2_Pocket_DrawerFront_BoardRabbet.nc
+  J12_Drawer-02_T2_Pocket_DrawerFront_BoardRabbet_Finish.nc
+  J12_Drawer-03_T2_Pocket_DrawerFront_BottomGrooveAndSideDados.nc
+  J12_Drawer-04_T2_Pocket_DrawerFront_BottomGrooveAndSideDados_Finish.nc
+  J12_Drawer-05_T2_Pocket_DrawerBack_BoardRabbet.nc
+  J12_Drawer-06_T2_Pocket_DrawerBack_BoardRabbet_Finish.nc
+  J12_Drawer-07_T2_Pocket_DrawerBack_BottomGroove.nc
+  J12_Drawer-08_T2_Pocket_DrawerBack_BottomGroove_Finish.nc
+  J12_Drawer-09_T2_Pocket_DrawerSideL_BoardRabbet.nc
+  J12_Drawer-10_T2_Pocket_DrawerSideL_BoardRabbet_Finish.nc
+  J12_Drawer-11_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado.nc
+  J12_Drawer-12_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish.nc
+  J12_Drawer-13_T2_Pocket_DrawerSideR_BoardRabbet.nc
+  J12_Drawer-14_T2_Pocket_DrawerSideR_BoardRabbet_Finish.nc
+  J12_Drawer-15_T2_Pocket_DrawerSideR_BottomGrooveAndBackDado.nc
+  J12_Drawer-16_T2_Pocket_DrawerSideR_BottomGrooveAndBackDado_Finish.nc
+  J12_Drawer-17_T4_Profile_DrawerFront_outline.nc
+  J12_Drawer-18_T4_Profile_DrawerBack_outline.nc
+  J12_Drawer-19_T4_Profile_DrawerSideL_outline.nc
+  J12_Drawer-20_T4_Profile_DrawerSideR_outline.nc
+  J12_Drawer-21_T2_Profile_DrawerFront_outline_Finish.nc
+  J12_Drawer-22_T2_Profile_DrawerBack_outline_Finish.nc
+  J12_Drawer-23_T2_Profile_DrawerSideL_outline_Finish.nc
+  J12_Drawer-24_T2_Profile_DrawerSideR_outline_Finish.nc
+
+P1c J12_Shelf
+  J12_Shelf-01_T4_Profile_Shelf_outline.nc
+  J12_Shelf-02_T2_Profile_Shelf_outline_Finish.nc
+
+P2b J12_SlicingBoard
+  J12_SlicingBoard-01_T2_Pocket_SlicingBoard_Slots.nc
+  J12_SlicingBoard-02_T2_Pocket_SlicingBoard_Slots_Finish.nc
+  J12_SlicingBoard-03_T4_Profile_SlicingBoard_outline.nc
+  J12_SlicingBoard-04_T2_Profile_SlicingBoard_outline_Finish.nc
+
+P3 J6_DrawerBottom
+  J6_DrawerBottom-01_T4_Profile_DrawerBottom_outline.nc
+  J6_DrawerBottom-02_T2_Profile_DrawerBottom_outline_Finish.nc
+
+P5 J7_SlatMat
+  J7_SlatMat-01_T3_VGroove_Mat_joints.nc
+  J7_SlatMat-02_T4_Profile_Mat_trim.nc
+  J7_SlatMat-03_T2_Profile_Mat_trim_Finish.nc
+
+P4 J7_SlatStrips
+  J7_SlatStrips-01_T4_Profile_Strip01_outline.nc
+  J7_SlatStrips-02_T4_Profile_Strip02_outline.nc
+  J7_SlatStrips-03_T4_Profile_Strip03_outline.nc
+  J7_SlatStrips-04_T4_Profile_Strip04_outline.nc
+  J7_SlatStrips-05_T2_Profile_Strip01_outline_Finish.nc
+  J7_SlatStrips-06_T2_Profile_Strip02_outline_Finish.nc
+  J7_SlatStrips-07_T2_Profile_Strip03_outline_Finish.nc
+  J7_SlatStrips-08_T2_Profile_Strip04_outline_Finish.nc
