@@ -18,3 +18,4 @@ __pycache__/
 .~lock.*
 Thumbs.db
 desktop.ini
+cam/param_v2/*_nc.zip
