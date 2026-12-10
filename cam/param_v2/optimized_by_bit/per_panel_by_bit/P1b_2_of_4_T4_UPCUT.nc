@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
 T4 M6
 M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_BoxBackTop)
@@ -131,7 +130,6 @@ G0 X15.6594 Y13.7622 Z0.6693
 (Finish operation: 11_T2_Profile_Back_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-12_T4_Profile_Top_outline =====)
 (Exported by FreeCAD)
@@ -149,9 +147,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-T4 M6
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_BoxBackTop)
 (Begin operation: 13_T2_Profile_Top_outline)
 (Machine units: in/min)
@@ -265,6 +260,6 @@ G0 X31.0934 Y11.2676 Z0.6693
 (Finish operation: 13_T2_Profile_Top_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

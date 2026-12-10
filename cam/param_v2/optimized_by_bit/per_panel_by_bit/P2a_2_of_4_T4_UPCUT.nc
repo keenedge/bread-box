@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_Drawer)
 (Begin toolchange)
-M5
 T4 M6
 M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_Drawer)
@@ -131,7 +130,6 @@ G0 X16.2307 Y5.6594 Z0.6693
 (Finish operation: 17_T2_Profile_DrawerFront_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-18_T4_Profile_DrawerBack_outline =====)
 (Exported by FreeCAD)
@@ -149,9 +147,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_Drawer)
 (Begin toolchange)
-M5
-T4 M6
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_Drawer)
 (Begin operation: 19_T2_Profile_DrawerBack_outline)
 (Machine units: in/min)
@@ -265,7 +260,6 @@ G0 X15.5221 Y9.4989 Z0.6693
 (Finish operation: 19_T2_Profile_DrawerBack_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-19_T4_Profile_DrawerSideL_outline =====)
 (Exported by FreeCAD)
@@ -283,9 +277,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_Drawer)
 (Begin toolchange)
-M5
-T4 M6
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_Drawer)
 (Begin operation: 21_T2_Profile_DrawerSideL_outline)
 (Machine units: in/min)
@@ -407,7 +398,6 @@ G0 X25.3921 Y5.6594 Z0.6693
 (Finish operation: 21_T2_Profile_DrawerSideL_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-20_T4_Profile_DrawerSideR_outline =====)
 (Exported by FreeCAD)
@@ -425,9 +415,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_Drawer)
 (Begin toolchange)
-M5
-T4 M6
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_Drawer)
 (Begin operation: 23_T2_Profile_DrawerSideR_outline)
 (Machine units: in/min)
@@ -549,6 +536,6 @@ G0 X25.3921 Y9.4989 Z0.6693
 (Finish operation: 23_T2_Profile_DrawerSideR_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

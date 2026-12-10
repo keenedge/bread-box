@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
-M5
 T4 M6
 M3 S18000
 (Finish operation: T4 1/4in UPCUT J7_SlatStrips)
@@ -78,7 +77,6 @@ G0 X15.4709 Y0.9630 Z0.4724
 (Finish operation: 01_T2_Profile_Strip01_outline)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-02_T4_Profile_Strip02_outline =====)
 (Exported by FreeCAD)
@@ -96,8 +94,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 03_T2_Profile_Strip02_outline)
 (Machine units: in/min)
@@ -158,7 +154,6 @@ G0 X15.4709 Y1.9079 Z0.4724
 (Finish operation: 03_T2_Profile_Strip02_outline)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-03_T4_Profile_Strip03_outline =====)
 (Exported by FreeCAD)
@@ -176,8 +171,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 05_T2_Profile_Strip03_outline)
 (Machine units: in/min)
@@ -238,7 +231,6 @@ G0 X15.4709 Y2.8528 Z0.4724
 (Finish operation: 05_T2_Profile_Strip03_outline)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-04_T4_Profile_Strip04_outline =====)
 (Exported by FreeCAD)
@@ -256,8 +248,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 07_T2_Profile_Strip04_outline)
 (Machine units: in/min)
@@ -318,7 +308,6 @@ G0 X15.4709 Y3.7977 Z0.4724
 (Finish operation: 07_T2_Profile_Strip04_outline)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-05_T2_Profile_Strip01_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -336,9 +325,9 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J7_SlatStrips)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T2 1/4in DOWNCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T2 DOWNCUT ZERO Z
+M5
 M0
 T2 M6
 M3 S18000
@@ -378,7 +367,6 @@ G0 X15.4624 Y0.9545 Z0.4724
 (Finish operation: 02_T2_Profile_Strip01_outline_Finish)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-06_T2_Profile_Strip02_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -396,8 +384,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J7_SlatStrips)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
 (Begin operation: 04_T2_Profile_Strip02_outline_Finish)
 (Machine units: in/min)
@@ -434,7 +420,6 @@ G0 X15.4624 Y1.8994 Z0.4724
 (Finish operation: 04_T2_Profile_Strip02_outline_Finish)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-07_T2_Profile_Strip03_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -452,8 +437,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J7_SlatStrips)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
 (Begin operation: 06_T2_Profile_Strip03_outline_Finish)
 (Machine units: in/min)
@@ -490,7 +473,6 @@ G0 X15.4624 Y2.8443 Z0.4724
 (Finish operation: 06_T2_Profile_Strip03_outline_Finish)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-08_T2_Profile_Strip04_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -508,8 +490,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J7_SlatStrips)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
 (Begin operation: 08_T2_Profile_Strip04_outline_Finish)
 (Machine units: in/min)
@@ -546,7 +526,6 @@ G0 X15.4624 Y3.7892 Z0.4724
 (Finish operation: 08_T2_Profile_Strip04_outline_Finish)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-09_T4_Profile_Strip01_outline_Release =====)
 (Exported by FreeCAD)
@@ -564,9 +543,9 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T4 UPCUT ZERO Z
+M5
 M0
 T4 M6
 M3 S18000
@@ -606,7 +585,6 @@ G0 X15.4624 Y0.9545 Z0.4724
 (Finish operation: 02_T2_Profile_Strip01_outline_Finish)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-10_T4_Profile_Strip02_outline_Release =====)
 (Exported by FreeCAD)
@@ -624,8 +602,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 04_T2_Profile_Strip02_outline_Finish)
 (Machine units: in/min)
@@ -662,7 +638,6 @@ G0 X15.4624 Y1.8994 Z0.4724
 (Finish operation: 04_T2_Profile_Strip02_outline_Finish)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-11_T4_Profile_Strip03_outline_Release =====)
 (Exported by FreeCAD)
@@ -680,8 +655,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 06_T2_Profile_Strip03_outline_Finish)
 (Machine units: in/min)
@@ -718,7 +691,6 @@ G0 X15.4624 Y2.8443 Z0.4724
 (Finish operation: 06_T2_Profile_Strip03_outline_Finish)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatStrips-12_T4_Profile_Strip04_outline_Release =====)
 (Exported by FreeCAD)
@@ -736,8 +708,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 08_T2_Profile_Strip04_outline_Finish)
 (Machine units: in/min)
@@ -774,6 +744,6 @@ G0 X15.4624 Y3.7892 Z0.4724
 (Finish operation: 08_T2_Profile_Strip04_outline_Finish)
 (Begin postamble)
 G0 Z0.4724
-M05
 G17 G54 G90 G80 G40
+M5
 M30

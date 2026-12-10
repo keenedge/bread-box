@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_SlicingBoard)
 (Begin toolchange)
-M5
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_SlicingBoard)
@@ -714,7 +713,6 @@ G0 Z0.6693
 (Finish operation: 01_T2_Pocket_SlicingBoard_Slots)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_SlicingBoard-02_T2_Pocket_SlicingBoard_Slots_Finish =====)
 (Exported by FreeCAD)
@@ -732,9 +730,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_SlicingBoard)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_SlicingBoard)
 (Begin operation: 02_T2_Pocket_SlicingBoard_Slots_Finish)
 (Machine units: in/min)
@@ -903,6 +898,6 @@ G0 Z0.6693
 (Finish operation: 02_T2_Pocket_SlicingBoard_Slots_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

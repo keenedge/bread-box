@@ -46,6 +46,31 @@ def retool(text, tool):
     return text.replace("T2 1/4in flat", "%s %s" % (tool, BIT[tool]))
 
 
+def spindle_once(lines):
+    """Keep the spindle running through a joined file: drop every M5/M05, then stop it only before each
+    M0 pause and the final M30, and drop an M3 when it is already running and a repeat call of the
+    same tool."""
+    out, on, tool = [], False, None
+    for ln in lines:
+        s = ln.strip()
+        if re.match(r"^T\d+ M6$", s):
+            if s == tool:
+                continue          # same bit again: no tool change (the MASSO would stop for it)
+            tool = s
+        if s in ("M5", "M05"):
+            continue
+        if s in ("M0", "M30"):
+            if on:
+                out.append("M5")
+                on = False
+        elif s.startswith("M3 "):
+            if on:
+                continue
+            on = True
+        out.append(ln)
+    return out
+
+
 def main(name):
     out = os.path.join(HERE, "param_v2", name)
     per_op, per_panel = os.path.join(out, "per_op"), os.path.join(out, "per_panel")
@@ -102,7 +127,7 @@ def main(name):
                 lines.append(ln)
             summary.append((job, new))
         with open(os.path.join(per_panel, "%s_%s.nc" % (PANEL[job], job)), "w", encoding="utf-8", newline="\r\n") as fh:
-            fh.write("\n".join(lines) + "\n")
+            fh.write("\n".join(spindle_once(lines)) + "\n")
         # one file per bit stage: no reliance on the controller pausing mid-file
         for k, (t, ops) in enumerate(stages, 1):
             body = ["(%s %s - STAGE %d OF %d: %s %s. Load %s, zero Z on the SPOILBOARD, run.)"
@@ -115,7 +140,7 @@ def main(name):
                     body.append(ln)
             fn = "%s_%d_of_%d_%s_%s.nc" % (PANEL[job], k, len(stages), t, BIT[t].split()[-1].replace("V-bit", "VBIT"))
             with open(os.path.join(per_stage, fn), "w", encoding="utf-8", newline="\r\n") as fh:
-                fh.write("\n".join(body) + "\n")
+                fh.write("\n".join(spindle_once(body)) + "\n")
     shutil.copy2(os.path.join(SRC, "check_report.txt"), per_op)
     with open(os.path.join(out, "RUN_ORDER.txt"), "w", encoding="utf-8") as fh:
         fh.write("USE per_panel_by_bit\\ ON THE MASSO: one file per panel per bit, run in order 1, 2, 3 (, 4).\n"

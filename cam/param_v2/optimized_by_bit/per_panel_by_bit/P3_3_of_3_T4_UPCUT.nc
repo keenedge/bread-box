@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J6_DrawerBottom)
 (Begin toolchange)
-M5
 T4 M6
 M3 S18000
 (Finish operation: T4 1/4in UPCUT J6_DrawerBottom)
@@ -70,6 +69,6 @@ G0 X15.9486 Y9.7454 Z0.4469
 (Finish operation: 02_T2_Profile_DrawerBottom_outline_Finish)
 (Begin postamble)
 G0 Z0.4469
-M05
 G17 G54 G90 G80 G40
+M5
 M30

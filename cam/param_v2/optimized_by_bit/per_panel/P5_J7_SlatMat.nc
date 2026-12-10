@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T3 30deg V-bit J7_SlatMat)
 (Begin toolchange)
-M5
 T3 M6
 M3 S18000
 (Finish operation: T3 30deg V-bit J7_SlatMat)
@@ -226,7 +225,6 @@ G0 Z0.5118
 (Finish operation: 01_T3_VGroove_Mat_joints)
 (Begin postamble)
 G0 Z0.5118
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatMat-02_T4_Profile_Mat_trim =====)
 (Exported by FreeCAD)
@@ -244,9 +242,9 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J7_SlatMat)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T4 UPCUT ZERO Z
+M5
 M0
 T4 M6
 M3 S18000
@@ -288,7 +286,6 @@ G0 Z0.5118
 (Finish operation: 02_T2_Profile_Mat_trim)
 (Begin postamble)
 G0 Z0.5118
-M05
 G17 G54 G90 G80 G40
 (===== J7_SlatMat-03_T2_Profile_Mat_trim_Finish =====)
 (Exported by FreeCAD)
@@ -306,9 +303,9 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J7_SlatMat)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T2 1/4in DOWNCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T2 DOWNCUT ZERO Z
+M5
 M0
 T2 M6
 M3 S18000
@@ -335,6 +332,6 @@ G0 Z0.5118
 (Finish operation: 03_T2_Profile_Mat_trim_Finish)
 (Begin postamble)
 G0 Z0.5118
-M05
 G17 G54 G90 G80 G40
+M5
 M30

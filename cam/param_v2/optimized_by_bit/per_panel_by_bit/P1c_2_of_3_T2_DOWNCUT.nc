@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Shelf)
 (Begin toolchange)
-M5
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Shelf)
@@ -76,6 +75,6 @@ G0 X16.8679 Y10.1253 Z0.6693
 (Finish operation: 02_T2_Profile_Shelf_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

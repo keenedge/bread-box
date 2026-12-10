@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J6_DrawerBottom)
 (Begin toolchange)
-M5
 T4 M6
 M3 S18000
 (Finish operation: T4 1/4in UPCUT J6_DrawerBottom)
@@ -86,7 +85,6 @@ G0 X15.9571 Y9.7539 Z0.4469
 (Finish operation: 01_T2_Profile_DrawerBottom_outline)
 (Begin postamble)
 G0 Z0.4469
-M05
 G17 G54 G90 G80 G40
 (===== J6_DrawerBottom-02_T2_Profile_DrawerBottom_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -104,9 +102,9 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J6_DrawerBottom)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T2 1/4in DOWNCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T2 DOWNCUT ZERO Z
+M5
 M0
 T2 M6
 M3 S18000
@@ -162,7 +160,6 @@ G0 X15.9486 Y9.7454 Z0.4469
 (Finish operation: 02_T2_Profile_DrawerBottom_outline_Finish)
 (Begin postamble)
 G0 Z0.4469
-M05
 G17 G54 G90 G80 G40
 (===== J6_DrawerBottom-03_T4_Profile_DrawerBottom_outline_Release =====)
 (Exported by FreeCAD)
@@ -180,9 +177,9 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J6_DrawerBottom)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T4 UPCUT ZERO Z
+M5
 M0
 T4 M6
 M3 S18000
@@ -238,6 +235,6 @@ G0 X15.9486 Y9.7454 Z0.4469
 (Finish operation: 02_T2_Profile_DrawerBottom_outline_Finish)
 (Begin postamble)
 G0 Z0.4469
-M05
 G17 G54 G90 G80 G40
+M5
 M30

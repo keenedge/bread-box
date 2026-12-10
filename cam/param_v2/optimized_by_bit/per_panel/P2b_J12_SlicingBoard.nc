@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_SlicingBoard)
 (Begin toolchange)
-M5
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_SlicingBoard)
@@ -714,7 +713,6 @@ G0 Z0.6693
 (Finish operation: 01_T2_Pocket_SlicingBoard_Slots)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_SlicingBoard-02_T2_Pocket_SlicingBoard_Slots_Finish =====)
 (Exported by FreeCAD)
@@ -732,8 +730,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_SlicingBoard)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_SlicingBoard)
 (Begin operation: 02_T2_Pocket_SlicingBoard_Slots_Finish)
 (Machine units: in/min)
@@ -902,7 +898,6 @@ G0 Z0.6693
 (Finish operation: 02_T2_Pocket_SlicingBoard_Slots_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_SlicingBoard-03_T4_Profile_SlicingBoard_outline =====)
 (Exported by FreeCAD)
@@ -920,9 +915,9 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_SlicingBoard)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T4 UPCUT ZERO Z
+M5
 M0
 T4 M6
 M3 S18000
@@ -1039,7 +1034,6 @@ G0 X10.0583 Y14.0116 Z0.6693
 (Finish operation: 03_T2_Profile_SlicingBoard_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_SlicingBoard-04_T2_Profile_SlicingBoard_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -1057,9 +1051,9 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_SlicingBoard)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T2 1/4in DOWNCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T2 DOWNCUT ZERO Z
+M5
 M0
 T2 M6
 M3 S18000
@@ -1115,7 +1109,6 @@ G0 X10.0498 Y14.0031 Z0.6693
 (Finish operation: 04_T2_Profile_SlicingBoard_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_SlicingBoard-05_T4_Profile_SlicingBoard_outline_Release =====)
 (Exported by FreeCAD)
@@ -1133,9 +1126,9 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_SlicingBoard)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T4 UPCUT ZERO Z
+M5
 M0
 T4 M6
 M3 S18000
@@ -1191,6 +1184,6 @@ G0 X10.0498 Y14.0031 Z0.6693
 (Finish operation: 04_T2_Profile_SlicingBoard_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

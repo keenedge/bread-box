@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J7_SlatMat)
 (Begin toolchange)
-M5
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J7_SlatMat)
@@ -41,6 +40,6 @@ G0 Z0.5118
 (Finish operation: 03_T2_Profile_Mat_trim_Finish)
 (Begin postamble)
 G0 Z0.5118
-M05
 G17 G54 G90 G80 G40
+M5
 M30

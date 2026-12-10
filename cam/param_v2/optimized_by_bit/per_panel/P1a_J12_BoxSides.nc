@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
@@ -53,7 +52,6 @@ G0 Z0.6693
 (Finish operation: 01_T2_Pocket_SideLeft_TambourGroove)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-02_T2_Pocket_SideLeft_TambourGroove_Finish =====)
 (Exported by FreeCAD)
@@ -71,8 +69,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 02_T2_Pocket_SideLeft_TambourGroove_Finish)
 (Machine units: in/min)
@@ -98,7 +94,6 @@ G0 Z0.6693
 (Finish operation: 02_T2_Pocket_SideLeft_TambourGroove_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-03_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet =====)
 (Exported by FreeCAD)
@@ -116,8 +111,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 03_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet)
 (Machine units: in/min)
@@ -196,7 +189,6 @@ G0 Z0.6693
 (Finish operation: 03_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-04_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet_Finish =====)
 (Exported by FreeCAD)
@@ -214,8 +206,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 04_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Machine units: in/min)
@@ -245,7 +235,6 @@ G0 Z0.6693
 (Finish operation: 04_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-05_T2_Pocket_SideRight_TambourGroove =====)
 (Exported by FreeCAD)
@@ -263,8 +252,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 05_T2_Pocket_SideRight_TambourGroove)
 (Machine units: in/min)
@@ -300,7 +287,6 @@ G0 Z0.6693
 (Finish operation: 05_T2_Pocket_SideRight_TambourGroove)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-06_T2_Pocket_SideRight_TambourGroove_Finish =====)
 (Exported by FreeCAD)
@@ -318,8 +304,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 06_T2_Pocket_SideRight_TambourGroove_Finish)
 (Machine units: in/min)
@@ -344,7 +328,6 @@ G0 Z0.6693
 (Finish operation: 06_T2_Pocket_SideRight_TambourGroove_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet =====)
 (Exported by FreeCAD)
@@ -362,8 +345,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet)
 (Machine units: in/min)
@@ -444,7 +425,6 @@ G0 Z0.6693
 (Finish operation: 07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish =====)
 (Exported by FreeCAD)
@@ -462,8 +442,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Machine units: in/min)
@@ -493,7 +471,6 @@ G0 Z0.6693
 (Finish operation: 08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-09_T4_Profile_SideLeft_outline =====)
 (Exported by FreeCAD)
@@ -511,9 +488,9 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_BoxSides)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T4 UPCUT ZERO Z
+M5
 M0
 T4 M6
 M3 S18000
@@ -630,7 +607,6 @@ G0 X15.0828 Y10.1753 Z0.6693
 (Finish operation: 09_T2_Profile_SideLeft_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-10_T4_Profile_SideRight_outline =====)
 (Exported by FreeCAD)
@@ -648,8 +624,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_BoxSides)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_BoxSides)
 (Begin operation: 11_T2_Profile_SideRight_outline)
 (Machine units: in/min)
@@ -764,7 +738,6 @@ G0 X29.1249 Y10.7519 Z0.6693
 (Finish operation: 11_T2_Profile_SideRight_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-11_T2_Profile_SideLeft_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -782,9 +755,9 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T2 1/4in DOWNCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T2 DOWNCUT ZERO Z
+M5
 M0
 T2 M6
 M3 S18000
@@ -840,7 +813,6 @@ G0 X15.0743 Y10.1668 Z0.6693
 (Finish operation: 10_T2_Profile_SideLeft_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-12_T2_Profile_SideRight_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -858,8 +830,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 12_T2_Profile_SideRight_outline_Finish)
 (Machine units: in/min)
@@ -912,7 +882,6 @@ G0 X29.1164 Y10.7434 Z0.6693
 (Finish operation: 12_T2_Profile_SideRight_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-13_T4_Profile_SideLeft_outline_Release =====)
 (Exported by FreeCAD)
@@ -930,9 +899,9 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_BoxSides)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T4 UPCUT ZERO Z
+M5
 M0
 T4 M6
 M3 S18000
@@ -988,7 +957,6 @@ G0 X15.0743 Y10.1668 Z0.6693
 (Finish operation: 10_T2_Profile_SideLeft_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-14_T4_Profile_SideRight_outline_Release =====)
 (Exported by FreeCAD)
@@ -1006,8 +974,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_BoxSides)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_BoxSides)
 (Begin operation: 12_T2_Profile_SideRight_outline_Finish)
 (Machine units: in/min)
@@ -1060,6 +1026,6 @@ G0 X29.1164 Y10.7434 Z0.6693
 (Finish operation: 12_T2_Profile_SideRight_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

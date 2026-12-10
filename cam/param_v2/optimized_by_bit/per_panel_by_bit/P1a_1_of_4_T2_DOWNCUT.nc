@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
@@ -53,7 +52,6 @@ G0 Z0.6693
 (Finish operation: 01_T2_Pocket_SideLeft_TambourGroove)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-02_T2_Pocket_SideLeft_TambourGroove_Finish =====)
 (Exported by FreeCAD)
@@ -71,9 +69,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 02_T2_Pocket_SideLeft_TambourGroove_Finish)
 (Machine units: in/min)
@@ -99,7 +94,6 @@ G0 Z0.6693
 (Finish operation: 02_T2_Pocket_SideLeft_TambourGroove_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-03_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet =====)
 (Exported by FreeCAD)
@@ -117,9 +111,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 03_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet)
 (Machine units: in/min)
@@ -198,7 +189,6 @@ G0 Z0.6693
 (Finish operation: 03_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-04_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet_Finish =====)
 (Exported by FreeCAD)
@@ -216,9 +206,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 04_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Machine units: in/min)
@@ -248,7 +235,6 @@ G0 Z0.6693
 (Finish operation: 04_T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-05_T2_Pocket_SideRight_TambourGroove =====)
 (Exported by FreeCAD)
@@ -266,9 +252,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 05_T2_Pocket_SideRight_TambourGroove)
 (Machine units: in/min)
@@ -304,7 +287,6 @@ G0 Z0.6693
 (Finish operation: 05_T2_Pocket_SideRight_TambourGroove)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-06_T2_Pocket_SideRight_TambourGroove_Finish =====)
 (Exported by FreeCAD)
@@ -322,9 +304,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 06_T2_Pocket_SideRight_TambourGroove_Finish)
 (Machine units: in/min)
@@ -349,7 +328,6 @@ G0 Z0.6693
 (Finish operation: 06_T2_Pocket_SideRight_TambourGroove_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet =====)
 (Exported by FreeCAD)
@@ -367,9 +345,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet)
 (Machine units: in/min)
@@ -450,7 +425,6 @@ G0 Z0.6693
 (Finish operation: 07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxSides-08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish =====)
 (Exported by FreeCAD)
@@ -468,9 +442,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxSides)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxSides)
 (Begin operation: 08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Machine units: in/min)
@@ -500,6 +471,6 @@ G0 Z0.6693
 (Finish operation: 08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

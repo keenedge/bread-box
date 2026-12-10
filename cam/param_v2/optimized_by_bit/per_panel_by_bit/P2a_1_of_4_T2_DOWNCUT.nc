@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
@@ -63,7 +62,6 @@ G0 Z0.6693
 (Finish operation: 01_T2_Pocket_DrawerFront_BoardRabbet)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-02_T2_Pocket_DrawerFront_BoardRabbet_Finish =====)
 (Exported by FreeCAD)
@@ -81,9 +79,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 02_T2_Pocket_DrawerFront_BoardRabbet_Finish)
 (Machine units: in/min)
@@ -104,7 +99,6 @@ G0 Z0.6693
 (Finish operation: 02_T2_Pocket_DrawerFront_BoardRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-03_T2_Pocket_DrawerFront_BottomGrooveAndSideDados =====)
 (Exported by FreeCAD)
@@ -122,9 +116,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 03_T2_Pocket_DrawerFront_BottomGrooveAndSideDados)
 (Machine units: in/min)
@@ -332,7 +323,6 @@ G0 Z0.6693
 (Finish operation: 03_T2_Pocket_DrawerFront_BottomGrooveAndSideDados)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-04_T2_Pocket_DrawerFront_BottomGrooveAndSideDados_Finish =====)
 (Exported by FreeCAD)
@@ -350,9 +340,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 04_T2_Pocket_DrawerFront_BottomGrooveAndSideDados_Finish)
 (Machine units: in/min)
@@ -400,7 +387,6 @@ G0 Z0.6693
 (Finish operation: 04_T2_Pocket_DrawerFront_BottomGrooveAndSideDados_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-05_T2_Pocket_DrawerBack_BoardRabbet =====)
 (Exported by FreeCAD)
@@ -418,9 +404,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 05_T2_Pocket_DrawerBack_BoardRabbet)
 (Machine units: in/min)
@@ -467,7 +450,6 @@ G0 Z0.6693
 (Finish operation: 05_T2_Pocket_DrawerBack_BoardRabbet)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-06_T2_Pocket_DrawerBack_BoardRabbet_Finish =====)
 (Exported by FreeCAD)
@@ -485,9 +467,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 06_T2_Pocket_DrawerBack_BoardRabbet_Finish)
 (Machine units: in/min)
@@ -508,7 +487,6 @@ G0 Z0.6693
 (Finish operation: 06_T2_Pocket_DrawerBack_BoardRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-07_T2_Pocket_DrawerBack_BottomGroove =====)
 (Exported by FreeCAD)
@@ -526,9 +504,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 07_T2_Pocket_DrawerBack_BottomGroove)
 (Machine units: in/min)
@@ -582,7 +557,6 @@ G0 Z0.6693
 (Finish operation: 07_T2_Pocket_DrawerBack_BottomGroove)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-08_T2_Pocket_DrawerBack_BottomGroove_Finish =====)
 (Exported by FreeCAD)
@@ -600,9 +574,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 08_T2_Pocket_DrawerBack_BottomGroove_Finish)
 (Machine units: in/min)
@@ -625,7 +596,6 @@ G0 Z0.6693
 (Finish operation: 08_T2_Pocket_DrawerBack_BottomGroove_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-09_T2_Pocket_DrawerSideL_BoardRabbet =====)
 (Exported by FreeCAD)
@@ -643,9 +613,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 09_T2_Pocket_DrawerSideL_BoardRabbet)
 (Machine units: in/min)
@@ -690,7 +657,6 @@ G0 Z0.6693
 (Finish operation: 09_T2_Pocket_DrawerSideL_BoardRabbet)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-10_T2_Pocket_DrawerSideL_BoardRabbet_Finish =====)
 (Exported by FreeCAD)
@@ -708,9 +674,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 10_T2_Pocket_DrawerSideL_BoardRabbet_Finish)
 (Machine units: in/min)
@@ -731,7 +694,6 @@ G0 Z0.6693
 (Finish operation: 10_T2_Pocket_DrawerSideL_BoardRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-11_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado =====)
 (Exported by FreeCAD)
@@ -749,9 +711,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 11_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado)
 (Machine units: in/min)
@@ -879,7 +838,6 @@ G0 Z0.6693
 (Finish operation: 11_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-12_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish =====)
 (Exported by FreeCAD)
@@ -897,9 +855,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 12_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish)
 (Machine units: in/min)
@@ -930,7 +885,6 @@ G0 Z0.6693
 (Finish operation: 12_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-13_T2_Pocket_DrawerSideR_BoardRabbet =====)
 (Exported by FreeCAD)
@@ -948,9 +902,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 13_T2_Pocket_DrawerSideR_BoardRabbet)
 (Machine units: in/min)
@@ -989,7 +940,6 @@ G0 Z0.6693
 (Finish operation: 13_T2_Pocket_DrawerSideR_BoardRabbet)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-14_T2_Pocket_DrawerSideR_BoardRabbet_Finish =====)
 (Exported by FreeCAD)
@@ -1007,9 +957,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 14_T2_Pocket_DrawerSideR_BoardRabbet_Finish)
 (Machine units: in/min)
@@ -1030,7 +977,6 @@ G0 Z0.6693
 (Finish operation: 14_T2_Pocket_DrawerSideR_BoardRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-15_T2_Pocket_DrawerSideR_BottomGrooveAndBackDado =====)
 (Exported by FreeCAD)
@@ -1048,9 +994,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 15_T2_Pocket_DrawerSideR_BottomGrooveAndBackDado)
 (Machine units: in/min)
@@ -1184,7 +1127,6 @@ G0 Z0.6693
 (Finish operation: 15_T2_Pocket_DrawerSideR_BottomGrooveAndBackDado)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Drawer-16_T2_Pocket_DrawerSideR_BottomGrooveAndBackDado_Finish =====)
 (Exported by FreeCAD)
@@ -1202,9 +1144,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Drawer)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_Drawer)
 (Begin operation: 16_T2_Pocket_DrawerSideR_BottomGrooveAndBackDado_Finish)
 (Machine units: in/min)
@@ -1235,6 +1174,6 @@ G0 Z0.6693
 (Finish operation: 16_T2_Pocket_DrawerSideR_BottomGrooveAndBackDado_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

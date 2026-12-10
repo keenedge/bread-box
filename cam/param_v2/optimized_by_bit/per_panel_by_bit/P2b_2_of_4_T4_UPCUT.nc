@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_SlicingBoard)
 (Begin toolchange)
-M5
 T4 M6
 M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_SlicingBoard)
@@ -131,6 +130,6 @@ G0 X10.0583 Y14.0116 Z0.6693
 (Finish operation: 03_T2_Profile_SlicingBoard_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

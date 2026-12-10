@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
@@ -70,7 +69,6 @@ G0 X15.6509 Y13.7537 Z0.6693
 (Finish operation: 12_T2_Profile_Back_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-14_T2_Profile_Top_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -88,9 +86,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-T2 M6
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 14_T2_Profile_Top_outline_Finish)
 (Machine units: in/min)
@@ -143,6 +138,6 @@ G0 X31.0849 Y11.2592 Z0.6693
 (Finish operation: 14_T2_Profile_Top_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_Shelf)
 (Begin toolchange)
-M5
 T4 M6
 M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_Shelf)
@@ -149,7 +148,6 @@ G0 X16.8764 Y10.1338 Z0.6693
 (Finish operation: 01_T2_Profile_Shelf_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Shelf-02_T2_Profile_Shelf_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -167,9 +165,9 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_Shelf)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T2 1/4in DOWNCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T2 DOWNCUT ZERO Z
+M5
 M0
 T2 M6
 M3 S18000
@@ -231,7 +229,6 @@ G0 X16.8679 Y10.1253 Z0.6693
 (Finish operation: 02_T2_Profile_Shelf_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_Shelf-03_T4_Profile_Shelf_outline_Release =====)
 (Exported by FreeCAD)
@@ -249,9 +246,9 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_Shelf)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T4 UPCUT ZERO Z
+M5
 M0
 T4 M6
 M3 S18000
@@ -313,6 +310,6 @@ G0 X16.8679 Y10.1253 Z0.6693
 (Finish operation: 02_T2_Profile_Shelf_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30

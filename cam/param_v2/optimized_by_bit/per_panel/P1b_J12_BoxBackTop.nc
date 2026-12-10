@@ -15,7 +15,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
@@ -148,7 +147,6 @@ G0 Z0.6693
 (Finish operation: 01_T2_Pocket_Back_EndRabbetAndShelfDado)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-02_T2_Pocket_Back_EndRabbetAndShelfDado_Finish =====)
 (Exported by FreeCAD)
@@ -166,8 +164,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 02_T2_Pocket_Back_EndRabbetAndShelfDado_Finish)
 (Machine units: in/min)
@@ -200,7 +196,6 @@ G0 Z0.6693
 (Finish operation: 02_T2_Pocket_Back_EndRabbetAndShelfDado_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-03_T2_Pocket_Back_EndRabbet =====)
 (Exported by FreeCAD)
@@ -218,8 +213,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 03_T2_Pocket_Back_EndRabbet)
 (Machine units: in/min)
@@ -336,7 +329,6 @@ G0 Z0.6693
 (Finish operation: 03_T2_Pocket_Back_EndRabbet)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-04_T2_Pocket_Back_EndRabbet_Finish =====)
 (Exported by FreeCAD)
@@ -354,8 +346,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 04_T2_Pocket_Back_EndRabbet_Finish)
 (Machine units: in/min)
@@ -388,7 +378,6 @@ G0 Z0.6693
 (Finish operation: 04_T2_Pocket_Back_EndRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-05_T2_Pocket_Back_ShelfDado =====)
 (Exported by FreeCAD)
@@ -406,8 +395,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 05_T2_Pocket_Back_ShelfDado)
 (Machine units: in/min)
@@ -490,7 +477,6 @@ G0 Z0.6693
 (Finish operation: 05_T2_Pocket_Back_ShelfDado)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-06_T2_Pocket_Back_ShelfDado_Finish =====)
 (Exported by FreeCAD)
@@ -508,8 +494,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 06_T2_Pocket_Back_ShelfDado_Finish)
 (Machine units: in/min)
@@ -532,7 +516,6 @@ G0 Z0.6693
 (Finish operation: 06_T2_Pocket_Back_ShelfDado_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-07_T2_Pocket_Top_LipRabbet =====)
 (Exported by FreeCAD)
@@ -550,8 +533,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 07_T2_Pocket_Top_LipRabbet)
 (Machine units: in/min)
@@ -650,7 +631,6 @@ G0 Z0.6693
 (Finish operation: 07_T2_Pocket_Top_LipRabbet)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-08_T2_Pocket_Top_LipRabbet_Finish =====)
 (Exported by FreeCAD)
@@ -668,8 +648,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 08_T2_Pocket_Top_LipRabbet_Finish)
 (Machine units: in/min)
@@ -694,7 +672,6 @@ G0 Z0.6693
 (Finish operation: 08_T2_Pocket_Top_LipRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-09_T2_Pocket_Top_LipEase =====)
 (Exported by FreeCAD)
@@ -712,8 +689,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 09_T2_Pocket_Top_LipEase)
 (Machine units: in/min)
@@ -1686,7 +1661,6 @@ G0 Z0.6693
 (Finish operation: 09_T2_Pocket_Top_LipEase)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-10_T2_Pocket_Top_LipEase_Finish =====)
 (Exported by FreeCAD)
@@ -1704,8 +1678,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 10_T2_Pocket_Top_LipEase_Finish)
 (Machine units: in/min)
@@ -1738,7 +1710,6 @@ G0 Z0.6693
 (Finish operation: 10_T2_Pocket_Top_LipEase_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-11_T4_Profile_Back_outline =====)
 (Exported by FreeCAD)
@@ -1756,9 +1727,9 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T4 UPCUT ZERO Z
+M5
 M0
 T4 M6
 M3 S18000
@@ -1875,7 +1846,6 @@ G0 X15.6594 Y13.7622 Z0.6693
 (Finish operation: 11_T2_Profile_Back_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-12_T4_Profile_Top_outline =====)
 (Exported by FreeCAD)
@@ -1893,8 +1863,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_BoxBackTop)
 (Begin operation: 13_T2_Profile_Top_outline)
 (Machine units: in/min)
@@ -2008,7 +1976,6 @@ G0 X31.0934 Y11.2676 Z0.6693
 (Finish operation: 13_T2_Profile_Top_outline)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-13_T2_Profile_Back_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -2026,9 +1993,9 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T2 1/4in DOWNCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T2 DOWNCUT ZERO Z
+M5
 M0
 T2 M6
 M3 S18000
@@ -2084,7 +2051,6 @@ G0 X15.6509 Y13.7537 Z0.6693
 (Finish operation: 12_T2_Profile_Back_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-14_T2_Profile_Top_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
@@ -2102,8 +2068,6 @@ G54
 (Machine units: in/min)
 (T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
 (Begin operation: 14_T2_Profile_Top_outline_Finish)
 (Machine units: in/min)
@@ -2156,7 +2120,6 @@ G0 X31.0849 Y11.2592 Z0.6693
 (Finish operation: 14_T2_Profile_Top_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-15_T4_Profile_Back_outline_Release =====)
 (Exported by FreeCAD)
@@ -2174,9 +2137,9 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
 (BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
 MSG LOAD T4 UPCUT ZERO Z
+M5
 M0
 T4 M6
 M3 S18000
@@ -2232,7 +2195,6 @@ G0 X15.6509 Y13.7537 Z0.6693
 (Finish operation: 12_T2_Profile_Back_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
 (===== J12_BoxBackTop-16_T4_Profile_Top_outline_Release =====)
 (Exported by FreeCAD)
@@ -2250,8 +2212,6 @@ G54
 (Machine units: in/min)
 (T4 1/4in UPCUT J12_BoxBackTop)
 (Begin toolchange)
-M5
-M3 S18000
 (Finish operation: T4 1/4in UPCUT J12_BoxBackTop)
 (Begin operation: 14_T2_Profile_Top_outline_Finish)
 (Machine units: in/min)
@@ -2304,6 +2264,6 @@ G0 X31.0849 Y11.2592 Z0.6693
 (Finish operation: 14_T2_Profile_Top_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
-M05
 G17 G54 G90 G80 G40
+M5
 M30
