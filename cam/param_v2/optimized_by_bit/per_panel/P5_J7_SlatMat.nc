@@ -1,4 +1,4 @@
-(P5 J7_SlatMat - 3 operations, ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish)
+(P5 J7_SlatMat - ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish to 1 mm above the bottom, upcut release pass)
 (===== J7_SlatMat-01_T3_VGroove_Mat_joints =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)

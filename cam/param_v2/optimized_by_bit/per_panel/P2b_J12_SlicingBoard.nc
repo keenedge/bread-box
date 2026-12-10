@@ -1,4 +1,4 @@
-(P2b J12_SlicingBoard - 4 operations, ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish)
+(P2b J12_SlicingBoard - ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish to 1 mm above the bottom, upcut release pass)
 (===== J12_SlicingBoard-01_T2_Pocket_SlicingBoard_Slots =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
@@ -1040,7 +1040,7 @@ G0 X10.0583 Y14.0116 Z0.6693
 G0 Z0.6693
 M05
 G17 G54 G90 G80 G40
-(===== J12_SlicingBoard-04_T2_Profile_SlicingBoard_outline_Finish =====)
+(===== J12_SlicingBoard-04_T2_Profile_SlicingBoard_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -1062,6 +1062,81 @@ M0
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J12_SlicingBoard)
+(Begin operation: 04_T2_Profile_SlicingBoard_outline_Finish)
+(Machine units: in/min)
+G0 Z0.6693
+G0 X10.0498 Y14.0031 Z0.6693
+G0 X10.0498 Y14.0031 Z0.5906
+G1 X10.0498 Y14.0031 Z0.0394 F35.0000
+G2 X10.1442 Y13.7756 Z0.0394 I-0.2278 J-0.2278 F145.0000
+G1 X10.1442 Y11.9593 Z0.0394 F145.0000
+G1 X10.1442 Y11.7230 Z0.2283 F90.0000
+G1 X10.1442 Y11.4778 Z0.2283 F145.0000
+G1 X10.1442 Y11.2415 Z0.0394 F90.0000
+G1 X10.1442 Y7.6089 Z0.0394 F145.0000
+G1 X10.1442 Y7.3726 Z0.2283 F90.0000
+G1 X10.1442 Y7.1274 Z0.2283 F145.0000
+G1 X10.1442 Y6.8911 Z0.0394 F90.0000
+G1 X10.1442 Y3.2585 Z0.0394 F145.0000
+G1 X10.1442 Y3.0222 Z0.2283 F90.0000
+G1 X10.1442 Y2.7770 Z0.2283 F145.0000
+G1 X10.1442 Y2.5407 Z0.0394 F90.0000
+G1 X10.1442 Y0.7244 Z0.0394 F145.0000
+G2 X9.8223 Y0.4026 Z0.0394 I-0.3222 J0.0003 F145.0000
+G1 X6.3589 Y0.4026 Z0.0394 F145.0000
+G1 X6.1226 Y0.4026 Z0.2283 F90.0000
+G1 X5.8774 Y0.4026 Z0.2283 F145.0000
+G1 X5.6411 Y0.4026 Z0.0394 F90.0000
+G1 X2.1777 Y0.4026 Z0.0394 F145.0000
+G2 X1.8558 Y0.7244 Z0.0394 I0.0003 J0.3222 F145.0000
+G1 X1.8558 Y2.5407 Z0.0394 F145.0000
+G1 X1.8558 Y2.7770 Z0.2283 F90.0000
+G1 X1.8558 Y3.0222 Z0.2283 F145.0000
+G1 X1.8558 Y3.2585 Z0.0394 F90.0000
+G1 X1.8558 Y6.8911 Z0.0394 F145.0000
+G1 X1.8558 Y7.1274 Z0.2283 F90.0000
+G1 X1.8558 Y7.3726 Z0.2283 F145.0000
+G1 X1.8558 Y7.6089 Z0.0394 F90.0000
+G1 X1.8558 Y11.2415 Z0.0394 F145.0000
+G1 X1.8558 Y11.4778 Z0.2283 F90.0000
+G1 X1.8558 Y11.7230 Z0.2283 F145.0000
+G1 X1.8558 Y11.9593 Z0.0394 F90.0000
+G1 X1.8558 Y13.7756 Z0.0394 F145.0000
+G2 X2.1777 Y14.0974 Z0.0394 I0.3222 J-0.0003 F145.0000
+G1 X5.6411 Y14.0974 Z0.0394 F145.0000
+G1 X5.8774 Y14.0974 Z0.2283 F90.0000
+G1 X6.1226 Y14.0974 Z0.2283 F145.0000
+G1 X6.3589 Y14.0974 Z0.0394 F90.0000
+G1 X9.8223 Y14.0974 Z0.0394 F145.0000
+G2 X10.0498 Y14.0031 Z0.0394 I-0.0003 J-0.3222 F145.0000
+G0 X10.0498 Y14.0031 Z0.6693
+(Finish operation: 04_T2_Profile_SlicingBoard_outline_Finish)
+(Begin postamble)
+G0 Z0.6693
+M05
+G17 G54 G90 G80 G40
+(===== J12_SlicingBoard-05_T4_Profile_SlicingBoard_outline_Release =====)
+(Exported by FreeCAD)
+(Post Processor: refactored_masso_g3_post)
+(Cam File: BreadBox_CAM_12mm.FCStd)
+(Output Time: 2026-12-10 12:51:44.145646)
+(Begin preamble)
+G17 G54 G40 G80 G90 G94 G20
+G0 Z0.6693
+(Begin operation: Fixture)
+(Machine units: in/min)
+G54
+(Finish operation: Fixture)
+(Begin operation: T4 1/4in UPCUT J12_SlicingBoard)
+(Machine units: in/min)
+(T4 1/4in UPCUT J12_SlicingBoard)
+(Begin toolchange)
+M5
+(BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
+M0
+T4 M6
+M3 S18000
+(Finish operation: T4 1/4in UPCUT J12_SlicingBoard)
 (Begin operation: 04_T2_Profile_SlicingBoard_outline_Finish)
 (Machine units: in/min)
 G0 Z0.6693

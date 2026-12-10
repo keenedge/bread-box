@@ -9,14 +9,14 @@ G0 Z0.6693
 (Machine units: in/min)
 G54
 (Finish operation: Fixture)
-(Begin operation: T2 1/4in DOWNCUT J12_Shelf)
+(Begin operation: T4 1/4in UPCUT J12_Shelf)
 (Machine units: in/min)
-(T2 1/4in DOWNCUT J12_Shelf)
+(T4 1/4in UPCUT J12_Shelf)
 (Begin toolchange)
 M5
-T2 M6
+T4 M6
 M3 S18000
-(Finish operation: T2 1/4in DOWNCUT J12_Shelf)
+(Finish operation: T4 1/4in UPCUT J12_Shelf)
 (Begin operation: 02_T2_Profile_Shelf_outline_Finish)
 (Machine units: in/min)
 G0 Z0.6693

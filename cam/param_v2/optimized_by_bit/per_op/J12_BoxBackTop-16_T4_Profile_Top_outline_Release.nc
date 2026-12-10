@@ -9,14 +9,14 @@ G0 Z0.6693
 (Machine units: in/min)
 G54
 (Finish operation: Fixture)
-(Begin operation: T2 1/4in DOWNCUT J12_BoxBackTop)
+(Begin operation: T4 1/4in UPCUT J12_BoxBackTop)
 (Machine units: in/min)
-(T2 1/4in DOWNCUT J12_BoxBackTop)
+(T4 1/4in UPCUT J12_BoxBackTop)
 (Begin toolchange)
 M5
-T2 M6
+T4 M6
 M3 S18000
-(Finish operation: T2 1/4in DOWNCUT J12_BoxBackTop)
+(Finish operation: T4 1/4in UPCUT J12_BoxBackTop)
 (Begin operation: 14_T2_Profile_Top_outline_Finish)
 (Machine units: in/min)
 G0 Z0.6693

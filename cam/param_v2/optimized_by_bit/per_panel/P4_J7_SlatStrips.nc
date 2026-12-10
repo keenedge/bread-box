@@ -1,4 +1,4 @@
-(P4 J7_SlatStrips - 8 operations, ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish)
+(P4 J7_SlatStrips - ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish to 1 mm above the bottom, upcut release pass)
 (===== J7_SlatStrips-01_T4_Profile_Strip01_outline =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
@@ -320,7 +320,7 @@ G0 X15.4709 Y3.7977 Z0.4724
 G0 Z0.4724
 M05
 G17 G54 G90 G80 G40
-(===== J7_SlatStrips-05_T2_Profile_Strip01_outline_Finish =====)
+(===== J7_SlatStrips-05_T2_Profile_Strip01_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -342,6 +342,233 @@ M0
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin operation: 02_T2_Profile_Strip01_outline_Finish)
+(Machine units: in/min)
+G0 Z0.4724
+G0 X15.4624 Y0.9545 Z0.4724
+G0 X15.4624 Y0.9545 Z0.3937
+G1 X15.4624 Y0.9545 Z0.0394 F35.0000
+G2 X15.4990 Y0.8661 Z0.0394 I-0.0884 J-0.0884 F145.0000
+G1 X15.4990 Y0.3937 Z0.0394 F145.0000
+G2 X15.3740 Y0.2687 Z0.0394 I-0.1250 J0.0000 F145.0000
+G1 X12.0087 Y0.2687 Z0.0394 F145.0000
+G1 X11.8906 Y0.2687 Z0.1102 F90.0000
+G1 X11.4067 Y0.2687 Z0.1102 F145.0000
+G1 X11.2886 Y0.2687 Z0.0394 F90.0000
+G1 X4.5579 Y0.2687 Z0.0394 F145.0000
+G1 X4.4398 Y0.2687 Z0.1102 F90.0000
+G1 X3.9559 Y0.2687 Z0.1102 F145.0000
+G1 X3.8378 Y0.2687 Z0.0394 F90.0000
+G1 X0.4724 Y0.2687 Z0.0394 F145.0000
+G2 X0.3474 Y0.3937 Z0.0394 I0.0000 J0.1250 F145.0000
+G1 X0.3474 Y0.8661 Z0.0394 F145.0000
+G2 X0.4724 Y0.9911 Z0.0394 I0.1250 J-0.0000 F145.0000
+G1 X3.8378 Y0.9911 Z0.0394 F145.0000
+G1 X3.9559 Y0.9911 Z0.1102 F90.0000
+G1 X4.4398 Y0.9911 Z0.1102 F145.0000
+G1 X4.5579 Y0.9911 Z0.0394 F90.0000
+G1 X11.2886 Y0.9911 Z0.0394 F145.0000
+G1 X11.4067 Y0.9911 Z0.1102 F90.0000
+G1 X11.8906 Y0.9911 Z0.1102 F145.0000
+G1 X12.0087 Y0.9911 Z0.0394 F90.0000
+G1 X15.3740 Y0.9911 Z0.0394 F145.0000
+G2 X15.4624 Y0.9545 Z0.0394 I-0.0000 J-0.1250 F145.0000
+G0 X15.4624 Y0.9545 Z0.4724
+(Finish operation: 02_T2_Profile_Strip01_outline_Finish)
+(Begin postamble)
+G0 Z0.4724
+M05
+G17 G54 G90 G80 G40
+(===== J7_SlatStrips-06_T2_Profile_Strip02_outline_Finish_Stop1mm =====)
+(Exported by FreeCAD)
+(Post Processor: refactored_masso_g3_post)
+(Cam File: BreadBox_CAM_12mm.FCStd)
+(Output Time: 2026-12-10 12:51:44.192183)
+(Begin preamble)
+G17 G54 G40 G80 G90 G94 G20
+G0 Z0.4724
+(Begin operation: Fixture)
+(Machine units: in/min)
+G54
+(Finish operation: Fixture)
+(Begin operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Machine units: in/min)
+(T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin toolchange)
+M5
+M3 S18000
+(Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin operation: 04_T2_Profile_Strip02_outline_Finish)
+(Machine units: in/min)
+G0 Z0.4724
+G0 X15.4624 Y1.8994 Z0.4724
+G0 X15.4624 Y1.8994 Z0.3937
+G1 X15.4624 Y1.8994 Z0.0394 F35.0000
+G2 X15.4990 Y1.8110 Z0.0394 I-0.0884 J-0.0884 F145.0000
+G1 X15.4990 Y1.3386 Z0.0394 F145.0000
+G2 X15.3740 Y1.2136 Z0.0394 I-0.1250 J0.0000 F145.0000
+G1 X12.0087 Y1.2136 Z0.0394 F145.0000
+G1 X11.8906 Y1.2136 Z0.1102 F90.0000
+G1 X11.4067 Y1.2136 Z0.1102 F145.0000
+G1 X11.2886 Y1.2136 Z0.0394 F90.0000
+G1 X4.5579 Y1.2136 Z0.0394 F145.0000
+G1 X4.4398 Y1.2136 Z0.1102 F90.0000
+G1 X3.9559 Y1.2136 Z0.1102 F145.0000
+G1 X3.8378 Y1.2136 Z0.0394 F90.0000
+G1 X0.4724 Y1.2136 Z0.0394 F145.0000
+G2 X0.3474 Y1.3386 Z0.0394 I0.0000 J0.1250 F145.0000
+G1 X0.3474 Y1.8110 Z0.0394 F145.0000
+G2 X0.4724 Y1.9360 Z0.0394 I0.1250 J-0.0000 F145.0000
+G1 X3.8378 Y1.9360 Z0.0394 F145.0000
+G1 X3.9559 Y1.9360 Z0.1102 F90.0000
+G1 X4.4398 Y1.9360 Z0.1102 F145.0000
+G1 X4.5579 Y1.9360 Z0.0394 F90.0000
+G1 X11.2886 Y1.9360 Z0.0394 F145.0000
+G1 X11.4067 Y1.9360 Z0.1102 F90.0000
+G1 X11.8906 Y1.9360 Z0.1102 F145.0000
+G1 X12.0087 Y1.9360 Z0.0394 F90.0000
+G1 X15.3740 Y1.9360 Z0.0394 F145.0000
+G2 X15.4624 Y1.8994 Z0.0394 I-0.0000 J-0.1250 F145.0000
+G0 X15.4624 Y1.8994 Z0.4724
+(Finish operation: 04_T2_Profile_Strip02_outline_Finish)
+(Begin postamble)
+G0 Z0.4724
+M05
+G17 G54 G90 G80 G40
+(===== J7_SlatStrips-07_T2_Profile_Strip03_outline_Finish_Stop1mm =====)
+(Exported by FreeCAD)
+(Post Processor: refactored_masso_g3_post)
+(Cam File: BreadBox_CAM_12mm.FCStd)
+(Output Time: 2026-12-10 12:51:44.198183)
+(Begin preamble)
+G17 G54 G40 G80 G90 G94 G20
+G0 Z0.4724
+(Begin operation: Fixture)
+(Machine units: in/min)
+G54
+(Finish operation: Fixture)
+(Begin operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Machine units: in/min)
+(T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin toolchange)
+M5
+M3 S18000
+(Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin operation: 06_T2_Profile_Strip03_outline_Finish)
+(Machine units: in/min)
+G0 Z0.4724
+G0 X15.4624 Y2.8443 Z0.4724
+G0 X15.4624 Y2.8443 Z0.3937
+G1 X15.4624 Y2.8443 Z0.0394 F35.0000
+G2 X15.4990 Y2.7559 Z0.0394 I-0.0884 J-0.0884 F145.0000
+G1 X15.4990 Y2.2835 Z0.0394 F145.0000
+G2 X15.3740 Y2.1585 Z0.0394 I-0.1250 J0.0000 F145.0000
+G1 X12.0087 Y2.1585 Z0.0394 F145.0000
+G1 X11.8906 Y2.1585 Z0.1102 F90.0000
+G1 X11.4067 Y2.1585 Z0.1102 F145.0000
+G1 X11.2886 Y2.1585 Z0.0394 F90.0000
+G1 X4.5579 Y2.1585 Z0.0394 F145.0000
+G1 X4.4398 Y2.1585 Z0.1102 F90.0000
+G1 X3.9559 Y2.1585 Z0.1102 F145.0000
+G1 X3.8378 Y2.1585 Z0.0394 F90.0000
+G1 X0.4724 Y2.1585 Z0.0394 F145.0000
+G2 X0.3474 Y2.2835 Z0.0394 I0.0000 J0.1250 F145.0000
+G1 X0.3474 Y2.7559 Z0.0394 F145.0000
+G2 X0.4724 Y2.8809 Z0.0394 I0.1250 J-0.0000 F145.0000
+G1 X3.8378 Y2.8809 Z0.0394 F145.0000
+G1 X3.9559 Y2.8809 Z0.1102 F90.0000
+G1 X4.4398 Y2.8809 Z0.1102 F145.0000
+G1 X4.5579 Y2.8809 Z0.0394 F90.0000
+G1 X11.2886 Y2.8809 Z0.0394 F145.0000
+G1 X11.4067 Y2.8809 Z0.1102 F90.0000
+G1 X11.8906 Y2.8809 Z0.1102 F145.0000
+G1 X12.0087 Y2.8809 Z0.0394 F90.0000
+G1 X15.3740 Y2.8809 Z0.0394 F145.0000
+G2 X15.4624 Y2.8443 Z0.0394 I-0.0000 J-0.1250 F145.0000
+G0 X15.4624 Y2.8443 Z0.4724
+(Finish operation: 06_T2_Profile_Strip03_outline_Finish)
+(Begin postamble)
+G0 Z0.4724
+M05
+G17 G54 G90 G80 G40
+(===== J7_SlatStrips-08_T2_Profile_Strip04_outline_Finish_Stop1mm =====)
+(Exported by FreeCAD)
+(Post Processor: refactored_masso_g3_post)
+(Cam File: BreadBox_CAM_12mm.FCStd)
+(Output Time: 2026-12-10 12:51:44.203183)
+(Begin preamble)
+G17 G54 G40 G80 G90 G94 G20
+G0 Z0.4724
+(Begin operation: Fixture)
+(Machine units: in/min)
+G54
+(Finish operation: Fixture)
+(Begin operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Machine units: in/min)
+(T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin toolchange)
+M5
+M3 S18000
+(Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin operation: 08_T2_Profile_Strip04_outline_Finish)
+(Machine units: in/min)
+G0 Z0.4724
+G0 X15.4624 Y3.7892 Z0.4724
+G0 X15.4624 Y3.7892 Z0.3937
+G1 X15.4624 Y3.7892 Z0.0394 F35.0000
+G2 X15.4990 Y3.7008 Z0.0394 I-0.0884 J-0.0884 F145.0000
+G1 X15.4990 Y3.2283 Z0.0394 F145.0000
+G2 X15.3740 Y3.1033 Z0.0394 I-0.1250 J0.0000 F145.0000
+G1 X12.0087 Y3.1033 Z0.0394 F145.0000
+G1 X11.8906 Y3.1033 Z0.1102 F90.0000
+G1 X11.4067 Y3.1033 Z0.1102 F145.0000
+G1 X11.2886 Y3.1033 Z0.0394 F90.0000
+G1 X4.5579 Y3.1033 Z0.0394 F145.0000
+G1 X4.4398 Y3.1033 Z0.1102 F90.0000
+G1 X3.9559 Y3.1033 Z0.1102 F145.0000
+G1 X3.8378 Y3.1033 Z0.0394 F90.0000
+G1 X0.4724 Y3.1033 Z0.0394 F145.0000
+G2 X0.3474 Y3.2283 Z0.0394 I0.0000 J0.1250 F145.0000
+G1 X0.3474 Y3.7008 Z0.0394 F145.0000
+G2 X0.4724 Y3.8258 Z0.0394 I0.1250 J-0.0000 F145.0000
+G1 X3.8378 Y3.8258 Z0.0394 F145.0000
+G1 X3.9559 Y3.8258 Z0.1102 F90.0000
+G1 X4.4398 Y3.8258 Z0.1102 F145.0000
+G1 X4.5579 Y3.8258 Z0.0394 F90.0000
+G1 X11.2886 Y3.8258 Z0.0394 F145.0000
+G1 X11.4067 Y3.8258 Z0.1102 F90.0000
+G1 X11.8906 Y3.8258 Z0.1102 F145.0000
+G1 X12.0087 Y3.8258 Z0.0394 F90.0000
+G1 X15.3740 Y3.8258 Z0.0394 F145.0000
+G2 X15.4624 Y3.7892 Z0.0394 I-0.0000 J-0.1250 F145.0000
+G0 X15.4624 Y3.7892 Z0.4724
+(Finish operation: 08_T2_Profile_Strip04_outline_Finish)
+(Begin postamble)
+G0 Z0.4724
+M05
+G17 G54 G90 G80 G40
+(===== J7_SlatStrips-09_T4_Profile_Strip01_outline_Release =====)
+(Exported by FreeCAD)
+(Post Processor: refactored_masso_g3_post)
+(Cam File: BreadBox_CAM_12mm.FCStd)
+(Output Time: 2026-12-10 12:51:44.187183)
+(Begin preamble)
+G17 G54 G40 G80 G90 G94 G20
+G0 Z0.4724
+(Begin operation: Fixture)
+(Machine units: in/min)
+G54
+(Finish operation: Fixture)
+(Begin operation: T4 1/4in UPCUT J7_SlatStrips)
+(Machine units: in/min)
+(T4 1/4in UPCUT J7_SlatStrips)
+(Begin toolchange)
+M5
+(BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
+M0
+T4 M6
+M3 S18000
+(Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 02_T2_Profile_Strip01_outline_Finish)
 (Machine units: in/min)
 G0 Z0.4724
@@ -379,7 +606,7 @@ G0 X15.4624 Y0.9545 Z0.4724
 G0 Z0.4724
 M05
 G17 G54 G90 G80 G40
-(===== J7_SlatStrips-06_T2_Profile_Strip02_outline_Finish =====)
+(===== J7_SlatStrips-10_T4_Profile_Strip02_outline_Release =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -391,13 +618,13 @@ G0 Z0.4724
 (Machine units: in/min)
 G54
 (Finish operation: Fixture)
-(Begin operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin operation: T4 1/4in UPCUT J7_SlatStrips)
 (Machine units: in/min)
-(T2 1/4in DOWNCUT J7_SlatStrips)
+(T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
 M5
 M3 S18000
-(Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 04_T2_Profile_Strip02_outline_Finish)
 (Machine units: in/min)
 G0 Z0.4724
@@ -435,7 +662,7 @@ G0 X15.4624 Y1.8994 Z0.4724
 G0 Z0.4724
 M05
 G17 G54 G90 G80 G40
-(===== J7_SlatStrips-07_T2_Profile_Strip03_outline_Finish =====)
+(===== J7_SlatStrips-11_T4_Profile_Strip03_outline_Release =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -447,13 +674,13 @@ G0 Z0.4724
 (Machine units: in/min)
 G54
 (Finish operation: Fixture)
-(Begin operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin operation: T4 1/4in UPCUT J7_SlatStrips)
 (Machine units: in/min)
-(T2 1/4in DOWNCUT J7_SlatStrips)
+(T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
 M5
 M3 S18000
-(Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 06_T2_Profile_Strip03_outline_Finish)
 (Machine units: in/min)
 G0 Z0.4724
@@ -491,7 +718,7 @@ G0 X15.4624 Y2.8443 Z0.4724
 G0 Z0.4724
 M05
 G17 G54 G90 G80 G40
-(===== J7_SlatStrips-08_T2_Profile_Strip04_outline_Finish =====)
+(===== J7_SlatStrips-12_T4_Profile_Strip04_outline_Release =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -503,13 +730,13 @@ G0 Z0.4724
 (Machine units: in/min)
 G54
 (Finish operation: Fixture)
-(Begin operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin operation: T4 1/4in UPCUT J7_SlatStrips)
 (Machine units: in/min)
-(T2 1/4in DOWNCUT J7_SlatStrips)
+(T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
 M5
 M3 S18000
-(Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 08_T2_Profile_Strip04_outline_Finish)
 (Machine units: in/min)
 G0 Z0.4724

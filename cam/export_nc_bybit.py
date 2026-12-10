@@ -4,8 +4,11 @@
 #   1. every pocket (dados, rabbets, grooves, slots) roughing + finish   T2 downcut  (crisp top edges)
 #   2. V-grooves (slat mat only)                                         T3 V-bit
 #   3. every outside profile, roughing                                  T4 upcut    (clears chips from the deep cut)
-#   4. every outside profile, finish (one full-depth 0.3 mm wall pass)  T2 downcut  (crisp top edge; the
-#      bottom edge is backed by the spoilboard)
+#   4. every outside profile, finish (the 0.3 mm wall pass), STOPPED 1 mm above the bottom
+#                                                                        T2 downcut  (crisp top edge)
+#   5. every outside profile, release: the same finish path at full depth (through the last 1 mm,
+#      same tabs)                                                        T4 upcut    (crisp bottom edge)
+#   (Max, 2026-12-10. The slat mat trim stops above the canvas, so it has no release pass.)
 # Writes <set>\per_op (renumbered in this order, tool in the name) and <set>\per_panel (joined; an M0
 # pause with a RE-ZERO Z note at every bit change: the files have no tool-length offset).
 #   python cam\export_nc_bybit.py [set name]
@@ -16,6 +19,15 @@ SRC = os.path.join(HERE, "param_v2", "per_op")
 PANEL = {"J12_BoxSides": "P1a", "J12_BoxBackTop": "P1b", "J12_Shelf": "P1c", "J12_Drawer": "P2a",
          "J12_SlicingBoard": "P2b", "J6_DrawerBottom": "P3", "J7_SlatStrips": "P4", "J7_SlatMat": "P5"}
 BIT = {"T2": "1/4in DOWNCUT", "T3": "30deg V-bit", "T4": "1/4in UPCUT"}
+STOP_IN = 1.0 / 25.4        # the downcut finish stops this far above the spoilboard (Z0 = spoilboard)
+
+
+def clamp_z(text, zmin):
+    """Raise every Z word below zmin to zmin (all moves in these files carry an explicit Z)."""
+    def f(m):
+        z = float(m.group(1))
+        return "Z%.4f" % zmin if z < zmin else m.group(0)
+    return re.sub(r"Z(-?\d*\.?\d+)", f, text)
 
 
 def stage(f):
@@ -48,14 +60,23 @@ def main(name):
     summary = []
     for job, fs in jobs.items():
         fs.sort(key=lambda f: (stage(f)[0], int(re.match(r".*?-(\d+)_", f).group(1))))
-        lines = ["(%s %s - %d operations, ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish)"
-                 % (PANEL[job], job, len(fs))]
+        # release passes: the finish files again, at full depth, with the upcut (not on the slat mat)
+        items = [(f, stage(f)[1], None) for f in fs]
+        items = [(f, t, "stop" if stage(f)[0] == 4 and job != "J7_SlatMat" else None) for f, t, _ in items]
+        items += [(f, "T4", "release") for f in fs if stage(f)[0] == 4 and job != "J7_SlatMat"]
+        lines = ["(%s %s - ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish to 1 mm above"
+                 " the bottom, upcut release pass)" % (PANEL[job], job)]
         tool = None
-        for n, f in enumerate(fs, 1):
-            st, t = stage(f)
-            new = "%s-%02d_%s_%s" % (job, n, t, f.split("_", 3)[3] if f.count("_") >= 3 else f)
-            new = re.sub(r"^(.*?-\d\d_T\d_)(?:\d\d_T\d_)?", r"\1", "%s-%02d_%s_%s" % (job, n, t, re.sub(r"^.*?-\d+_T\d_", "", f)))
+        for n, (f, t, mode) in enumerate(items, 1):
+            base = re.sub(r"^.*?-\d+_T\d_", "", f)
+            if mode == "stop":
+                base = base.replace("_Finish.nc", "_Finish_Stop1mm.nc")
+            elif mode == "release":
+                base = base.replace("_Finish.nc", "_Release.nc")
+            new = "%s-%02d_%s_%s" % (job, n, t, base)
             text = retool(open(os.path.join(SRC, f), encoding="utf-8").read(), t)
+            if mode == "stop":
+                text = clamp_z(text, STOP_IN)
             with open(os.path.join(per_op, new), "w", encoding="utf-8", newline="\r\n") as fh:
                 fh.write(text.replace("\r\n", "\n"))
             lines.append("(===== %s =====)" % new[:-3])
@@ -69,7 +90,7 @@ def main(name):
                         lines.append("(BIT CHANGE: LOAD T%s %s, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)" % (m.group(1), BIT["T" + m.group(1)]))
                         lines.append("M0")
                     tool = "T" + m.group(1)
-                if s == "M30" and n < len(fs):
+                if s == "M30" and n < len(items):
                     continue
                 lines.append(ln)
             summary.append((job, new))
@@ -79,7 +100,10 @@ def main(name):
     with open(os.path.join(out, "RUN_ORDER.txt"), "w", encoding="utf-8") as fh:
         fh.write("Bits: T2 = 1/4in DOWNCUT, T4 = 1/4in UPCUT (same 6.35 mm diameter), T3 = 30deg V-bit (slat mat only).\n"
                  "Re-zero Z on the spoilboard after every bit change (no tool-length offset in the files).\n"
-                 "The toolpaths are the checked ones in cam\\param_v2\\per_op; only the bit and the order differ.\n\n")
+                 "The toolpaths are the checked ones in cam\\param_v2\\per_op; only the bit and the order differ, except:\n"
+                 "  *_Finish_Stop1mm: the downcut finish with every Z below 1.0 mm raised to 1.0 mm (it stops 1 mm above the bottom).\n"
+                 "  *_Release: the unchanged finish path at full depth with the upcut: it takes the last 1 mm (same tabs).\n"
+                 "Per panel: T2 downcut pockets -> T4 upcut profile roughing -> T2 downcut finish (stop 1 mm) -> T4 upcut release.\n\n")
         cur = None
         for job, f in summary:
             if job != cur:

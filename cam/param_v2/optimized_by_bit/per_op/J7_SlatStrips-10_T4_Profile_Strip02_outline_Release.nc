@@ -9,14 +9,14 @@ G0 Z0.4724
 (Machine units: in/min)
 G54
 (Finish operation: Fixture)
-(Begin operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Begin operation: T4 1/4in UPCUT J7_SlatStrips)
 (Machine units: in/min)
-(T2 1/4in DOWNCUT J7_SlatStrips)
+(T4 1/4in UPCUT J7_SlatStrips)
 (Begin toolchange)
 M5
-T2 M6
+T4 M6
 M3 S18000
-(Finish operation: T2 1/4in DOWNCUT J7_SlatStrips)
+(Finish operation: T4 1/4in UPCUT J7_SlatStrips)
 (Begin operation: 04_T2_Profile_Strip02_outline_Finish)
 (Machine units: in/min)
 G0 Z0.4724

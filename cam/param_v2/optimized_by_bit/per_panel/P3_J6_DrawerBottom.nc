@@ -1,4 +1,4 @@
-(P3 J6_DrawerBottom - 2 operations, ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish)
+(P3 J6_DrawerBottom - ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish to 1 mm above the bottom, upcut release pass)
 (===== J6_DrawerBottom-01_T4_Profile_DrawerBottom_outline =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
@@ -88,7 +88,7 @@ G0 X15.9571 Y9.7539 Z0.4469
 G0 Z0.4469
 M05
 G17 G54 G90 G80 G40
-(===== J6_DrawerBottom-02_T2_Profile_DrawerBottom_outline_Finish =====)
+(===== J6_DrawerBottom-02_T2_Profile_DrawerBottom_outline_Finish_Stop1mm =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -110,6 +110,81 @@ M0
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in DOWNCUT J6_DrawerBottom)
+(Begin operation: 02_T2_Profile_DrawerBottom_outline_Finish)
+(Machine units: in/min)
+G0 Z0.4469
+G0 X15.9486 Y9.7454 Z0.4469
+G0 X15.9486 Y9.7454 Z0.3681
+G1 X15.9486 Y9.7454 Z0.0394 F35.0000
+G2 X15.9852 Y9.6570 Z0.0394 I-0.0884 J-0.0884 F145.0000
+G1 X15.9852 Y5.8600 Z0.0394 F145.0000
+G1 X15.9852 Y5.7419 Z0.1102 F90.0000
+G1 X15.9852 Y5.2581 Z0.1102 F145.0000
+G1 X15.9852 Y5.1400 Z0.0394 F90.0000
+G1 X15.9852 Y1.3430 Z0.0394 F145.0000
+G2 X15.8602 Y1.2180 Z0.0394 I-0.1250 J0.0000 F145.0000
+G1 X13.9335 Y1.2180 Z0.0394 F145.0000
+G1 X13.8154 Y1.2180 Z0.1102 F90.0000
+G1 X13.3316 Y1.2180 Z0.1102 F145.0000
+G1 X13.2135 Y1.2180 Z0.0394 F90.0000
+G1 X9.3600 Y1.2180 Z0.0394 F145.0000
+G1 X9.2419 Y1.2180 Z0.1102 F90.0000
+G1 X8.7581 Y1.2180 Z0.1102 F145.0000
+G1 X8.6400 Y1.2180 Z0.0394 F90.0000
+G1 X4.7865 Y1.2180 Z0.0394 F145.0000
+G1 X4.6684 Y1.2180 Z0.1102 F90.0000
+G1 X4.1846 Y1.2180 Z0.1102 F145.0000
+G1 X4.0665 Y1.2180 Z0.0394 F90.0000
+G1 X2.1398 Y1.2180 Z0.0394 F145.0000
+G2 X2.0148 Y1.3430 Z0.0394 I0.0000 J0.1250 F145.0000
+G1 X2.0148 Y5.1400 Z0.0394 F145.0000
+G1 X2.0148 Y5.2581 Z0.1102 F90.0000
+G1 X2.0148 Y5.7419 Z0.1102 F145.0000
+G1 X2.0148 Y5.8600 Z0.0394 F90.0000
+G1 X2.0148 Y9.6570 Z0.0394 F145.0000
+G2 X2.1398 Y9.7820 Z0.0394 I0.1250 J-0.0000 F145.0000
+G1 X4.0665 Y9.7820 Z0.0394 F145.0000
+G1 X4.1846 Y9.7820 Z0.1102 F90.0000
+G1 X4.6684 Y9.7820 Z0.1102 F145.0000
+G1 X4.7865 Y9.7820 Z0.0394 F90.0000
+G1 X8.6400 Y9.7820 Z0.0394 F145.0000
+G1 X8.7581 Y9.7820 Z0.1102 F90.0000
+G1 X9.2419 Y9.7820 Z0.1102 F145.0000
+G1 X9.3600 Y9.7820 Z0.0394 F90.0000
+G1 X13.2135 Y9.7820 Z0.0394 F145.0000
+G1 X13.3316 Y9.7820 Z0.1102 F90.0000
+G1 X13.8154 Y9.7820 Z0.1102 F145.0000
+G1 X13.9335 Y9.7820 Z0.0394 F90.0000
+G1 X15.8602 Y9.7820 Z0.0394 F145.0000
+G2 X15.9486 Y9.7454 Z0.0394 I-0.0000 J-0.1250 F145.0000
+G0 X15.9486 Y9.7454 Z0.4469
+(Finish operation: 02_T2_Profile_DrawerBottom_outline_Finish)
+(Begin postamble)
+G0 Z0.4469
+M05
+G17 G54 G90 G80 G40
+(===== J6_DrawerBottom-03_T4_Profile_DrawerBottom_outline_Release =====)
+(Exported by FreeCAD)
+(Post Processor: refactored_masso_g3_post)
+(Cam File: BreadBox_CAM_12mm.FCStd)
+(Output Time: 2026-12-10 12:51:44.166183)
+(Begin preamble)
+G17 G54 G40 G80 G90 G94 G20
+G0 Z0.4469
+(Begin operation: Fixture)
+(Machine units: in/min)
+G54
+(Finish operation: Fixture)
+(Begin operation: T4 1/4in UPCUT J6_DrawerBottom)
+(Machine units: in/min)
+(T4 1/4in UPCUT J6_DrawerBottom)
+(Begin toolchange)
+M5
+(BIT CHANGE: LOAD T4 1/4in UPCUT, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)
+M0
+T4 M6
+M3 S18000
+(Finish operation: T4 1/4in UPCUT J6_DrawerBottom)
 (Begin operation: 02_T2_Profile_DrawerBottom_outline_Finish)
 (Machine units: in/min)
 G0 Z0.4469
