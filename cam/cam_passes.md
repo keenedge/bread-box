@@ -99,8 +99,8 @@ Depths are Z from the spoilboard (Z0); the stock top is Z 12.0 (6.35 for J6, 7.0
 
 | # | Operation | Cut | Start / final Z | Passes (Z) | n | Entry | Notes |
 |---|---|---|---|---|---|---|---|
-| 01 | T2_Pocket_SlicingBoard_Slots | 14 slots 6.6 x 125, through (12.2) | 12 / -0.2 | 9.56 / 7.12 / 4.68 / 2.24 | 4 | ramp 5 deg | leaves 0.10 mm |
-| 02 | T2_Pocket_SlicingBoard_Slots_Finish | 14 slots 6.6 x 125, through (12.2) | 12 / -0.2 | -0.2 | 1 | 19 plunge in the cleared cut |  |
+| 01 | T2_Pocket_SlicingBoard_Slots | 14 slots 6.6 x 125, through (12.2) | 12 / -0.2 | 9.56 / 7.12 / 4.68 / 2.24 / -0.2 | 5 | ramp 5 deg | leaves 0.10 mm |
+| 02 | T2_Pocket_SlicingBoard_Slots_Finish | 14 slots 6.6 x 125, through (12.2) | 12 / -0.2 | -0.2 | 1 | 15 plunge in the cleared cut |  |
 | 03 | T2_Profile_SlicingBoard_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
 | 04 | T2_Profile_SlicingBoard_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
 
@@ -128,23 +128,23 @@ Depths are Z from the spoilboard (Z0); the stock top is Z 12.0 (6.35 for J6, 7.0
 
 | # | Operation | Cut | Start / final Z | Passes (Z) | n | Entry | Notes |
 |---|---|---|---|---|---|---|---|
-| 01 | T3_VGroove_Mat_joints | 19 V-grooves (30 deg), 6.8 deep, stop 0.2 above the canvas | 8 / 1.2 | 6.3 / 4.6 / 2.9 / 1.2 | 4 | 84 straight plunges in the waste past the mat ends |  |
+| 01 | T3_VGroove_Mat_joints | 19 V-grooves (30 deg), 6.8 deep, stop 0.2 above the canvas | 8 / 1.2 | 6.3 / 4.6 / 2.9 / 1.2 | 4 | 72 straight plunges in the waste past the mat ends |  |
 | 02 | T2_Profile_Mat_trim | outside profile of the mat, wood only (to 0.2 above the canvas) | 8 / 1.2 | 4.6 / 1.2 | 2 | ramp 5 deg | leaves 0.30 mm |
 | 03 | T2_Profile_Mat_trim_Finish | outside profile of the mat, wood only (to 0.2 above the canvas) | 8 / 1.2 | 1.2 | 1 | 1 plunge in the cleared cut |  |
 
 ## Run times (check_nc estimate at full feed)
 
-- J12_BoxSides: about 10 min
-- J12_BoxBackTop: about 10 min
+- J12_BoxSides: about 12 min
+- J12_BoxBackTop: about 13 min
 - J12_Shelf: about 2 min
-- J12_Drawer: about 17 min
-- J12_SlicingBoard: about 11 min
-- J6_DrawerBottom: about 1 min
-- J7_SlatStrips: about 4 min per blank
-- J7_SlatMat: about 19 min
-- Box and drawer jobs (J12, J6): about 51 min
-- Slats, method B: J7_SlatStrips x 6 blanks = about 24 min; method A: J7_SlatMat about 19 min
-- Whole box: about 75 min with method B, 70 min with method A
+- J12_Drawer: about 21 min
+- J12_SlicingBoard: about 20 min
+- J6_DrawerBottom: about 2 min
+- J7_SlatStrips: about 5 min per blank
+- J7_SlatMat: about 27 min
+- Box and drawer jobs (J12, J6): about 70 min
+- Slats, method B: J7_SlatStrips x 6 blanks = about 30 min; method A: J7_SlatMat about 27 min
+- Whole box: about 100 min with method B, 97 min with method A
 
 ## Pass counts by type
 
@@ -152,7 +152,7 @@ Depths are Z from the spoilboard (Z0); the stock top is Z 12.0 (6.35 for J6, 7.0
 - Pocket finish: 18 operations, 18 passes in all (1 per operation)
 - Profile: 16 operations, 42 passes in all (2/3 per operation)
 - Profile finish: 16 operations, 16 passes in all (1 per operation)
-- Slot pocket: 8 operations, 24 passes in all (2/3/4 per operation)
+- Slot pocket: 8 operations, 25 passes in all (2/3/4/5 per operation)
 - V-groove (T3): 1 operations, 4 passes in all (4 per operation)
 
 ## Settings that could not be applied as given

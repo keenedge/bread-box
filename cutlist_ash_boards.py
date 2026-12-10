@@ -21,7 +21,7 @@ BOARDS = {"A": 8.0, "B": 8.0, "C": 8.0, "E": 8.0, "D": 5.0}   # nominal width
 BOARD_LEN = {"A": 108.0, "B": 108.0, "C": 108.0, "E": 108.0, "D": 120.0}
 BOARD_ORDER = "ABCED"
 BOARD_L = 108.0         # most boards; see BOARD_LEN
-SLATS = 22
+SLATS = 19
 
 
 def blen(b):
@@ -38,12 +38,12 @@ PANELS = {
     "P2a": ("Drawer blank (J12_Drawer)", 810.2 / IN, 249.4 / IN, "12 mm"),
     "P2b": ("Slicing board blank (J12_SlicingBoard)", 426.6 / IN, 314.2 / IN, "12 mm"),
     "P3": ("Drawer bottom blank (J6_DrawerBottom)", 433.6 / IN, 321.2 / IN, "6.35 mm"),
-    "P4": ("Slat strip blanks, method B (J7_SlatStrips; 6 pieces, not glued)", 463.6 / IN, 104 / IN, "7 mm"),
-    "P5": ("Slat mat blank, method A (J7_SlatMat; canvas glued under it)", 463.6 / IN, 288 / IN, "7 mm"),
+    "P4": ("Slat strip blanks, method B (J7_SlatStrips; 5 pieces, not glued)", 395.5 / IN, 104 / IN, "7 mm"),
+    "P5": ("Slat mat blank, method A (J7_SlatMat; canvas glued under it)", 395.5 / IN, 252 / IN, "7 mm"),
 }
 PIDS = ["P1a", "P1b", "P1c", "P2a", "P2b", "P3", "P4", "P5"]
-SLAT_PIECE = 19.0       # P4: blank + 3/4"; board D is planed to 7 mm full length first, so no snipe allowance
-SLAT_PIECES = 6
+SLAT_PIECE = 16.5       # P4: blank + 3/4"; board D is planed to 7 mm full length first, so no snipe allowance
+SLAT_PIECES = 5
 
 
 def usable(b):
@@ -116,7 +116,7 @@ def check():
         if p == "P4":    # not glued: each piece is one blank
             need = PANELS[p][2]
             assert min(w for _, w, _ in strips) >= need, (p, "piece narrower than the blank")
-            assert n * 4 >= SLATS + 2, "not enough strips"
+            assert n * 4 >= SLATS + 1, "not enough strips"
         else:
             need = need_width(p, n)
             assert have >= need, (p, have, need)

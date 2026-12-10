@@ -66,20 +66,18 @@
 <text x="760.0" y="398.0" font-size="11" fill="#777">left over 18"</text>
 <text x="40" y="458" font-size="13" font-weight="bold">Board D - 5" x 10'</text>
 <rect x="40" y="466" width="960" height="40" fill="#fbf6ec" stroke="#6b4f23"/>
-<rect x="48.0" y="468.0" width="152.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
-<text x="52.0" y="490.0" font-size="11">P4-1  19" x 4.50"</text>
-<rect x="201.0" y="468.0" width="152.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
-<text x="205.0" y="490.0" font-size="11">P4-2  19" x 4.50"</text>
-<rect x="354.0" y="468.0" width="152.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
-<text x="358.0" y="490.0" font-size="11">P4-3  19" x 4.50"</text>
-<rect x="507.0" y="468.0" width="152.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
-<text x="511.0" y="490.0" font-size="11">P4-4  19" x 4.50"</text>
-<rect x="660.0" y="468.0" width="152.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
-<text x="664.0" y="490.0" font-size="11">P4-5  19" x 4.50"</text>
-<rect x="813.0" y="468.0" width="152.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
-<text x="817.0" y="490.0" font-size="11">P4-6  19" x 4.50"</text>
-<text x="970.0" y="490.0" font-size="11" fill="#777">left over 3"</text>
+<rect x="48.0" y="468.0" width="132.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
+<text x="52.0" y="490.0" font-size="11">P4-1  16.5" x 4.50"</text>
+<rect x="181.0" y="468.0" width="132.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
+<text x="185.0" y="490.0" font-size="11">P4-2  16.5" x 4.50"</text>
+<rect x="314.0" y="468.0" width="132.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
+<text x="318.0" y="490.0" font-size="11">P4-3  16.5" x 4.50"</text>
+<rect x="447.0" y="468.0" width="132.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
+<text x="451.0" y="490.0" font-size="11">P4-4  16.5" x 4.50"</text>
+<rect x="580.0" y="468.0" width="132.0" height="36.0" fill="#e0a9c4" stroke="#444"/>
+<text x="584.0" y="490.0" font-size="11">P4-5  16.5" x 4.50"</text>
+<text x="717.0" y="490.0" font-size="11" fill="#777">left over 35"</text>
 <text x="40" y="546" font-size="11">Board D is shown for method B (six P4 slat pieces); method A uses three 23" pieces (P5) instead.</text>
 <text x="40" y="562" font-size="11">Grain runs left to right. 1" end trim each end, 1/4" straight-line rip each edge, 1/8" kerf. Scale 8 px = 1 in.</text>
-<text x="40" y="578" font-size="11">P1a Box sides blank (J12_BoxSides) | P1b Box back and top blank (J12_BoxBackTop) | P1c Shelf blank (J12_Shelf) | P2a Drawer blank (J12_Drawer) | P2b Slicing board blank (J12_SlicingBoard) | P3 Drawer bottom blank (J6_DrawerBottom) | P4 Slat strip blanks, method B (J7_SlatStrips; 6 pieces, not glued) | P5 Slat mat blank, method A (J7_SlatMat; canvas glued under it)</text>
+<text x="40" y="578" font-size="11">P1a Box sides blank (J12_BoxSides) | P1b Box back and top blank (J12_BoxBackTop) | P1c Shelf blank (J12_Shelf) | P2a Drawer blank (J12_Drawer) | P2b Slicing board blank (J12_SlicingBoard) | P3 Drawer bottom blank (J6_DrawerBottom) | P4 Slat strip blanks, method B (J7_SlatStrips; 5 pieces, not glued) | P5 Slat mat blank, method A (J7_SlatMat; canvas glued under it)</text>
 </svg>

@@ -107,6 +107,10 @@ def boards():
     return m, strips
 
 
+# 2026-12-10: P1a-P3 are already glued and planed (Max's measured sizes): no strips, the panel is the blank
+DONE = ("P1a", "P1b", "P1c", "P2a", "P2b", "P3")
+
+
 def _key(m, lab, p):
     return "spare" if lab == "spare" else (lab[:3] if lab[:3] in m.COL else p)
 
@@ -164,16 +168,15 @@ def draw(data):
 
     els.append(text(20, 16, "Bread box - glued panels, board strips and CNC parts (12 mm ash, 1/4 in bit; 30 deg V-bit on the slat mat)", 9))
     els.append(text(20, 27, "Panels drawn 1:1 in mm (inch values in labels). X0 Y0 = front-left corner of each blank. Grain runs along X (left-right).", 5))
-    sec, y_off = board_section(m, y_off + 12, text)
-    els += sec
+    y_off += 12
     for pid in PIDS:
         d = data[pid]
         L, Wb, T = d["blank"]
-        st = strips[pid][:1] if pid in NOT_GLUED else strips[pid]
+        st = [("glued panel (measured)", "-", Wb / IN)] if pid in DONE else strips[pid][:1] if pid in NOT_GLUED else strips[pid]
         n = len(st)
         glued = sum(w * IN for _, _, w in st) - JOINT * (n - 1)
         rough_w = glued
-        ENDT = _ends(m, pid, L)
+        ENDT = 0.0 if pid in DONE else _ends(m, pid, L)
         ox = 40.0 + ENDT
         title = "2. %s %s - blank %.0f x %.0f x %g mm (%.2f x %.2f x %.3f in), job %s" % (
             pid, d["title"], L, Wb, T, L / IN, Wb / IN, T / IN, d["job"])
@@ -381,7 +384,7 @@ def _legend(pg, x, y):
         pg.t(x + 13, yy + 0.8, s, 2.1)
     yy = y + len(items) * 4
     pg.a('<circle cx="%.2f" cy="%.2f" r="0.8" class="tab"/>' % (x + 5, yy))
-    pg.t(x + 13, yy + 0.8, "Tab 12 x 6 mm high, 8 per part (3 mm high on P3; 4 per slat strip; none on P5)", 2.1)
+    pg.t(x + 13, yy + 0.8, "Tab 12 x 6 mm high, 8 per part on outer edges only (3 mm high on P3; 4 per slat strip; none on P5)", 2.1)
     yy += 4
     pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="grain" marker-end="url(#ar)"/>' % (x, yy, x + 10, yy))
     pg.t(x + 13, yy + 0.8, "Grain direction", 2.1)
@@ -433,6 +436,35 @@ def _boards_page(m, total):
     return pg, k
 
 
+def _panels_page(m, total, data):
+    """Page 1: the panels on hand (already glued) and what each one makes; legend."""
+    pg = Page()
+    pg.t(10, 12, "1. Panels - box 387.5 W x 249.2 D x 332.5 H mm, sized to fit the panels already glued", 4)
+    pg.t(10, 17, "P1a to P3 are glued and planed (Max's measured sizes). The box is the largest the lid-under-top design allows on them. "
+                 "P4 or P5 (slats) is new stock from a 7 mm board.", 2.3, cls="small")
+    y = 28
+    for i, h in enumerate(("Panel", "Size (in)", "Size (mm)", "Job", "Parts")):
+        pg.t(14 + (0, 20, 48, 82, 122)[i], y, h, 2.4)
+    for pid in PIDS:
+        y += 5
+        L, Wb, T = data[pid]["blank"]
+        parts = ", ".join("%s %.0f x %.0f" % (p["name"], p["bbox"][2] - p["bbox"][0], p["bbox"][3] - p["bbox"][1])
+                          for p in data[pid]["parts"])
+        row = (pid, "%.2f x %.2f" % (L / IN, Wb / IN), "%.0f x %.0f x %g" % (L, Wb, T), data[pid]["job"], parts)
+        for i, c in enumerate(row):
+            pg.t(14 + (0, 20, 48, 82, 122)[i], y, c, 2.1 if i < 4 else 1.9)
+    y += 10
+    for ln in ["Limits: the shelf panel (P1c, 10.5 in wide) sets the depth; the back and top panel (P1b, 31.5 in long) sets the width;",
+               "the depth then limits the height, because the open lid lies flat under the Top. The front bend of the lid is R24.",
+               "Spacing (Max): 3/8 in between parts, at least 3/8 in to the long-grain edges, at least 1 in to the ends."]:
+        pg.t(14, y, ln, 2.2)
+        y += 4
+    _legend(pg, 170, y + 10)
+    _title_block(pg, 1, total, "Panels and parts", None, "12 mm ash panels (P3 6.35 mm), already glued and planed", 1, [],
+                 ["Grain runs along X (the panel length) on every page.", "Drawing in mm; inch sizes in the labels."])
+    return pg, 1
+
+
 def _gaps(parts):
     out = []
     for a in parts:
@@ -457,8 +489,8 @@ def _panel_page(num, total, pid, d, m, strips):
     JOINT = m.JOINT * IN
     ENDT = (m.LEN_ADD / 2) * IN
     L, Wb, T = d["blank"]
-    ENDT = _ends(m, pid, L)
-    st = strips[pid][:1] if pid in NOT_GLUED else strips[pid]
+    ENDT = 0.0 if pid in DONE else _ends(m, pid, L)
+    st = [("glued panel", "measured", Wb / IN)] if pid in DONE else strips[pid][:1] if pid in NOT_GLUED else strips[pid]
     n = len(st)
     glued = sum(w * IN for _, _, w in st) - JOINT * (n - 1)
     tot_w, tot_h = L + 2 * ENDT, max(glued, Wb)
@@ -471,8 +503,11 @@ def _panel_page(num, total, pid, d, m, strips):
         return ox + x / k, oy + y / k
 
     pg.t(10, 12, "%d. %s %s" % (num, pid, d["title"]), 4)
-    if pid in NOT_GLUED:
-        pg.t(10, 17, "Blank %s x %s x %g mm. One piece of board D (planed to 7 mm), %s wide, NOT glued; six pieces %g in long, "
+    if pid in DONE:
+        pg.t(10, 17, "Panel %s x %s x %g mm, already glued and planed (measured). It goes on the CNC as it is, untrimmed; "
+                     "the parts are centred on it." % (_mi(L), _mi(Wb), T), 2.3, cls="small")
+    elif pid in NOT_GLUED:
+        pg.t(10, 17, "Blank %s x %s x %g mm. One piece of board D (planed to 7 mm), %s wide, NOT glued; five pieces %g in long, "
                      "the job runs once per piece." % (_mi(L), _mi(Wb), T, _mi(glued), m.cutlen(pid)), 2.3, cls="small")
     else:
         pg.t(10, 17, "Blank %s x %s x %g mm. Glued from %d strips, %s wide after jointing; crosscut pieces %g in long." % (
@@ -483,7 +518,7 @@ def _panel_page(num, total, pid, d, m, strips):
         ww = w * IN - (JOINT / 2 if i > 0 else 0) - (JOINT / 2 if i < n - 1 else 0)
         x0, y0 = P(0, y)
         pg.rect(x0, y0, tot_w / k, ww / k, "board")
-        pg.t(x0 - 1.5, y0 + ww / k / 2 - 0.4, "%s  board %s" % (lab, b), 2.0, "end")
+        pg.t(x0 - 1.5, y0 + ww / k / 2 - 0.4, lab if pid in DONE else "%s  board %s" % (lab, b), 2.0, "end")
         pg.t(x0 - 1.5, y0 + ww / k / 2 + 2.3, "%.2f in (%.1f mm)" % (w, w * IN), 1.8, "end", "small")
         pg.a('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="grain" marker-end="url(#ar)"/>' % (
             x0 + 1, y0 + ww / k / 2, x0 + 7, y0 + ww / k / 2))
@@ -530,19 +565,20 @@ def _panel_page(num, total, pid, d, m, strips):
     pg.hdim(bx, bx + L / k, P(0, 0)[1] - 3, "blank " + _mi(L), 2.0)
     xr = P(tot_w, 0)[0] + 5
     pg.vdim(xr, byy, byy + Wb / k, "blank " + _mi(Wb), 2.0)
-    pg.vdim(xr + 7, P(0, 0)[1], P(0, glued)[1], "glued " + _mi(glued), 2.0)
-    note = ["Edge gaps 12 mm. Between parts: 49.4 mm = 1 in + 2 tab widths. Every gap leaves at least",
-            "1 in of solid wood between the cutter paths.",
-            "Trim the glue-up square to the blank size before it goes on the CNC. Legend on page 1."]
+    if pid not in DONE:
+        pg.vdim(xr + 7, P(0, 0)[1], P(0, glued)[1], "glued " + _mi(glued), 2.0)
+    note = ["Parts centred on the panel: 3/8 in (9.5 mm) between parts, at least 3/8 in to the long edges and 1 in",
+            "to the ends. The two cutter paths between parts overlap, so tabs sit only on edges facing the panel edge.",
+            "Do NOT trim the panel. Measure it: if it differs from the size above, tell Claude before cutting. Legend on page 1."]
     thick = "%g mm (%.3f in)" % (T, T / IN) + (" - plane a 12 mm glue-up down" if T < 12 else "")
     if pid == "P4":
-        note = ["4 strips 440 x 12 x 7 per blank, 12 mm apart (10 mm edge margins). 4 tabs per strip, 3 mm high.",
-                "Run the job on all six pieces: 24 strips, 22 needed + 2 spare. Cut the tabs with a knife, sand flush.",
+        note = ["4 strips 372 x 12 x 7 per blank, 12 mm apart (10 mm edge margins). 4 tabs per strip, 3 mm high.",
+                "Run the job on all five pieces: 20 strips, 19 needed + 1 spare. Cut the tabs with a knife, sand flush.",
                 "Legend on page 1."]
         thick = "7 mm (0.276 in) - board D planed to 7 mm"
     elif pid == "P5":
         note = ["Canvas DOWN on the spoilboard; Z0 = spoilboard, stock top Z 8 = 7 mm wood + 1 mm canvas (measure it).",
-                "No tabs: tape or clamp the mat OUTSIDE the trim line. T3 (30 deg V-bit) first: 21 V-grooves at 12 mm,",
+                "No tabs: tape or clamp the mat OUTSIDE the trim line. T3 (30 deg V-bit) first: 18 V-grooves at 12 mm,",
                 "stopping 0.2 mm above the canvas; then T2 trims the edges and ends (wood only). Legend on page 1."]
         thick = "8 mm (0.315 in): 7 mm ash glued up from 3 strips of D + 1 mm canvas"
     _title_block(pg, num, total, "%s - %s" % (pid, d["title"]), d["job"], thick, k, _nc_files(d["job"]), note)
@@ -565,7 +601,7 @@ def pdf(data):
     import tempfile
     m, strips = boards()
     total = 1 + len(PIDS)
-    pages = [_boards_page(m, total)]
+    pages = [_panels_page(m, total, data)]
     for i, pid in enumerate(PIDS):
         pages.append(_panel_page(i + 2, total, pid, data[pid], m, strips))
     html = ('<!doctype html><html><head><meta charset="utf-8"><style>@page{size:11in 8.5in;margin:0}'

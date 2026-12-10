@@ -80,21 +80,31 @@ PART_GAP = 25.4 + 2 * 12.0
 SOLID_GAP = 25.4 + 2 * 6.35
 EDGE_TIGHT = 10.0
 
+# 2026-12-10 (fit-glued-panels): the 12 mm and 6.35 mm panels are already glued and planed (Max's
+# measured sizes, inches, length along the grain x width). The box is sized to fit them with Max's
+# spacing: 3/8 in between parts, at least 3/8 in to the long-grain edges and 1 in to the ends. The parts
+# are centred on the panel. At 3/8 in the two cutter paths between parts overlap, so tabs go only on
+# edges that face the panel edge (tabs_outer_only), never on an edge that faces another part.
+TIGHT_GAP = 0.375 * 25.4
+MIN_END = 1.0 * 25.4
+MIN_SIDE = 0.375 * 25.4
+PANELS_IN = {"J12_BoxSides": (31.5, 11.5), "J12_BoxBackTop": (31.5, 14.5), "J12_Shelf": (18.5, 10.5),
+             "J12_Drawer": (27.0, 11.5), "J12_SlicingBoard": (12.0, 14.5), "J6_DrawerBottom": (18.0, 11.0)}
+
 
 def _place_boxsides(sz):
-    # 2026-12-10: the sides are 335 deep; 10 mm edge margins keep the glue-up under 14.5 in.
-    return {"SideLeft": (GAP, EDGE_TIGHT), "SideRight": (GAP + sz["SideLeft"][0] + PART_GAP, EDGE_TIGHT)}
+    return {"SideLeft": (GAP, GAP), "SideRight": (GAP + sz["SideLeft"][0] + TIGHT_GAP, GAP)}
 
 
 def _place_backtop(sz):
     # Back and Top side by side. Since the 2026-12-04 resize (box 207 deep) the Shelf no longer fits
     # above the Top within a 14.5 in glue-up, so it has its own blank (J12_Shelf).
-    return {"Back": (GAP, GAP), "Top": (GAP + sz["Back"][0] + PART_GAP, GAP)}
+    return {"Back": (GAP, GAP), "Top": (GAP + sz["Back"][0] + TIGHT_GAP, GAP)}
 
 
 def _place_drawer(sz):
-    x = GAP + max(sz["DrawerFront"][0], sz["DrawerBack"][0]) + PART_GAP
-    y = GAP + max(sz["DrawerFront"][1], sz["DrawerSideL"][1]) + PART_GAP
+    x = GAP + max(sz["DrawerFront"][0], sz["DrawerBack"][0]) + TIGHT_GAP
+    y = GAP + max(sz["DrawerFront"][1], sz["DrawerSideL"][1]) + TIGHT_GAP
     return {"DrawerFront": (GAP, GAP), "DrawerBack": (GAP, y), "DrawerSideL": (x, GAP), "DrawerSideR": (x, y)}
 
 
@@ -130,7 +140,7 @@ JOBS = {
     # Every glued blank is at most about 14.5 in wide (with trim) to plane in one pass on a 15 in planer.
     "J12_BoxSides": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("SideLeft", "SideLeft", Z)],
-        [("SideRight", "SideRight", Z)]], place=_place_boxsides, edge_y=EDGE_TIGHT),
+        [("SideRight", "SideRight", Z)]], place=_place_boxsides),
     # 2026-12-10 (lid-under-top, 455.6 wide): the Back's grain runs left to right so its blank stays
     # under 14.5 in (it is 432 wide, 320 high).
     "J12_BoxBackTop": dict(doc=CAM_DOC, thick=12.0, columns=[
@@ -141,10 +151,9 @@ JOBS = {
     "J12_Drawer": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("DrawerFront", "DrawerFront", None), ("DrawerBack", "DrawerBackPanel", None)],
         [("DrawerSideL", "DrawerSideLeft", None), ("DrawerSideR", "DrawerSideRight", None)]], place=_place_drawer),
-    # 2026-12-10: grain left to right, across the slots: along the slots the 403 wide board would need
-    # a glue-up over 14.5 in. Was Y (along the slots) on the `small` box.
+    # grain front to back, along the slots (the board's short side), as on the `small` box
     "J12_SlicingBoard": dict(doc=CAM_DOC, thick=12.0, columns=[
-        [("SlicingBoard", "SlicingBoard", X)]]),
+        [("SlicingBoard", "SlicingBoard", Y)]]),
     "J6_DrawerBottom": dict(doc=CAM_DOC, thick=6.35, columns=[
         [("DrawerBottom", "DrawerBottomPanel", None)]]),
     "J7_SlatStrips": dict(doc=CAM_DOC, thick=7.0, columns=[
@@ -380,6 +389,24 @@ def nest(columns, model, place=None, edge_y=None):
     return out, (round(x, 1), round(ymax, 1))
 
 
+def centre_on_panel(name, parts):
+    """Move the nested parts to the middle of the measured panel; check Max's minimum margins."""
+    L, W = [v * 25.4 for v in PANELS_IN[name]]
+    bb = parts[0][3].BoundBox
+    for p in parts[1:]:
+        bb.add(p[3].BoundBox)
+    dx = (L - bb.XLength) / 2 - bb.XMin
+    dy = (W - bb.YLength) / 2 - bb.YMin
+    assert (L - bb.XLength) / 2 >= MIN_END - 1e-6, (name, "ends", (L - bb.XLength) / 2)
+    assert (W - bb.YLength) / 2 >= MIN_SIDE - 1e-6, (name, "edges", (W - bb.YLength) / 2)
+    out = []
+    for label, body, pl, s in parts:
+        s2 = s.copy()
+        s2.translate(V(dx, dy, 0))
+        out.append((label, body, App.Placement(V(dx, dy, 0), App.Rotation()).multiply(pl), s2))
+    return out, (round(L, 1), round(W, 1))
+
+
 def get_doc(name):
     if name in App.listDocuments():
         return App.getDocument(name)
@@ -544,6 +571,8 @@ def build(name, start_number=1):
     remove_job(doc, name)
     thick = spec["thick"]
     parts, (length, width) = nest(spec["columns"], model, spec.get("place"), spec.get("edge_y"))
+    if name in PANELS_IN:
+        parts, (length, width) = centre_on_panel(name, parts)
 
     folder = doc.addObject("App::DocumentObjectGroup", name + "_Parts")
     models, cuts = [], []
@@ -718,21 +747,51 @@ def refresh_tabs(doc, name, count=None):
     for t in tags:
         t.Height = tab_h
         t.Width = TAB_W
+    # cutter-path outline (job X/Y) of every part's profile, to find edges that face another part
+    loops = {}
+    for t in rough:
+        w = TabSpacing.bottom_wire(TabSpacing.flat_op(t))
+        if w is not None:
+            loops[t.Name] = w.BoundBox
+    outer_only = name in PANELS_IN and len(loops) > 1
+
+    def facing(t, q):
+        # a tab facing another part: its footprint would sit in the shared channel, which both cutter
+        # paths clear, so it would hold nothing
+        for nm, bb in loops.items():
+            if nm == t.Name:
+                continue
+            dx = max(bb.XMin - q.x, 0, q.x - bb.XMax)
+            dy = max(bb.YMin - q.y, 0, q.y - bb.YMax)
+            if (dx * dx + dy * dy) ** 0.5 < TIGHT_GAP + TAB_W:
+                return True
+        return False
+
     for t in rough:
         # the ramp leaves no single flat bottom loop, so tags can't be generated on it: generate them
         # on a throw-away Tags dressup on the flat Profile underneath and copy the X/Y points up
         flat = t.Base
         while isinstance(getattr(flat, "Base", None), App.DocumentObject):
             flat = flat.Base
-        tmp = doc.addObject("Path::FeaturePython", "TmpTags")
-        Tags.ObjectTagDressup(tmp, flat)
-        tmp.Base = flat
-        tmp.Height = tab_h
-        tmp.Width = TAB_W
-        tmp.Proxy.setup(tmp)
-        tmp.Proxy.generateTags(tmp, count)
-        pos = list(tmp.Positions)
-        doc.removeObject(tmp.Name)
+        n = count
+        while True:
+            tmp = doc.addObject("Path::FeaturePython", "TmpTags")
+            Tags.ObjectTagDressup(tmp, flat)
+            tmp.Base = flat
+            tmp.Height = tab_h
+            tmp.Width = TAB_W
+            tmp.Proxy.setup(tmp)
+            tmp.Proxy.generateTags(tmp, n)
+            pos = list(tmp.Positions)
+            doc.removeObject(tmp.Name)
+            if not outer_only:
+                break
+            keep = [q for q in pos if not facing(t, q)]
+            if len(keep) >= count or n > 4 * count:
+                # spread the kept tabs: take count of them evenly by index round the loop
+                pos = [keep[int(i * len(keep) / count)] for i in range(count)] if len(keep) > count else keep
+                break
+            n += 2
         t.Proxy.pathData = None
         t.Positions = pos
         t.Disabled = []
