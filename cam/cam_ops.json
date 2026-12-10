@@ -727,7 +727,7 @@
    "tabs": 0
   },
   {
-   "label": "03_T2_Pocket_DrawerFront_SideDadosAndBottomGroove",
+   "label": "03_T2_Pocket_DrawerFront_BottomGrooveAndSideDados",
    "type": "Pocket",
    "finish": false,
    "start": 12.0,
@@ -751,7 +751,7 @@
    "tabs": 0
   },
   {
-   "label": "04_T2_Pocket_DrawerFront_SideDadosAndBottomGroove_Finish",
+   "label": "04_T2_Pocket_DrawerFront_BottomGrooveAndSideDados_Finish",
    "type": "Profile",
    "finish": true,
    "start": 12.0,

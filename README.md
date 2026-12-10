@@ -3,21 +3,24 @@
 A parametric bread box in ash, modelled in FreeCAD 1.1 and cut on an Onefinity Elite Foreman
 (48 x 48) with a Masso G3 controller.
 
-The box is 455.6 W x 346.2 D x 326.4 H mm (branch `lid-under-top`, 2026-12-10, from the `small`
+The box is 455.6 W x 335.2 D x 326.4 H mm (branch `lid-under-top`, 2026-12-10, from the `small`
 design, which was 354 x 207 x 301). It has:
 
 - a tambour door of 22 plain ash slats (440 x 12 x 7 mm) on a canvas backing, running in 8.4 mm
   grooves in the sides. The groove runs up the front, over the top radius and straight back under
   the Top; there are no bends at the back. The open lid lies flat under the Top, with its handle
-  25 mm short of the Top's front edge (`HandleProud`). The depth is derived (`PathEndY`) so the
+  36 mm short of the Top's front edge (`HandleProud`; 36 rather than 25 keeps
+  the sides' panel under 14.5 in). The depth is derived (`PathEndY`) so the
   straight run holds the open lid;
 - a shelf;
 - a Back flush at the rear, lapped by the Top;
 - a drawer with a slicing board.
 
 `BreadBox_param_v2_section_closed.png` / `_open.png` show the side section (written by
-`design_changes/render_section.py`). On this branch the other renders, the STEP export, the CAM, the
-NC files, the cut list and the panel layout are still from the `small` design and need rebuilding.
+`design_changes/render_section.py`). The CAM, NC files, cut list, board breakdown and panel layout
+were rebuilt for this box on 2026-12-10 (new boards: four 8 in x 9 ft and one 5 in x 10 ft). The
+older renders (`BreadBox_param_v2_*.png` other than the sections) and the STEP export are still from
+the `small` design.
 
 ## Current spec
 
@@ -27,8 +30,8 @@ NC files, the cut list and the panel layout are still from the `small` design an
 - Tool: one 1/4 in (6.35 mm) 2-flute flat endmill (T2) for every operation, except the V-grooves of
   the slat mat (method A), which use T3, a 30 deg V-bit.
 - Slats, made on the CNC one of two ways (pick one):
-  - Method B, J7_SlatStrips: loose 12 mm strips, 4 per 15 in piece of board D planed to 7 mm. Run
-    it on 6 pieces (24 strips, 20 needed), then glue the strips to the canvas.
+  - Method B, J7_SlatStrips: loose 12 mm strips, 4 per 19 in piece of board D planed to 7 mm. Run
+    it on 6 pieces (24 strips, 22 needed), then glue the strips to the canvas.
   - Method A, J7_SlatMat: glue up a 7 mm mat from 3 strips of board D, glue the canvas over its
     back, lay it canvas down; T3 cuts a V at every slat joint down to 0.2 mm above the canvas, T2
     trims the edges. No tabs: tape or clamp it outside the trim.
@@ -66,9 +69,9 @@ work done by hand.
 | `cam/readme_cam_write.py`, `cam/readme_cam_runorder.py`, `cam/README_CAM.tmpl` | Rewrite `README_CAM.txt` (run order, run times, check result) from the template and the check report |
 | `cam/README_CAM.txt` | Shop sheet for running the jobs |
 | `cutlist_ash.py`, `cutlist_ash.md/.csv` | Cut list and glued panels |
-| `cutlist_ash_boards.py`, `cutlist_ash_boards.md`, `boards_layout.svg` | How the four 9 ft boards break down into strips: A-C for the panels, D for the slats. Each crosscut is 4 in longer than its panel (2 in spare each end), except the 15 in slat pieces. The same drawing is section 1 of `panels_layout.svg`. |
+| `cutlist_ash_boards.py`, `cutlist_ash_boards.md`, `boards_layout.svg` | How the new boards break down into strips: A, B, C, E (8 in x 9 ft) for the panels, D (5 in x 10 ft) for the slats. Each crosscut is 4 in longer than its panel (2 in spare each end), except the 19 in slat pieces. The same drawing is section 1 of `panels_layout.svg`. |
 | `panels_layout.py`, `panels_layout.svg/.json` | The shop drawing. It shows the board breakdown first, then each panel with its strips and the parts nested on it, tabs included. |
-| `panels_layout.pdf` | The same drawing for printing: one US Letter landscape page per section (boards, P1a to P3, P4 slat strips, P5 slat mat), 9 pages. Each page is at a fixed scale (1:2 to 1:12) with a scale bar, dimensions and a title block listing that job's .nc files. Print it at 100%. |
+| `panels_layout.pdf` | The same drawing for printing: one US Letter landscape page per section (boards, P1a to P3, P4 slat strips, P5 slat mat), 9 pages. Each page is at a fixed scale (1:2 to 1:20) with a scale bar, dimensions and a title block listing that job's .nc files. Print it at 100%. |
 | `backups/` (not in git) | Dated local copies from before the repo existed |
 
 ## Rebuild after a model change

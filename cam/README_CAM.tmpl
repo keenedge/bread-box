@@ -1,4 +1,4 @@
-BREAD BOX CAM - 12 mm ash, Onefinity Elite Foreman (48x48), Masso G3       (2026-12-04: box 354 W x 207 D x 301 H, 330 x 180 x 180 chamber; 8.4 mm tambour groove; plain 7 x 12 slats on canvas)
+BREAD BOX CAM - 12 mm ash, Onefinity Elite Foreman (48x48), Masso G3       (2026-12-10, branch lid-under-top: box 455.6 W x 335.2 D x 326.4 H; 8.4 mm tambour groove; 22 plain 7 x 12 slats on canvas, stored flat under the Top when open)
 
 CURRENT FILES: cam\param_v2\per_op\   one .nc file per operation, inches (G20), {NFILES} files.
 CAM FILE:      cam\param_v2\BreadBox_CAM_12mm.FCStd   (8 jobs: J12_BoxSides, J12_BoxBackTop, J12_Shelf,
@@ -7,15 +7,18 @@ SLATS: two CNC methods; make the slats ONE way:
   J7_SlatStrips (method B) - loose strips from board D planed to 7 mm, 4 per blank, run on 6 blanks.
   J7_SlatMat    (method A) - a glued-up 7 mm mat with canvas glued under it, V-grooved into slats.
 PANELS: every glued blank is at most 14.5 in wide so it planes in one pass on a 15 in planer. The
-  Shelf has its own blank (J12_Shelf): with the Top and Back it made a 14.9 in panel.
-TOP / BACK JOINT: the Top runs the full depth (107 deep) and laps the Back: its underside is
+  Shelf has its own blank (J12_Shelf). To stay under 14.5 in, the Back's grain runs left to right
+  and the slicing board's grain runs left to right (across the slots); the sides' blank has 10 mm
+  edge margins.
+TOP / BACK JOINT: the Top runs the full depth (235 deep) and laps the Back: its underside is
   rabbeted 5.4 mm on the ends and back, leaving a 6.6 mm lip that sits in rabbets along the top
-  of the sides and over the Back's top edge. The Back stops 6.6 mm under the top (294.4 high).
+  of the sides and over the Back's top edge. The Back stops 6.6 mm under the top (319.8 high).
 TAMBOUR GROOVE: 8.4 mm wide x 5 mm deep, cleared as a pocket (2.5 mm passes) plus a finish pass.
-  The 7 mm slats ride 0.44 mm in from the groove centre and clear both walls by 0.26 mm on the
-  tightest bend (R17). The grooves are closed, so the door goes in at glue-up.
-Older versions: backups\20261204_001500_pre_plain_slats (tongued 8 mm slats, 7 mm groove, box
-  354 x 200 x 294) and the earlier backups listed in git history.
+  The groove runs up the front, over the R89 top bend and straight back under the Top, ending
+  just in front of the Back; the open lid lies flat in that run. The 7 mm slats ride 0.44 mm in
+  from the groove centre. The grooves are closed, so the door goes in at glue-up.
+Older versions: git tag `small` (354 x 207 x 301, the box the first panels were glued for),
+  branch lid-drawer-link (abandoned), backups\ and git history.
 
 TOOLS
   T2, 1/4 in (6.35 mm) 2-flute flat endmill, 18000 rpm: every file except one.
@@ -41,56 +44,56 @@ ZERO - READ THIS
   (10 mm on the slat-strip blank's long edges).
 
 BLANKS (finished, flat - see cutlist_ash_boards.md for the strips)
-  J12_BoxSides      675 x 231 x 12 mm   (26.59 x  9.09 x 0.472 in)   P1a, exact X 675.4
-  J12_BoxBackTop    710 x 354 x 12 mm   (27.94 x 13.94 x 0.472 in)   P1b, exact X 709.8
-  J12_Shelf         366 x 225 x 12 mm   (14.41 x  8.86 x 0.472 in)   P1c
-  J12_Drawer        580 x 249 x 12 mm   (22.85 x  9.82 x 0.472 in)   P2a, exact 580.4 x 249.4
-  J12_SlicingBoard  186 x 325 x 12 mm   ( 7.32 x 12.80 x 0.472 in)   P2b, grain along X = the SHORT side
-  J6_DrawerBottom   332 x 193 x 6.35 mm (13.07 x  7.60 x 0.250 in)   P3
-  J7_SlatStrips     362 x 104 x 7 mm    (14.25 x  4.09 x 0.276 in)   P4, x6 pieces of board D, NOT glued
-  J7_SlatMat        362 x 264 x 8 mm    (14.25 x 10.39 x 0.315 in)   P5, 3 strips of D glued + canvas
+  J12_BoxSides      726 x 355 x 12 mm   (28.59 x 13.98 x 0.472 in)   P1a, exact 726.2 x 355.2
+  J12_BoxBackTop    949 x 344 x 12 mm   (37.35 x 13.54 x 0.472 in)   P1b, exact 948.6 x 343.8
+  J12_Shelf         468 x 353 x 12 mm   (18.41 x 13.91 x 0.472 in)   P1c, exact 467.6 x 353.2
+  J12_Drawer        810 x 249 x 12 mm   (31.90 x  9.82 x 0.472 in)   P2a, exact 810.2 x 249.4
+  J12_SlicingBoard  427 x 314 x 12 mm   (16.80 x 12.37 x 0.472 in)   P2b, exact 426.6 x 314.2, grain across the slots
+  J6_DrawerBottom   434 x 321 x 6.35 mm (17.07 x 12.65 x 0.250 in)   P3, exact 433.6 x 321.2
+  J7_SlatStrips     464 x 104 x 7 mm    (18.25 x  4.09 x 0.276 in)   P4, x6 pieces of board D, NOT glued
+  J7_SlatMat        464 x 288 x 8 mm    (18.25 x 11.34 x 0.315 in)   P5, 3 strips of D glued + canvas
   The model (BreadBox_param_v2.FCStd) is design only. The jobs hold shape copies of the parts, not
   live links: rebuild after changing Dims (see below).
-  Gaps: 12 mm to the blank edge. Between two parts the gap is 49.4 mm = 1 in + 2 tab widths, which
+  Gaps: 12 mm to the blank edge (10 mm on J12_BoxSides' long edges). Between two parts the gap is 49.4 mm = 1 in + 2 tab widths, which
   leaves at least 1 in of solid wood between the two cutter paths. Slat strips are 12 mm apart.
-  Board crosscuts are 4 in longer than these blanks (2 in spare each end), except the 15 in slat
+  Board crosscuts are 4 in longer than these blanks (2 in spare each end), except the 19 in slat
   pieces, which are cut after board D is planed; see cutlist_ash_boards.md.
 
 LAYOUT (lower-left corner of each part, mm from X0 Y0; grain along X)
-  J12_BoxSides     SideLeft (12, 12)  SideRight (362.4, 12)        sides end to end, grain up the side
-  J12_BoxBackTop   Back (12, 12)  Top (355.8, 12)
+  J12_BoxSides     SideLeft (12, 10)  SideRight (387.8, 10)        sides end to end, grain up the side
+  J12_BoxBackTop   Back (12, 12)  Top (493, 12)                  Back grain left to right
   J12_Shelf        Shelf (12, 12)
-  J12_Drawer       DrawerFront (12, 12)  DrawerBack (12, 149.4)  DrawerSideL (387.4, 12)  DrawerSideR (387.4, 149.4)
-  J12_SlicingBoard SlicingBoard (12, 12)                        grain along the slots (board's 162 side)
+  J12_Drawer       DrawerFront (12, 12)  DrawerBack (12, 149.4)  DrawerSideL (489, 12)  DrawerSideR (489, 149.4)
+  J12_SlicingBoard SlicingBoard (12, 12)                        grain left to right, across the slots
   J6_DrawerBottom  DrawerBottom (12, 12)
-  J7_SlatStrips    Strip01 (12, 10)  Strip02 (12, 34)  Strip03 (12, 58)  Strip04 (12, 82)   each 338 x 12
-  J7_SlatMat       Mat (12, 12), 338 x 240; V-grooves at Y 24, 36 ... 240 (every 12 mm), X 7 to 355
+  J7_SlatStrips    Strip01 (12, 10)  Strip02 (12, 34)  Strip03 (12, 58)  Strip04 (12, 82)   each 440 x 12
+  J7_SlatMat       Mat (12, 12), 440 x 264; V-grooves at Y 24, 36 ... 264 (every 12 mm), past both mat ends
   Machined face up on every panel part; no flips. The machined face is the INSIDE face (the Top's
   underside), so put the best show face DOWN on the spoilboard. Slat strips: either face up.
   Slat mat: CANVAS DOWN; the wood face up becomes the outside of the door, with a small V at
   every joint.
 
 SLAT MAT (J7_SlatMat, method A) - HOLD-DOWN AND STEPS
-  1. Glue up 3 strips of board D (19 in), plane to 7.0 mm, trim to 362 x 264 mm.
+  1. Glue up 3 strips of board D (23 in), plane to 7.0 mm, trim to 464 x 288 mm.
   2. Glue canvas (about 1 mm cotton duck or linen) over the whole back with a thin, even coat of
      PVA or hide glue; roll it flat, weight it on a flat board until dry. Trim it flush.
   3. Canvas DOWN on the spoilboard. NO TABS: hold it with double-sided tape under the whole mat,
      plus clamps or screws in the margins OUTSIDE the trim line (more than 12 mm from the mat
-     edges): the trim cuts at X 12 to 350 and Y 12 to 252 (plus the cutter).
-  4. Load T3 (30 deg V-bit), zero Z on the spoilboard, run 01: 19 V-grooves, 4 passes of 1.7 mm,
+     edges): the trim cuts at X 12 to 452 and Y 12 to 276 (plus the cutter).
+  4. Load T3 (30 deg V-bit), zero Z on the spoilboard, run 01: 21 V-grooves, 4 passes of 1.7 mm,
      back and forth, each entering and leaving in the waste past the mat ends. Each V is 6.8 mm
      deep and 3.6 mm wide at the top; 0.2 mm of wood stays over the canvas.
-  5. Load T2, re-zero Z, run 02 and 03: the trim to 338 x 240, down to Z 1.2 (wood only; the canvas
+  5. Load T2, re-zero Z, run 02 and 03: the trim to 440 x 264, down to Z 1.2 (wood only; the canvas
      and 0.2 mm of wood stay). Cut the canvas along the trim with a knife.
   6. Cut the canvas back 15 mm from each slat end (only wood runs in the grooves), then flex the
      mat joint by joint so the thin wood at each V breaks cleanly.
 
 SLAT STRIPS (J7_SlatStrips, method B)
-  Plane board D to 7.0 mm FULL LENGTH first, then crosscut six 15 in pieces (short pieces snipe).
-  Run the job on each piece: 4 strips 338 x 12 x 7. Tabs: 4 per strip, 12 mm wide, 3 mm high; the
+  Plane board D to 7.0 mm FULL LENGTH first, then crosscut six 19 in pieces (short pieces snipe).
+  Run the job on each piece: 4 strips 440 x 12 x 7. Tabs: 4 per strip, 12 mm wide, 3 mm high; the
   tabs of neighbouring strips line up and join across the 12 mm channel (the two cutter paths in
-  it overlap 0.35 mm). Cut the tabs, sand flush. 24 strips: pick the 20 straightest.
-  Glue them face down, edge to edge, to canvas 308 x 240 mm, 15 mm in from each end.
+  it overlap 0.35 mm). Cut the tabs, sand flush. 24 strips: pick the 22 straightest.
+  Glue them face down, edge to edge, to canvas 410 x 264 mm, 15 mm in from each end.
 
 RUN ORDER - run the files of a job in their NN order (each roughing file, then its _Finish file;
   pockets first, outside profiles last). Z = deepest Z from the spoilboard; min = estimate.

@@ -82,7 +82,8 @@ EDGE_TIGHT = 10.0
 
 
 def _place_boxsides(sz):
-    return {"SideLeft": (GAP, GAP), "SideRight": (GAP + sz["SideLeft"][0] + PART_GAP, GAP)}
+    # 2026-12-10: the sides are 335 deep; 10 mm edge margins keep the glue-up under 14.5 in.
+    return {"SideLeft": (GAP, EDGE_TIGHT), "SideRight": (GAP + sz["SideLeft"][0] + PART_GAP, EDGE_TIGHT)}
 
 
 def _place_backtop(sz):
@@ -129,18 +130,21 @@ JOBS = {
     # Every glued blank is at most about 14.5 in wide (with trim) to plane in one pass on a 15 in planer.
     "J12_BoxSides": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("SideLeft", "SideLeft", Z)],
-        [("SideRight", "SideRight", Z)]], place=_place_boxsides),
+        [("SideRight", "SideRight", Z)]], place=_place_boxsides, edge_y=EDGE_TIGHT),
+    # 2026-12-10 (lid-under-top, 455.6 wide): the Back's grain runs left to right so its blank stays
+    # under 14.5 in (it is 432 wide, 320 high).
     "J12_BoxBackTop": dict(doc=CAM_DOC, thick=12.0, columns=[
-        [("Back", "Back", Z)],
+        [("Back", "Back", X)],
         [("Top", "Top", X)]], place=_place_backtop),
     "J12_Shelf": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("Shelf", "Shelf", X)]]),
     "J12_Drawer": dict(doc=CAM_DOC, thick=12.0, columns=[
         [("DrawerFront", "DrawerFront", None), ("DrawerBack", "DrawerBackPanel", None)],
         [("DrawerSideL", "DrawerSideLeft", None), ("DrawerSideR", "DrawerSideRight", None)]], place=_place_drawer),
-    # grain along the slots (the board's 155 side): its own blank keeps the drawer panel to 3 strips
+    # 2026-12-10: grain left to right, across the slots: along the slots the 403 wide board would need
+    # a glue-up over 14.5 in. Was Y (along the slots) on the `small` box.
     "J12_SlicingBoard": dict(doc=CAM_DOC, thick=12.0, columns=[
-        [("SlicingBoard", "SlicingBoard", Y)]]),
+        [("SlicingBoard", "SlicingBoard", X)]]),
     "J6_DrawerBottom": dict(doc=CAM_DOC, thick=6.35, columns=[
         [("DrawerBottom", "DrawerBottomPanel", None)]]),
     "J7_SlatStrips": dict(doc=CAM_DOC, thick=7.0, columns=[
