@@ -1,5 +1,5 @@
 # Cut list and glue-up panel plan for the bread box in 12 mm laminated ash.
-# Sizes are the finished parts of BreadBox_param_v2 at 12 mm: 387.5 x 249.2 x 332.5 outside (branch fit-glued-panels, 2026-12-10),
+# Sizes are the finished parts of BreadBox_param_v2 at 12 mm: 381.5 x 249.2 x 332.5 outside (branch fit-glued-panels, 2026-12-10),
 # 8.4 mm tambour groove, 19 plain 7 x 12 slats on canvas, stored flat under the Top when open.
 # The CNC parts are cut from six blanks (see cam\README_CAM.txt); each blank is one edge-glued
 # panel, with trim on every edge. The slats are cut on the CNC too, from board D planed to 7 mm, one of
@@ -22,16 +22,16 @@ MAX_L = 48 * IN
 PARTS = [
     ("SideLeft", 1, 332.5, 249.2, 12.0, "vertical, along the 332 height", "P1a"),
     ("SideRight", 1, 332.5, 249.2, 12.0, "vertical, along the 332 height", "P1a"),
-    ("Back", 1, 363.5, 325.9, 12.0, "left to right, along 364", "P1b"),
-    ("Top", 1, 375.5, 199.2, 12.0, "left to right, along 376", "P1b"),
-    ("Shelf", 1, 375.5, 243.2, 12.0, "left to right, along 376", "P1c"),
-    ("DrawerFront", 1, 359.5, 88.0, 12.0, "left to right, along 360", "P2a"),
-    ("DrawerBack", 1, 341.5, 88.0, 12.0, "left to right, along 342", "P2a"),
+    ("Back", 1, 369.5, 325.9, 12.0, "left to right, along 370 (ends rabbeted to a 6.6 mm lip into the sides)", "P1b"),
+    ("Top", 1, 369.5, 199.2, 12.0, "left to right, along 370", "P1b"),
+    ("Shelf", 1, 369.5, 243.2, 12.0, "left to right, along 370", "P1c"),
+    ("DrawerFront", 1, 353.5, 88.0, 12.0, "left to right, along 354", "P2a"),
+    ("DrawerBack", 1, 335.5, 88.0, 12.0, "left to right, along 336", "P2a"),
     ("DrawerSideL", 1, 223.2, 88.0, 12.0, "front to back, along 223", "P2a"),
     ("DrawerSideR", 1, 223.2, 88.0, 12.0, "front to back, along 223", "P2a"),
-    ("SlicingBoard", 1, 334.5, 204.2, 12.0, "front to back, along the slots (204)", "P2b"),
-    ("DrawerBottom", 1, 341.5, 211.2, 6.35, "side to side, along 342", "P3"),
-    ("Slat", 19, 371.5, 12.0, 7.0, "along the slat (372)", "P4 or P5"),
+    ("SlicingBoard", 1, 328.5, 204.2, 12.0, "front to back, along the slots (204)", "P2b"),
+    ("DrawerBottom", 1, 335.5, 211.2, 6.35, "side to side, along 336", "P3"),
+    ("Slat", 19, 365.5, 12.0, 7.0, "along the slat (366)", "P4 or P5"),
 ]
 
 THICKNESS = {
@@ -52,9 +52,9 @@ PANELS = [
     ("P2b", "Slicing board panel (J12_SlicingBoard)", 12.0 * 25.4, 14.5 * 25.4, 12.0, "SlicingBoard (grain along X, along the slots)"),
     ("P3", "Drawer bottom panel (J6_DrawerBottom)", 18.0 * 25.4, 11.0 * 25.4, 6.35, "DrawerBottom"),
 ]
-SLAT_BLANK = (395.5, 104.0, 7.0)      # J7_SlatStrips: 4 strips per blank
+SLAT_BLANK = (389.5, 104.0, 7.0)      # J7_SlatStrips: 4 strips per blank
 SLAT_RUNS = 5                         # 20 strips: 19 + 1 spare
-MAT_BLANK = (395.5, 252.0, 7.0)       # J7_SlatMat wood (canvas 1 mm under it: stock 8.0 in the CAM)
+MAT_BLANK = (389.5, 252.0, 7.0)       # J7_SlatMat wood (canvas 1 mm under it: stock 8.0 in the CAM)
 
 
 def panels():
@@ -64,12 +64,12 @@ def panels():
     l, w, t = SLAT_BLANK
     out.append(dict(id="P4", title="Slat strip blanks, method B (J7_SlatStrips, run %d times)" % SLAT_RUNS,
                     nest_l=l, nest_w=w, t=t, n=SLAT_RUNS, glued=False,
-                    yields="%d pieces of board D, each 4 strips 372 x 12 x 7 -> %d strips (19 + %d spare)" % (
+                    yields="%d pieces of board D, each 4 strips 366 x 12 x 7 -> %d strips (19 + %d spare)" % (
                         SLAT_RUNS, 4 * SLAT_RUNS, 4 * SLAT_RUNS - 19)))
     l, w, t = MAT_BLANK
     out.append(dict(id="P5", title="Slat mat blank, method A (J7_SlatMat), canvas glued under it",
                     nest_l=l, nest_w=w, t=t,
-                    yields="19 slats 372 x 12 x 7 on canvas, V-grooved apart (3 strips of board D glued up)"))
+                    yields="19 slats 366 x 12 x 7 on canvas, V-grooved apart (3 strips of board D glued up)"))
     for p in out:
         # P4 pieces are cut from board D after it is planed to 7 mm (no snipe allowance needed): blank + 3/4"
         # P1a-P3 are already glued and planed: the measured panel is the CNC blank, nothing is trimmed
@@ -112,7 +112,7 @@ def main():
                         fmt_in(p["rough_w"]), "%.0f x %.0f x %g" % (p["nest_l"], p["nest_w"], p["t"]), p["yields"]])
 
     lines = ["# Bread box cut list - 12 mm laminated ash", "",
-             "Finished sizes are from BreadBox_param_v2 at 12 mm: 387.5 x 249.2 x 332.5 outside (fit-glued-panels, 2026-12-10, sized to Max's glued panels). Grain runs along the length of",
+             "Finished sizes are from BreadBox_param_v2 at 12 mm: 381.5 x 249.2 x 332.5 outside (fit-glued-panels, 2026-12-10, sized to Max's glued panels). Grain runs along the length of",
              "every part; on the CNC blanks it runs along the blank's long side (X). Panels are edge-glued, at most",
              "48\" long and at most 14.5\" wide. P1a-P3 are ALREADY glued and planed (Max's measured sizes below); each one goes on the CNC as it is,",
              "untrimmed, with the parts centred on it (3/8\" between parts, at least 3/8\" to the long edges and 1\" to the ends).",
@@ -124,8 +124,8 @@ def main():
         lines.append("| %s | %d | %g x %g x %g | %s x %s x %.3f | %s | %s |" % (
             name, q, L, W, T, fmt_in(L), fmt_in(W), T / IN, grain, src))
     lines += ["", "Not wood: crumb tray (sheet metal), drawer pull and tambour handle (round bar, 10 and 8 mm),",
-              "tambour canvas (about 1 mm cotton duck or linen: 342 x 228 mm for method B, glued to the back of the slats",
-              "15 mm in from each end; for method A, the whole 396 x 252 mat, cut back 15 mm from each slat end after).", "",
+              "tambour canvas (about 1 mm cotton duck or linen: 336 x 228 mm for method B, glued to the back of the slats",
+              "15 mm in from each end; for method A, the whole 390 x 252 mat, cut back 15 mm from each slat end after).", "",
               "## Thickness", ""]
     for t, text in sorted(THICKNESS.items()):
         lines.append("- %g mm parts: %s" % (t, text))

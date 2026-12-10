@@ -165,7 +165,8 @@ JOBS = {
 # model feature name (after the body name) -> name used in operation labels
 FEATURE_NAMES = {"Dado": "ShelfDado", "TopDado": "TopRabbet", "LipEase": "LipEase", "Groove": "TambourGroove",
                  "SideDado": "SideDados", "BottomDado": "BottomGroove", "Rabbet": "BoardRabbet",
-                 "BackDado": "BackDado", "Slot": "Slots", "SlotPattern": "Slots"}
+                 "BackDado": "BackDado", "Slot": "Slots", "SlotPattern": "Slots",
+                 "BackRabbet": "BackRabbet", "EndRabbet": "EndRabbet"}
 
 
 # ---------------------------------------------------------------- geometry

@@ -1,7 +1,7 @@
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
-(Output Time: 2026-12-10 11:40:54.789119)
+(Output Time: 2026-12-10 12:13:59.703569)
 (Begin preamble)
 G17 G54 G40 G80 G90 G94 G20
 G0 Z0.6693
@@ -17,7 +17,7 @@ M5
 T2 M6
 M3 S18000
 (Finish operation: T2 1/4in flat J12_BoxSides)
-(Begin operation: 16_T2_Profile_SideRight_outline_Finish)
+(Begin operation: 12_T2_Profile_SideRight_outline_Finish)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X29.1164 Y10.7434 Z0.6693
@@ -65,7 +65,7 @@ G1 X27.2052 Y10.7800 Z-0.0079 F90.0000
 G1 X29.0281 Y10.7800 Z-0.0079 F145.0000
 G2 X29.1164 Y10.7434 Z-0.0079 I-0.0000 J-0.1250 F145.0000
 G0 X29.1164 Y10.7434 Z0.6693
-(Finish operation: 16_T2_Profile_SideRight_outline_Finish)
+(Finish operation: 12_T2_Profile_SideRight_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
 M05

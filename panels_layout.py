@@ -439,7 +439,7 @@ def _boards_page(m, total):
 def _panels_page(m, total, data):
     """Page 1: the panels on hand (already glued) and what each one makes; legend."""
     pg = Page()
-    pg.t(10, 12, "1. Panels - box 387.5 W x 249.2 D x 332.5 H mm, sized to fit the panels already glued", 4)
+    pg.t(10, 12, "1. Panels - box 381.5 W x 249.2 D x 332.5 H mm, sized to fit the panels already glued", 4)
     pg.t(10, 17, "P1a to P3 are glued and planed (Max's measured sizes). The box is the largest the lid-under-top design allows on them. "
                  "P4 or P5 (slats) is new stock from a 7 mm board.", 2.3, cls="small")
     y = 28

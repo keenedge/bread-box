@@ -3,20 +3,21 @@
 A parametric bread box in ash, modelled in FreeCAD 1.1 and cut on an Onefinity Elite Foreman
 (48 x 48) with a Masso G3 controller.
 
-The box is 387.5 W x 249.2 D x 332.5 H mm (branch `fit-glued-panels`, 2026-12-10). It is the
+The box is 381.5 W x 249.2 D x 332.5 H mm (branch `fit-glued-panels`, 2026-12-10). It is the
 lid-under-top design (branch `lid-under-top`, 455.6 x 335.2 x 326.4) shrunk to the largest box that
 fits the panels already glued and planed for the `small` design (354 x 207 x 301), using Max's
 measured panel sizes and spacing (3/8 in between parts, at least 3/8 in to the long edges, 1 in to
 the ends). The shelf panel sets the depth, the back/top panel the width, and the depth the height.
 It has:
 
-- a tambour door of 19 plain ash slats (372 x 12 x 7 mm) on a canvas backing, running in 8.4 mm
+- a tambour door of 19 plain ash slats (366 x 12 x 7 mm) on a canvas backing, running in 8.4 mm
   grooves in the sides. The groove runs up the front, over the front bend (TopRadius 50,
   TopDropRadius 24: the lid bends at about R24) and straight back under the Top. The open lid lies
   flat under the Top, with its handle 36 mm short of the Top's front edge (`HandleProud`). The
   depth is derived (`PathEndY`) so the straight run holds the open lid;
 - a shelf;
-- a Back flush at the rear, lapped by the Top;
+- a Back flush at the rear, lapped by the Top; its ends are rabbeted to a 6.6 mm lip that sits 6 mm
+  into a rabbet along each side's back edge (the same joint as the Top's lip);
 - a drawer with a slicing board.
 
 `BreadBox_param_v2_section_closed.png` / `_open.png` show the side section (written by

@@ -38,8 +38,8 @@ PANELS = {
     "P2a": ("Drawer blank (J12_Drawer)", 810.2 / IN, 249.4 / IN, "12 mm"),
     "P2b": ("Slicing board blank (J12_SlicingBoard)", 426.6 / IN, 314.2 / IN, "12 mm"),
     "P3": ("Drawer bottom blank (J6_DrawerBottom)", 433.6 / IN, 321.2 / IN, "6.35 mm"),
-    "P4": ("Slat strip blanks, method B (J7_SlatStrips; 5 pieces, not glued)", 395.5 / IN, 104 / IN, "7 mm"),
-    "P5": ("Slat mat blank, method A (J7_SlatMat; canvas glued under it)", 395.5 / IN, 252 / IN, "7 mm"),
+    "P4": ("Slat strip blanks, method B (J7_SlatStrips; 5 pieces, not glued)", 389.5 / IN, 104 / IN, "7 mm"),
+    "P5": ("Slat mat blank, method A (J7_SlatMat; canvas glued under it)", 389.5 / IN, 252 / IN, "7 mm"),
 }
 PIDS = ["P1a", "P1b", "P1c", "P2a", "P2b", "P3", "P4", "P5"]
 SLAT_PIECE = 16.5       # P4: blank + 3/4"; board D is planed to 7 mm full length first, so no snipe allowance
