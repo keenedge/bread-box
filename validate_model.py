@@ -7,7 +7,8 @@ import Part
 from FreeCAD import Vector as V
 
 PARTS = ["SideLeft", "SideRight", "Shelf", "Back", "Top", "TambourHandle", "DrawerFront", "DrawerPull",
-         "SlicingBoard", "CrumbTray", "DrawerSideLeft", "DrawerSideRight", "DrawerBackPanel", "DrawerBottomPanel"]
+         "SlicingBoard", "CrumbTray", "DrawerSideLeft", "DrawerSideRight", "DrawerBackPanel", "DrawerBottomPanel",
+         "TailClip"]
 
 
 def ev(doc, expr):
@@ -61,7 +62,7 @@ def joints(doc):
     y_in = y0 + ft + g("Dims.DrawerInnerD")
     up, bt = g("Dims.BottomGrooveUp"), g("Dims.DrawerBottom")
     xl, xr = fx, fx + W
-    wl, Wd, id_ = g("Dims.Wall"), g("Dims.Width"), g("Dims.InnerD")
+    wl, Wd, id_ = g("Dims.Wall"), g("Dims.Width"), g("Dims.BackY")
     td, tz, tw, tr = g("Dims.TopDadoDepth"), g("Dims.TopZ"), g("Dims.TopDadoW"), g("Dims.TopRadius + Dims.TopDadoStop")
     # 2026-12-03: the Top's lip (TopTongueT thick, at its top face) sits in rabbets along the top of the
     # sides and runs to the back face, over the Back's top edge.
@@ -78,7 +79,6 @@ def joints(doc):
         ("bottom/back", box(xl + w, y_in, up, xr - w, y_in + bd, up + bt)),
         ("top/sideL", box(wl - td, tr, lz, wl, Dp, Hh)),
         ("top/sideR", box(Wd - wl, tr, lz, Wd - wl + td, Dp, Hh)),
-        ("top/back", box(wl, id_, tz, Wd - wl, Dp, Hh)),
         ("shelf/sideL", box(wl - sd, st, sz, wl, id_ + sd, sz + sw)),
         ("shelf/sideR", box(Wd - wl, st, sz, Wd - wl + sd, id_ + sd, sz + sw)),
         ("shelf/back", box(wl, id_, sz, Wd - wl, id_ + sd, sz + sw)),
@@ -102,26 +102,29 @@ def rolltop(doc):
     return dict(
         TrackSpare=round(v.TrackSpare.Value, 2), TrackLength=round(v.TrackLength.Value, 2),
         DoorMaxTravel=round(v.DoorMaxTravel.Value, 2), MinBend=round(v.MinBendRadius.Value, 2),
-        web=round(v.BackEndZ.Value - (v.BayHeight.Value + v.ShelfDadoW.Value), 2),
+        back_gap=round(v.TopZ.Value - v.BackTopZ.Value, 2), depth=round(v.Depth.Value, 2),
+        slats=v.SlatCount, drawer_open=round(v.DrawerOpen.Value, 2),
         slats_to_top=round(a.distToShape(top)[0], 3),
         slats_to_sides=round(min(a.distToShape(s)[0] for s in sides), 3),
         tongue_tip_x=round(min(s.BoundBox.XMin for s in a.Solids), 3),
-        tail_z=round(min(s.BoundBox.ZMin for s in a.Solids), 2), end_z=round(v.BackEndZ.Value, 2),
+        tail_z=round(min(s.BoundBox.ZMin for s in a.Solids), 2),
+        tail_y=round(min(s.BoundBox.YMin for s in a.Solids[-1:]), 2), link_end_y=round(v.LinkEndY.Value, 2),
+        clip_to_tail=round(doc.getObject("TailClip").Shape.distToShape(a.Solids[-1])[0], 3),
         handle_to_top=round(doc.getObject("TambourHandle").Shape.distToShape(top)[0], 4))
 
 
-def full(doc, doors=(0.0, 0.5, 1.0), drawers=(0.0, 150.0)):
+def full(doc, doors=(0.0, 0.5, 1.0)):
+    # 2026-12-10: the drawer is tied to the tambour (DrawerOpen = DoorOpen * DoorMaxTravel), so one
+    # setting moves both.
     v = doc.Dims
-    door0, drawer0 = v.DoorOpen, v.DrawerOpen
+    door0 = v.DoorOpen
     report = []
     for door in doors:
-        for drawer in drawers:
-            v.DoorOpen = door
-            v.DrawerOpen = drawer
-            doc.recompute()
-            errs, pairs = audit(doc)
-            report.append(("door=%.1f drawer=%g" % (door, drawer), pairs, errs, rolltop(doc) if drawer == 0 else None))
-    v.DoorOpen, v.DrawerOpen = door0, drawer0
+        v.DoorOpen = door
+        doc.recompute()
+        errs, pairs = audit(doc)
+        report.append(("door=%.1f drawer=%.1f" % (door, v.DrawerOpen.Value), pairs, errs, rolltop(doc)))
+    v.DoorOpen = door0
     doc.recompute()
     return report
 
@@ -258,11 +261,11 @@ def corner_clash(doc, doors=(0.0, 0.5, 1.0)):
     """Leftover corner material against every other part and the slats at each door position."""
     v = doc.Dims
     door0 = v.DoorOpen
-    left = corner_leftovers(doc)
     hits = []
     for door in doors:
         v.DoorOpen = door
         doc.recompute()
+        left = corner_leftovers(doc)   # per position: the drawer moves with the door (2026-12-10)
         others = [(n, doc.getObject(n).Shape) for n in PARTS]
         others += [("Slat%02d" % (i + 1), s) for i, s in enumerate(doc.getObject("PathArray").Shape.Solids)]
         for b, feat, s in left:
