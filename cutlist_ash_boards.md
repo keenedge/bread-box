@@ -53,8 +53,8 @@ Straight-line rip one edge, joint it, then rip each 8" piece into two strips of 
 | P2a Drawer blank (J12_Drawer) | 810 x 249 mm x 12 mm (31.90 x 9.82") | P2a-1(B) + P2a-2(B) + P2a-3(C) | 10.83" | 10.82" | 10.33" |
 | P2b Slicing board blank (J12_SlicingBoard) | 427 x 314 mm x 12 mm (16.80 x 12.37") | P2b-1(A) + P2b-2(A) + P2b-3(E) + P2b-4(E) | 13.64" | 13.62" | 12.89" |
 | P3 Drawer bottom blank (J6_DrawerBottom) | 434 x 321 mm x 6.35 mm (17.07 x 12.65") | P3-1(E) + P3-2(E) + P3-3(E) + P3-4(E) | 13.92" | 13.90" | 13.17" |
-| P4 Slat strip blanks, method B (J7_SlatStrips; 5 pieces, not glued) | 390 x 104 mm x 7 mm (15.33 x 4.09") | P4-1(D) + P4-2(D) + P4-3(D) + P4-4(D) + P4-5(D) | 22.50" | 4.09" | not glued (each piece one blank) |
-| P5 Slat mat blank, method A (J7_SlatMat; canvas glued under it) | 390 x 252 mm x 7 mm (15.33 x 9.92") | P5-1(D) + P5-2(D) + P5-3(D) | 10.95" | 10.92" | 10.45" |
+| P4 Slat strip blanks, method B (J7_SlatStrips; 5 pieces, not glued) | 402 x 104 mm x 7 mm (15.85 x 4.09") | P4-1(D) + P4-2(D) + P4-3(D) + P4-4(D) + P4-5(D) | 22.50" | 4.09" | not glued (each piece one blank) |
+| P5 Slat mat blank, method A (J7_SlatMat; canvas glued under it) | 402 x 252 mm x 7 mm (15.85 x 9.92") | P5-1(D) + P5-2(D) + P5-3(D) | 10.95" | 10.92" | 10.45" |
 
 Every glued panel is at most 14.5" wide, so it planes in one pass on a 15" planer. P1a and P1c are within 0.05" of that: rip their strips to the widths shown.
 Grain: P1a sides run up the side (along 326); P1b back AND top left to right (the back is turned so P1b stays under 14.5"); P1c shelf left to right; P2a drawer parts along their length; P2b slicing board left to right, across the slots (turned for the same reason); slats along their length. On every blank the grain runs along X.
@@ -71,8 +71,8 @@ Grain: P1a sides run up the side (along 326); P1b back AND top left to right (th
 6. Slats, method B (P4): plane board D to 7.0 mm full length, crosscut six 16.5" pieces. Each piece is one
    J7_SlatStrips blank (4 strips): 24 strips, 19 needed. Pick the 19 straightest.
 7. Slats, method A (P5): crosscut three 20" pieces of D, rip them to 3.65", plane to about 8 mm, glue them
-   edge to edge, plane the panel to 7.0 mm, trim it to 390 x 252 mm, then glue the canvas over the whole back.
-8. Trim each panel square to its blank size on the table saw: P1a 726 x 355, P1b 949 x 344, P1c 468 x 353, P2a 810 x 249, P2b 427 x 314, P3 434 x 321, P4 390 x 104, P5 390 x 252 mm.
+   edge to edge, plane the panel to 7.0 mm, trim it to 402 x 252 mm, then glue the canvas over the whole back.
+8. Trim each panel square to its blank size on the table saw: P1a 726 x 355, P1b 949 x 344, P1c 468 x 353, P2a 810 x 249, P2b 427 x 314, P3 434 x 321, P4 402 x 104, P5 402 x 252 mm.
 9. Measure each panel's thickness before cutting: Z0 is the spoilboard, so thickness sets the dado depth
    (aim for 12.0 +/- 0.2 mm; 7.0 for the slats, 8.0 with the canvas for the mat).
 

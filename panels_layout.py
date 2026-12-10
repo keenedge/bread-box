@@ -439,7 +439,7 @@ def _boards_page(m, total):
 def _panels_page(m, total, data):
     """Page 1: the panels on hand (already glued) and what each one makes; legend."""
     pg = Page()
-    pg.t(10, 12, "1. Panels - box 381.5 W x 249.2 D x 332.5 H mm, sized to fit the panels already glued", 4)
+    pg.t(10, 12, "1. Panels - box 394.5 W x 249.2 D x 332.5 H mm, sized to fit the panels already glued", 4)
     pg.t(10, 17, "P1a to P3 are glued and planed (Max's measured sizes). The box is the largest the lid-under-top design allows on them. "
                  "P4 or P5 (slats) is new stock from a 7 mm board.", 2.3, cls="small")
     y = 28
@@ -456,7 +456,7 @@ def _panels_page(m, total, data):
     y += 10
     for ln in ["Limits: the shelf panel (P1c, 10.5 in wide) sets the depth; the back and top panel (P1b, 31.5 in long) sets the width;",
                "the depth then limits the height, because the open lid lies flat under the Top. The front bend of the lid is R24.",
-               "Spacing (Max): 3/8 in between parts, at least 3/8 in to the long-grain edges, at least 1 in to the ends."]:
+               "Spacing (Max): 3/8 in between parts, at least 3/8 in to the long-grain edges, at least 1 in to the ends (on P1b the cut may come to 1/4 in from the ends)."]:
         pg.t(14, y, ln, 2.2)
         y += 4
     _legend(pg, 170, y + 10)

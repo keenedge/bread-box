@@ -1,4 +1,4 @@
-BREAD BOX CAM - 12 mm ash, Onefinity Elite Foreman (48x48), Masso G3       (2026-12-10, branch fit-glued-panels: box 381.5 W x 249.2 D x 332.5 H on the panels already glued; 8.4 mm tambour groove; 19 plain 7 x 12 slats on canvas, stored flat under the Top when open)
+BREAD BOX CAM - 12 mm ash, Onefinity Elite Foreman (48x48), Masso G3       (2026-12-10, branch fit-glued-panels: box 394.5 W x 249.2 D x 332.5 H on the panels already glued; 8.4 mm tambour groove; 19 plain 7 x 12 slats on canvas, stored flat under the Top when open)
 
 CURRENT FILES: cam\param_v2\per_op\   one .nc file per operation, inches (G20), 69 files.
 CAM FILE:      cam\param_v2\BreadBox_CAM_12mm.FCStd   (8 jobs: J12_BoxSides, J12_BoxBackTop, J12_Shelf,
@@ -8,7 +8,7 @@ SLATS: two CNC methods; make the slats ONE way:
   J7_SlatMat    (method A) - a glued-up 7 mm mat with canvas glued under it, V-grooved into slats.
 PANELS: P1a to P3 are ALREADY glued and planed. Each job's stock is Max's measured panel, put on the
   CNC untrimmed; the parts are centred on it, 3/8 in (9.5 mm) apart, at least 3/8 in from the long
-  edges and 1 in from the ends. At 3/8 in the two cutter paths between parts overlap, so tabs sit
+  edges and 1 in from the ends (on the back/top panel the cut may come to 1/4 in from the ends, Max). At 3/8 in the two cutter paths between parts overlap, so tabs sit
   only on edges that face the panel edge. MEASURE each panel first: if it is smaller than listed,
   rebuild (PANELS_IN in build_cam_12mm.py) before cutting.
 TOP / BACK JOINT: the Top (199 deep) and laps the Back: its underside is
@@ -54,8 +54,8 @@ BLANKS (finished, flat - see cutlist_ash_boards.md for the strips)
   J12_Drawer        686 x 292 x 12 mm   (27.0 x 11.5 x 0.472 in)     P2a, glued panel as measured
   J12_SlicingBoard  305 x 368 x 12 mm   (12.0 x 14.5 x 0.472 in)     P2b, glued panel as measured, grain along the slots
   J6_DrawerBottom   457 x 279 x 6.35 mm (18.0 x 11.0 x 0.250 in)     P3, glued panel as measured
-  J7_SlatStrips     390 x 104 x 7 mm    (15.33 x 4.09 x 0.276 in)    P4, x5 pieces of board D, NOT glued
-  J7_SlatMat        390 x 252 x 8 mm    (15.33 x 9.92 x 0.315 in)    P5, 3 strips of D glued + canvas
+  J7_SlatStrips     403 x 104 x 7 mm    (15.85 x 4.09 x 0.276 in)    P4, x5 pieces of board D, NOT glued
+  J7_SlatMat        403 x 252 x 8 mm    (15.85 x 9.92 x 0.315 in)    P5, 3 strips of D glued + canvas
   The model (BreadBox_param_v2.FCStd) is design only. The jobs hold shape copies of the parts, not
   live links: rebuild after changing Dims (see below).
   Gaps on P1a to P3: 9.5 mm (3/8 in) between parts, parts centred on the panel. Slat jobs: 12 mm
@@ -64,40 +64,40 @@ BLANKS (finished, flat - see cutlist_ash_boards.md for the strips)
   pieces, which are cut after board D is planed; see cutlist_ash_boards.md.
 
 LAYOUT (lower-left corner of each part, mm from X0 Y0; grain along X)
-  J12_BoxSides     SideLeft (62.8, 21.5)  SideRight (404.8, 21.5)  sides end to end, grain up the side
-  J12_BoxBackTop   Back (25.8, 21.2)  Top (404.8, 21.2)            Back grain left to right
-  J12_Shelf        Shelf (50.2, 11.8)
-  J12_Drawer       DrawerFront (49.8, 53.3)  DrawerBack (49.8, 150.8)  DrawerSideL (412.8, 53.3)  DrawerSideR (412.8, 150.8)
-  J12_SlicingBoard SlicingBoard (50.3, 19.9)                       grain front to back, along the slots
-  J6_DrawerBottom  DrawerBottom (60.8, 34.1)
-  J7_SlatStrips    Strip01 (12, 10)  Strip02 (12, 34)  Strip03 (12, 58)  Strip04 (12, 82)   each 366 x 12
-  J7_SlatMat       Mat (12, 12), 366 x 228; V-grooves at Y 24, 36 ... 228 (every 12 mm), past both mat ends
+  J12_BoxSides     sides end to end, grain up the side (positions: panels_layout.pdf / cam_ops.json)
+  J12_BoxBackTop   see panels_layout.pdf page 3     Top centred beside the Back; Back grain left to right
+  J12_Shelf        Shelf, centred
+  J12_Drawer       DrawerFront and DrawerBack left, DrawerSideL/R right, centred
+  J12_SlicingBoard SlicingBoard, centred                       grain front to back, along the slots
+  J6_DrawerBottom  DrawerBottom, centred
+  J7_SlatStrips    Strip01 (12, 10)  Strip02 (12, 34)  Strip03 (12, 58)  Strip04 (12, 82)   each 379 x 12
+  J7_SlatMat       Mat (12, 12), 379 x 228; V-grooves at Y 24, 36 ... 228 (every 12 mm), past both mat ends
   Machined face up on every panel part; no flips. The machined face is the INSIDE face (the Top's
   underside), so put the best show face DOWN on the spoilboard. Slat strips: either face up.
   Slat mat: CANVAS DOWN; the wood face up becomes the outside of the door, with a small V at
   every joint.
 
 SLAT MAT (J7_SlatMat, method A) - HOLD-DOWN AND STEPS
-  1. Glue up 3 strips of board D, plane to 7.0 mm, trim to 390 x 252 mm.
+  1. Glue up 3 strips of board D, plane to 7.0 mm, trim to 403 x 252 mm.
   2. Glue canvas (about 1 mm cotton duck or linen) over the whole back with a thin, even coat of
      PVA or hide glue; roll it flat, weight it on a flat board until dry. Trim it flush.
   3. Canvas DOWN on the spoilboard. NO TABS: hold it with double-sided tape under the whole mat,
      plus clamps or screws in the margins OUTSIDE the trim line (more than 12 mm from the mat
-     edges): the trim cuts at X 12 to 378 and Y 12 to 240 (plus the cutter).
+     edges): the trim cuts at X 12 to 391 and Y 12 to 240 (plus the cutter).
   4. Load T3 (30 deg V-bit), zero Z on the spoilboard, run 01: 18 V-grooves, 4 passes of 1.7 mm,
      back and forth, each entering and leaving in the waste past the mat ends. Each V is 6.8 mm
      deep and 3.6 mm wide at the top; 0.2 mm of wood stays over the canvas.
-  5. Load T2, re-zero Z, run 02 and 03: the trim to 366 x 228, down to Z 1.2 (wood only; the canvas
+  5. Load T2, re-zero Z, run 02 and 03: the trim to 379 x 228, down to Z 1.2 (wood only; the canvas
      and 0.2 mm of wood stay). Cut the canvas along the trim with a knife.
   6. Cut the canvas back 15 mm from each slat end (only wood runs in the grooves), then flex the
      mat joint by joint so the thin wood at each V breaks cleanly.
 
 SLAT STRIPS (J7_SlatStrips, method B)
   Plane board D to 7.0 mm FULL LENGTH first, then crosscut five 16.5 in pieces (short pieces snipe).
-  Run the job on each piece: 4 strips 366 x 12 x 7. Tabs: 4 per strip, 12 mm wide, 3 mm high; the
+  Run the job on each piece: 4 strips 379 x 12 x 7. Tabs: 4 per strip, 12 mm wide, 3 mm high; the
   tabs of neighbouring strips line up and join across the 12 mm channel (the two cutter paths in
   it overlap 0.35 mm). Cut the tabs, sand flush. 20 strips: pick the 19 straightest.
-  Glue them face down, edge to edge, to canvas 336 x 228 mm, 15 mm in from each end.
+  Glue them face down, edge to edge, to canvas 349 x 228 mm, 15 mm in from each end.
 
 RUN ORDER - run the files of a job in their NN order (each roughing file, then its _Finish file;
   pockets first, outside profiles last). Z = deepest Z from the spoilboard; min = estimate.
@@ -120,27 +120,27 @@ J12_BoxBackTop (about 16 min)
   02_T2_Pocket_Back_EndRabbetAndShelfDado_Finish           Z   6.6 mm ( 0.2598 in)   0.2 min
   03_T2_Pocket_Back_EndRabbet                              Z   6.6 mm ( 0.2598 in)   2.0 min
   04_T2_Pocket_Back_EndRabbet_Finish                       Z   6.6 mm ( 0.2598 in)   0.4 min
-  05_T2_Pocket_Back_ShelfDado                              Z   6.0 mm ( 0.2362 in)   1.6 min
+  05_T2_Pocket_Back_ShelfDado                              Z   6.0 mm ( 0.2362 in)   1.7 min
   06_T2_Pocket_Back_ShelfDado_Finish                       Z   6.0 mm ( 0.2362 in)   0.3 min
   07_T2_Pocket_Top_LipRabbet                               Z   6.6 mm ( 0.2598 in)   2.5 min
   08_T2_Pocket_Top_LipRabbet_Finish                        Z   6.6 mm ( 0.2598 in)   0.6 min
   09_T2_Pocket_Top_LipEase                                 Z   2.9 mm ( 0.1152 in)   2.1 min
   10_T2_Pocket_Top_LipEase_Finish                          Z   2.9 mm ( 0.1152 in)   0.2 min
   11_T2_Profile_Back_outline                               Z  -0.2 mm (-0.0079 in)   1.7 min  8 tabs
-  12_T2_Profile_Back_outline_Finish                        Z  -0.2 mm (-0.0079 in)   0.5 min  8 tabs
-  13_T2_Profile_Top_outline                                Z  -0.2 mm (-0.0079 in)   1.5 min  8 tabs
+  12_T2_Profile_Back_outline_Finish                        Z  -0.2 mm (-0.0079 in)   0.6 min  8 tabs
+  13_T2_Profile_Top_outline                                Z  -0.2 mm (-0.0079 in)   1.6 min  8 tabs
   14_T2_Profile_Top_outline_Finish                         Z  -0.2 mm (-0.0079 in)   0.5 min  8 tabs
 J12_Shelf (about 2 min)
-  01_T2_Profile_Shelf_outline                              Z  -0.2 mm (-0.0079 in)   1.5 min  8 tabs
+  01_T2_Profile_Shelf_outline                              Z  -0.2 mm (-0.0079 in)   1.6 min  8 tabs
   02_T2_Profile_Shelf_outline_Finish                       Z  -0.2 mm (-0.0079 in)   0.5 min  8 tabs
 J12_Drawer (about 18 min)
   01_T2_Pocket_DrawerFront_BoardRabbet                     Z   9.0 mm ( 0.3543 in)   0.9 min
   02_T2_Pocket_DrawerFront_BoardRabbet_Finish              Z   9.0 mm ( 0.3543 in)   0.3 min
-  03_T2_Pocket_DrawerFront_BottomGrooveAndSideDados        Z   6.0 mm ( 0.2362 in)   2.5 min
+  03_T2_Pocket_DrawerFront_BottomGrooveAndSideDados        Z   6.0 mm ( 0.2362 in)   2.7 min
   04_T2_Pocket_DrawerFront_BottomGrooveAndSideDados_Finish Z   6.0 mm ( 0.2362 in)   0.4 min
   05_T2_Pocket_DrawerBack_BoardRabbet                      Z   9.0 mm ( 0.3543 in)   0.9 min
   06_T2_Pocket_DrawerBack_BoardRabbet_Finish               Z   9.0 mm ( 0.3543 in)   0.3 min
-  07_T2_Pocket_DrawerBack_BottomGroove                     Z   6.0 mm ( 0.2362 in)   0.7 min
+  07_T2_Pocket_DrawerBack_BottomGroove                     Z   6.0 mm ( 0.2362 in)   0.8 min
   08_T2_Pocket_DrawerBack_BottomGroove_Finish              Z   6.0 mm ( 0.2362 in)   0.3 min
   09_T2_Pocket_DrawerSideL_BoardRabbet                     Z   9.0 mm ( 0.3543 in)   0.8 min
   10_T2_Pocket_DrawerSideL_BoardRabbet_Finish              Z   9.0 mm ( 0.3543 in)   0.3 min
@@ -150,7 +150,7 @@ J12_Drawer (about 18 min)
   14_T2_Pocket_DrawerSideR_BoardRabbet_Finish              Z   9.0 mm ( 0.3543 in)   0.3 min
   15_T2_Pocket_DrawerSideR_BottomGrooveAndBackDado         Z   6.0 mm ( 0.2362 in)   1.5 min
   16_T2_Pocket_DrawerSideR_BottomGrooveAndBackDado_Finish  Z   6.0 mm ( 0.2362 in)   0.3 min
-  17_T2_Profile_DrawerFront_outline                        Z  -0.2 mm (-0.0079 in)   1.2 min  8 tabs
+  17_T2_Profile_DrawerFront_outline                        Z  -0.2 mm (-0.0079 in)   1.3 min  8 tabs
   18_T2_Profile_DrawerFront_outline_Finish                 Z  -0.2 mm (-0.0079 in)   0.4 min  8 tabs
   19_T2_Profile_DrawerBack_outline                         Z  -0.2 mm (-0.0079 in)   1.2 min  8 tabs
   20_T2_Profile_DrawerBack_outline_Finish                  Z  -0.2 mm (-0.0079 in)   0.4 min  8 tabs
@@ -158,9 +158,9 @@ J12_Drawer (about 18 min)
   22_T2_Profile_DrawerSideL_outline_Finish                 Z  -0.2 mm (-0.0079 in)   0.4 min  8 tabs
   23_T2_Profile_DrawerSideR_outline                        Z  -0.2 mm (-0.0079 in)   1.1 min  8 tabs
   24_T2_Profile_DrawerSideR_outline_Finish                 Z  -0.2 mm (-0.0079 in)   0.4 min  8 tabs
-J12_SlicingBoard (about 14 min)
-  01_T2_Pocket_SlicingBoard_Slots                          Z  -0.2 mm (-0.0079 in)  10.6 min
-  02_T2_Pocket_SlicingBoard_Slots_Finish                   Z  -0.2 mm (-0.0079 in)   1.8 min
+J12_SlicingBoard (about 15 min)
+  01_T2_Pocket_SlicingBoard_Slots                          Z  -0.2 mm (-0.0079 in)  11.4 min
+  02_T2_Pocket_SlicingBoard_Slots_Finish                   Z  -0.2 mm (-0.0079 in)   1.9 min
   03_T2_Profile_SlicingBoard_outline                       Z  -0.2 mm (-0.0079 in)   1.4 min  8 tabs
   04_T2_Profile_SlicingBoard_outline_Finish                Z  -0.2 mm (-0.0079 in)   0.4 min  8 tabs
 J6_DrawerBottom (about 1 min)
@@ -175,12 +175,12 @@ J7_SlatStrips (about 4 min, per blank; run it on 6 blanks)
   06_T2_Profile_Strip03_outline_Finish                     Z  -0.2 mm (-0.0079 in)   0.3 min  4 tabs
   07_T2_Profile_Strip04_outline                            Z  -0.2 mm (-0.0079 in)   0.7 min  4 tabs
   08_T2_Profile_Strip04_outline_Finish                     Z  -0.2 mm (-0.0079 in)   0.3 min  4 tabs
-J7_SlatMat (about 19 min)
-  01_T3_VGroove_Mat_joints                                 Z   1.2 mm ( 0.0472 in)  18.1 min  T3 V-bit: CHANGE TOOL
+J7_SlatMat (about 20 min)
+  01_T3_VGroove_Mat_joints                                 Z   1.2 mm ( 0.0472 in)  18.7 min  T3 V-bit: CHANGE TOOL
   02_T2_Profile_Mat_trim                                   Z   1.2 mm ( 0.0472 in)   0.9 min  T2: CHANGE TOOL back
   03_T2_Profile_Mat_trim_Finish                            Z   1.2 mm ( 0.0472 in)   0.4 min
-TOTALS: box and drawer jobs about 62 min. Slats: method B, J7_SlatStrips on 6 blanks, about 24 min;
-  method A, J7_SlatMat, about 19 min. Run only ONE slat job. Whole box about 86 min (B) or 81 min (A).
+TOTALS: box and drawer jobs about 63 min. Slats: method B, J7_SlatStrips on 6 blanks, about 24 min;
+  method A, J7_SlatMat, about 20 min. Run only ONE slat job. Whole box about 87 min (B) or 83 min (A).
 
 PASSES (full table: cam\cam_passes.md, from cam\cam_passes.py)
   Roughing: 5 deg ramp entry (along the cut), leaves 0.3 mm (0.012 in) on the walls.

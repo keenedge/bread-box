@@ -88,6 +88,7 @@ EDGE_TIGHT = 10.0
 TIGHT_GAP = 0.375 * 25.4
 MIN_END = 1.0 * 25.4
 MIN_SIDE = 0.375 * 25.4
+MIN_END_JOB = {"J12_BoxBackTop": 0.25 * 25.4 + 6.35}   # Max: on the back/top panel only, the CUT may come to 1/4 in from the ends (part edge 1/4 in + the bit)
 PANELS_IN = {"J12_BoxSides": (31.5, 11.5), "J12_BoxBackTop": (31.5, 14.5), "J12_Shelf": (18.5, 10.5),
              "J12_Drawer": (27.0, 11.5), "J12_SlicingBoard": (12.0, 14.5), "J6_DrawerBottom": (18.0, 11.0)}
 
@@ -99,7 +100,8 @@ def _place_boxsides(sz):
 def _place_backtop(sz):
     # Back and Top side by side. Since the 2026-12-04 resize (box 207 deep) the Shelf no longer fits
     # above the Top within a 14.5 in glue-up, so it has its own blank (J12_Shelf).
-    return {"Back": (GAP, GAP), "Top": (GAP + sz["Back"][0] + TIGHT_GAP, GAP)}
+    # Top centred across the panel beside the taller Back (Max, 2026-12-10)
+    return {"Back": (GAP, GAP), "Top": (GAP + sz["Back"][0] + TIGHT_GAP, GAP + (sz["Back"][1] - sz["Top"][1]) / 2)}
 
 
 def _place_drawer(sz):
@@ -398,7 +400,7 @@ def centre_on_panel(name, parts):
         bb.add(p[3].BoundBox)
     dx = (L - bb.XLength) / 2 - bb.XMin
     dy = (W - bb.YLength) / 2 - bb.YMin
-    assert (L - bb.XLength) / 2 >= MIN_END - 1e-6, (name, "ends", (L - bb.XLength) / 2)
+    assert (L - bb.XLength) / 2 >= MIN_END_JOB.get(name, MIN_END) - 1e-6, (name, "ends", (L - bb.XLength) / 2)
     assert (W - bb.YLength) / 2 >= MIN_SIDE - 1e-6, (name, "edges", (W - bb.YLength) / 2)
     out = []
     for label, body, pl, s in parts:

@@ -1,7 +1,7 @@
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
-(Output Time: 2026-12-10 12:13:59.677568)
+(Output Time: 2026-12-10 12:51:43.778514)
 (Begin preamble)
 G17 G54 G40 G80 G90 G94 G20
 G0 Z0.6693

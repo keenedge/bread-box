@@ -100,7 +100,7 @@ Depths are Z from the spoilboard (Z0); the stock top is Z 12.0 (6.35 for J6, 7.0
 | # | Operation | Cut | Start / final Z | Passes (Z) | n | Entry | Notes |
 |---|---|---|---|---|---|---|---|
 | 01 | T2_Pocket_SlicingBoard_Slots | 14 slots 6.6 x 125, through (12.2) | 12 / -0.2 | 9.56 / 7.12 / 4.68 / 2.24 / -0.2 | 5 | ramp 5 deg | leaves 0.10 mm |
-| 02 | T2_Pocket_SlicingBoard_Slots_Finish | 14 slots 6.6 x 125, through (12.2) | 12 / -0.2 | -0.2 | 1 | 15 plunge in the cleared cut |  |
+| 02 | T2_Pocket_SlicingBoard_Slots_Finish | 14 slots 6.6 x 125, through (12.2) | 12 / -0.2 | -0.2 | 1 | 16 plunge in the cleared cut |  |
 | 03 | T2_Profile_SlicingBoard_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
 | 04 | T2_Profile_SlicingBoard_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
 
@@ -138,13 +138,13 @@ Depths are Z from the spoilboard (Z0); the stock top is Z 12.0 (6.35 for J6, 7.0
 - J12_BoxBackTop: about 16 min
 - J12_Shelf: about 2 min
 - J12_Drawer: about 18 min
-- J12_SlicingBoard: about 14 min
+- J12_SlicingBoard: about 15 min
 - J6_DrawerBottom: about 1 min
 - J7_SlatStrips: about 4 min per blank
-- J7_SlatMat: about 19 min
-- Box and drawer jobs (J12, J6): about 62 min
-- Slats, method B: J7_SlatStrips x 6 blanks = about 24 min; method A: J7_SlatMat about 19 min
-- Whole box: about 86 min with method B, 81 min with method A
+- J7_SlatMat: about 20 min
+- Box and drawer jobs (J12, J6): about 63 min
+- Slats, method B: J7_SlatStrips x 6 blanks = about 24 min; method A: J7_SlatMat about 20 min
+- Whole box: about 87 min with method B, 83 min with method A
 
 ## Pass counts by type
 

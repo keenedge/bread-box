@@ -58,28 +58,28 @@
 <rect x="40.0" y="418.1" width="800.1" height="368.3" class="blank"/>
 <circle cx="40.0" cy="786.4" r="2.5" class="origin"/>
 <text x="43.0" y="794.4" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
-<polygon points="65.79,439.30 65.79,765.20 435.29,765.20 435.29,439.30 65.79,439.30" class="part"/>
-<path d="M71.79,439.30 L65.79,439.30 L65.79,765.20 L71.79,765.20 L71.79,675.20 L429.29,675.20 L429.29,765.20 L435.29,765.20 L435.29,439.30 L429.29,439.30 L429.29,663.20 L71.79,663.20 L71.79,439.30 Z" class="feat" fill-rule="evenodd"/>
-<circle cx="373.7" cy="768.7" r="2" class="tab"/>
-<circle cx="250.5" cy="768.7" r="2" class="tab"/>
-<circle cx="127.4" cy="768.7" r="2" class="tab"/>
-<circle cx="62.3" cy="683.7" r="2" class="tab"/>
-<circle cx="62.3" cy="520.8" r="2" class="tab"/>
-<circle cx="127.4" cy="435.8" r="2" class="tab"/>
-<circle cx="250.5" cy="435.8" r="2" class="tab"/>
-<circle cx="373.7" cy="435.8" r="2" class="tab"/>
-<text x="250.5" y="604.3" font-size="6" text-anchor="middle" class="plbl">Back  370 x 326</text>
-<polygon points="814.31,566.02 444.81,566.02 444.81,765.20 814.31,765.20 814.31,566.02" class="part"/>
-<path d="M450.81,566.02 L444.81,566.02 L444.81,765.20 L814.31,765.20 L814.31,566.02 L808.31,566.02 L808.31,753.20 L450.81,753.20 L450.81,566.02 Z" class="feat" fill-rule="evenodd"/>
-<circle cx="768.1" cy="768.7" r="2" class="tab"/>
-<circle cx="675.8" cy="768.7" r="2" class="tab"/>
-<circle cx="583.4" cy="768.7" r="2" class="tab"/>
-<circle cx="491.0" cy="768.7" r="2" class="tab"/>
-<circle cx="491.0" cy="562.6" r="2" class="tab"/>
-<circle cx="583.4" cy="562.6" r="2" class="tab"/>
-<circle cx="675.8" cy="562.6" r="2" class="tab"/>
-<circle cx="768.1" cy="562.6" r="2" class="tab"/>
-<text x="629.6" y="667.6" font-size="6" text-anchor="middle" class="plbl">Top  370 x 199</text>
+<polygon points="52.79,439.30 52.79,765.20 435.29,765.20 435.29,439.30 52.79,439.30" class="part"/>
+<path d="M58.79,439.30 L52.79,439.30 L52.79,765.20 L58.79,765.20 L58.79,675.20 L429.29,675.20 L429.29,765.20 L435.29,765.20 L435.29,439.30 L429.29,439.30 L429.29,663.20 L58.79,663.20 L58.79,439.30 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="371.5" cy="768.7" r="2" class="tab"/>
+<circle cx="244.0" cy="768.7" r="2" class="tab"/>
+<circle cx="116.5" cy="768.7" r="2" class="tab"/>
+<circle cx="49.3" cy="683.7" r="2" class="tab"/>
+<circle cx="49.3" cy="520.8" r="2" class="tab"/>
+<circle cx="116.5" cy="435.8" r="2" class="tab"/>
+<circle cx="244.0" cy="435.8" r="2" class="tab"/>
+<circle cx="371.5" cy="435.8" r="2" class="tab"/>
+<text x="244.0" y="604.3" font-size="6" text-anchor="middle" class="plbl">Back  382 x 326</text>
+<polygon points="827.31,502.66 444.81,502.66 444.81,652.04 444.81,701.84 827.31,701.84 827.31,502.66" class="part"/>
+<path d="M450.81,502.66 L444.81,502.66 L444.81,701.84 L827.31,701.84 L827.31,502.66 L821.31,502.66 L821.31,689.84 L450.81,689.84 L450.81,502.66 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="779.5" cy="705.3" r="2" class="tab"/>
+<circle cx="683.9" cy="705.3" r="2" class="tab"/>
+<circle cx="588.2" cy="705.3" r="2" class="tab"/>
+<circle cx="492.6" cy="705.3" r="2" class="tab"/>
+<circle cx="492.6" cy="499.2" r="2" class="tab"/>
+<circle cx="588.2" cy="499.2" r="2" class="tab"/>
+<circle cx="683.9" cy="499.2" r="2" class="tab"/>
+<circle cx="779.5" cy="499.2" r="2" class="tab"/>
+<text x="636.1" y="604.3" font-size="6" text-anchor="middle" class="plbl">Top  383 x 199</text>
 <text x="40.0" y="802.4" font-size="5" text-anchor="start" class="lbl">Glued width 368 mm (14.50 in) from 1 strips; blank 800 x 368 mm. Cut pieces 42 in long.</text>
 <text x="40.0" y="828.4" font-size="7" text-anchor="start" class="lbl">2. P1c Shelf - blank 470 x 267 x 12 mm (18.50 x 10.50 x 0.472 in), job J12_Shelf</text>
 <rect x="40.0" y="838.4" width="469.9" height="266.7" class="board"/>
@@ -89,16 +89,16 @@
 <rect x="40.0" y="838.4" width="469.9" height="266.7" class="blank"/>
 <circle cx="40.0" cy="1105.1" r="2.5" class="origin"/>
 <text x="43.0" y="1113.1" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
-<polygon points="96.20,1061.44 96.20,1093.34 453.70,1093.34 453.70,1061.44 459.70,1061.44 459.70,850.16 90.20,850.16 90.20,1061.44 96.20,1061.44" class="part"/>
-<circle cx="151.8" cy="846.7" r="2" class="tab"/>
+<polygon points="89.70,1061.44 89.70,1093.34 460.20,1093.34 460.20,1061.44 466.20,1061.44 466.20,850.16 83.70,850.16 83.70,1061.44 89.70,1061.44" class="part"/>
+<circle cx="147.4" cy="846.7" r="2" class="tab"/>
 <circle cx="274.9" cy="846.7" r="2" class="tab"/>
-<circle cx="398.1" cy="846.7" r="2" class="tab"/>
-<circle cx="463.2" cy="955.8" r="2" class="tab"/>
-<circle cx="394.1" cy="1096.8" r="2" class="tab"/>
+<circle cx="402.4" cy="846.7" r="2" class="tab"/>
+<circle cx="469.7" cy="955.8" r="2" class="tab"/>
+<circle cx="398.4" cy="1096.8" r="2" class="tab"/>
 <circle cx="274.9" cy="1096.8" r="2" class="tab"/>
-<circle cx="155.8" cy="1096.8" r="2" class="tab"/>
-<circle cx="86.7" cy="955.8" r="2" class="tab"/>
-<text x="274.9" y="973.8" font-size="6" text-anchor="middle" class="plbl">Shelf  370 x 243</text>
+<circle cx="151.4" cy="1096.8" r="2" class="tab"/>
+<circle cx="80.2" cy="955.8" r="2" class="tab"/>
+<text x="274.9" y="973.8" font-size="6" text-anchor="middle" class="plbl">Shelf  382 x 243</text>
 <text x="40.0" y="1121.1" font-size="5" text-anchor="start" class="lbl">Glued width 267 mm (10.50 in) from 1 strips; blank 470 x 267 mm. Cut pieces 23 in long.</text>
 <text x="40.0" y="1147.1" font-size="7" text-anchor="start" class="lbl">2. P2a Drawer - blank 686 x 292 x 12 mm (27.00 x 11.50 x 0.472 in), job J12_Drawer</text>
 <rect x="40.0" y="1157.1" width="685.8" height="292.1" class="board"/>
@@ -108,51 +108,51 @@
 <rect x="40.0" y="1157.1" width="685.8" height="292.1" class="blank"/>
 <circle cx="40.0" cy="1449.2" r="2.5" class="origin"/>
 <text x="43.0" y="1457.2" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
-<polygon points="443.30,1307.91 89.80,1307.91 89.80,1395.91 443.30,1395.91 443.30,1307.91" class="part"/>
-<path d="M440.30,1395.91 L440.30,1307.91 L428.30,1307.91 L428.30,1313.91 L104.80,1313.91 L104.80,1307.91 L92.80,1307.91 L92.80,1395.91 L440.30,1395.91 Z M428.30,1383.91 L104.80,1383.91 L104.80,1320.51 L428.30,1320.51 L428.30,1383.91 Z" class="feat" fill-rule="evenodd"/>
-<circle cx="418.1" cy="1399.4" r="2" class="tab"/>
-<circle cx="367.6" cy="1399.4" r="2" class="tab"/>
-<circle cx="317.1" cy="1399.4" r="2" class="tab"/>
+<polygon points="449.80,1307.91 83.30,1307.91 83.30,1395.91 449.80,1395.91 449.80,1307.91" class="part"/>
+<path d="M446.80,1395.91 L446.80,1307.91 L434.80,1307.91 L434.80,1313.91 L98.30,1313.91 L98.30,1307.91 L86.30,1307.91 L86.30,1395.91 L446.80,1395.91 Z M434.80,1383.91 L98.30,1383.91 L98.30,1320.51 L434.80,1320.51 L434.80,1383.91 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="423.6" cy="1399.4" r="2" class="tab"/>
+<circle cx="371.3" cy="1399.4" r="2" class="tab"/>
+<circle cx="318.9" cy="1399.4" r="2" class="tab"/>
 <circle cx="266.6" cy="1399.4" r="2" class="tab"/>
-<circle cx="216.1" cy="1399.4" r="2" class="tab"/>
-<circle cx="165.6" cy="1399.4" r="2" class="tab"/>
-<circle cx="115.0" cy="1399.4" r="2" class="tab"/>
-<circle cx="86.3" cy="1351.9" r="2" class="tab"/>
-<text x="266.5" y="1353.9" font-size="6" text-anchor="middle" class="plbl">DrawerFront  354 x 88</text>
-<polygon points="89.80,1210.39 89.80,1298.39 425.30,1298.39 425.30,1210.39 89.80,1210.39" class="part"/>
-<path d="M425.30,1285.79 L89.80,1285.79 L89.80,1292.39 L425.30,1292.39 L425.30,1285.79 Z" class="feat" fill-rule="evenodd"/>
-<path d="M422.30,1210.39 L92.80,1210.39 L92.80,1222.39 L422.30,1222.39 L422.30,1210.39 Z" class="feat" fill-rule="evenodd"/>
-<circle cx="86.3" cy="1254.4" r="2" class="tab"/>
-<circle cx="113.8" cy="1206.9" r="2" class="tab"/>
-<circle cx="161.7" cy="1206.9" r="2" class="tab"/>
-<circle cx="209.6" cy="1206.9" r="2" class="tab"/>
+<circle cx="214.2" cy="1399.4" r="2" class="tab"/>
+<circle cx="161.8" cy="1399.4" r="2" class="tab"/>
+<circle cx="109.5" cy="1399.4" r="2" class="tab"/>
+<circle cx="79.8" cy="1351.9" r="2" class="tab"/>
+<text x="266.5" y="1353.9" font-size="6" text-anchor="middle" class="plbl">DrawerFront  366 x 88</text>
+<polygon points="83.30,1210.39 83.30,1298.39 431.80,1298.39 431.80,1210.39 83.30,1210.39" class="part"/>
+<path d="M431.80,1285.79 L83.30,1285.79 L83.30,1292.39 L431.80,1292.39 L431.80,1285.79 Z" class="feat" fill-rule="evenodd"/>
+<path d="M428.80,1210.39 L86.30,1210.39 L86.30,1219.39 L86.30,1222.39 L428.80,1222.39 L428.80,1210.39 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="79.8" cy="1254.4" r="2" class="tab"/>
+<circle cx="108.2" cy="1206.9" r="2" class="tab"/>
+<circle cx="158.0" cy="1206.9" r="2" class="tab"/>
+<circle cx="207.8" cy="1206.9" r="2" class="tab"/>
 <circle cx="257.6" cy="1206.9" r="2" class="tab"/>
-<circle cx="305.5" cy="1206.9" r="2" class="tab"/>
-<circle cx="353.4" cy="1206.9" r="2" class="tab"/>
-<circle cx="401.3" cy="1206.9" r="2" class="tab"/>
-<text x="257.5" y="1256.4" font-size="6" text-anchor="middle" class="plbl">DrawerBack  336 x 88</text>
-<polygon points="452.82,1307.91 452.82,1395.91 676.00,1395.91 676.00,1307.91 452.82,1307.91" class="part"/>
-<path d="M658.00,1383.31 L452.82,1383.31 L452.82,1388.26 L452.82,1389.91 L658.00,1389.91 L658.00,1395.91 L670.00,1395.91 L670.00,1307.91 L455.82,1307.91 L455.82,1319.91 L658.00,1319.91 L658.00,1383.31 Z" class="feat" fill-rule="evenodd"/>
-<circle cx="657.4" cy="1399.4" r="2" class="tab"/>
-<circle cx="620.2" cy="1399.4" r="2" class="tab"/>
-<circle cx="583.0" cy="1399.4" r="2" class="tab"/>
-<circle cx="545.8" cy="1399.4" r="2" class="tab"/>
-<circle cx="508.6" cy="1399.4" r="2" class="tab"/>
-<circle cx="471.4" cy="1399.4" r="2" class="tab"/>
-<circle cx="679.5" cy="1329.9" r="2" class="tab"/>
-<circle cx="679.5" cy="1373.9" r="2" class="tab"/>
-<text x="564.4" y="1353.9" font-size="6" text-anchor="middle" class="plbl">DrawerSideL  223 x 88</text>
-<polygon points="676.00,1298.39 676.00,1210.39 452.82,1210.39 452.82,1298.39 676.00,1298.39" class="part"/>
-<path d="M455.82,1298.39 L670.00,1298.39 L670.00,1210.39 L658.00,1210.39 L658.00,1216.39 L452.82,1216.39 L452.82,1222.99 L658.00,1222.99 L658.00,1286.39 L455.82,1286.39 L455.82,1298.39 Z" class="feat" fill-rule="evenodd"/>
-<circle cx="471.4" cy="1206.9" r="2" class="tab"/>
-<circle cx="508.6" cy="1206.9" r="2" class="tab"/>
-<circle cx="545.8" cy="1206.9" r="2" class="tab"/>
-<circle cx="583.0" cy="1206.9" r="2" class="tab"/>
-<circle cx="620.2" cy="1206.9" r="2" class="tab"/>
-<circle cx="657.4" cy="1206.9" r="2" class="tab"/>
-<circle cx="679.5" cy="1232.4" r="2" class="tab"/>
-<circle cx="679.5" cy="1276.4" r="2" class="tab"/>
-<text x="564.4" y="1256.4" font-size="6" text-anchor="middle" class="plbl">DrawerSideR  223 x 88</text>
+<circle cx="307.3" cy="1206.9" r="2" class="tab"/>
+<circle cx="357.1" cy="1206.9" r="2" class="tab"/>
+<circle cx="406.9" cy="1206.9" r="2" class="tab"/>
+<text x="257.5" y="1256.4" font-size="6" text-anchor="middle" class="plbl">DrawerBack  348 x 88</text>
+<polygon points="459.32,1307.91 459.32,1395.91 682.50,1395.91 682.50,1307.91 459.32,1307.91" class="part"/>
+<path d="M664.50,1383.31 L459.32,1383.31 L459.32,1388.26 L459.32,1389.91 L664.50,1389.91 L664.50,1395.91 L676.50,1395.91 L676.50,1307.91 L462.32,1307.91 L462.32,1319.91 L664.50,1319.91 L664.50,1383.31 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="663.9" cy="1399.4" r="2" class="tab"/>
+<circle cx="626.7" cy="1399.4" r="2" class="tab"/>
+<circle cx="589.5" cy="1399.4" r="2" class="tab"/>
+<circle cx="552.3" cy="1399.4" r="2" class="tab"/>
+<circle cx="515.1" cy="1399.4" r="2" class="tab"/>
+<circle cx="477.9" cy="1399.4" r="2" class="tab"/>
+<circle cx="686.0" cy="1329.9" r="2" class="tab"/>
+<circle cx="686.0" cy="1373.9" r="2" class="tab"/>
+<text x="570.9" y="1353.9" font-size="6" text-anchor="middle" class="plbl">DrawerSideL  223 x 88</text>
+<polygon points="682.50,1298.39 682.50,1210.39 459.32,1210.39 459.32,1298.39 682.50,1298.39" class="part"/>
+<path d="M462.32,1298.39 L676.50,1298.39 L676.50,1210.39 L664.50,1210.39 L664.50,1216.39 L459.32,1216.39 L459.32,1222.99 L664.50,1222.99 L664.50,1286.39 L462.32,1286.39 L462.32,1298.39 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="477.9" cy="1206.9" r="2" class="tab"/>
+<circle cx="515.1" cy="1206.9" r="2" class="tab"/>
+<circle cx="552.3" cy="1206.9" r="2" class="tab"/>
+<circle cx="589.5" cy="1206.9" r="2" class="tab"/>
+<circle cx="626.7" cy="1206.9" r="2" class="tab"/>
+<circle cx="663.9" cy="1206.9" r="2" class="tab"/>
+<circle cx="686.0" cy="1232.4" r="2" class="tab"/>
+<circle cx="686.0" cy="1276.4" r="2" class="tab"/>
+<text x="570.9" y="1256.4" font-size="6" text-anchor="middle" class="plbl">DrawerSideR  223 x 88</text>
 <text x="40.0" y="1465.2" font-size="5" text-anchor="start" class="lbl">Glued width 292 mm (11.50 in) from 1 strips; blank 686 x 292 mm. Cut pieces 36 in long.</text>
 <text x="40.0" y="1491.2" font-size="7" text-anchor="start" class="lbl">2. P2b Slicing board - blank 305 x 368 x 12 mm (12.00 x 14.50 x 0.472 in), job J12_SlicingBoard</text>
 <rect x="40.0" y="1501.2" width="304.8" height="368.3" class="board"/>
@@ -162,46 +162,48 @@
 <rect x="40.0" y="1501.2" width="304.8" height="368.3" class="blank"/>
 <circle cx="40.0" cy="1869.5" r="2.5" class="origin"/>
 <text x="43.0" y="1877.5" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
-<polygon points="95.31,1523.59 94.03,1523.94 93.10,1524.91 92.80,1526.04 92.80,1526.10 92.80,1844.60 93.16,1845.89 94.12,1846.81 95.25,1847.11 95.31,1847.11 289.49,1847.11 290.77,1846.76 291.70,1845.79 292.00,1844.66 292.00,1844.60 292.00,1526.10 291.64,1524.81 290.68,1523.89 289.55,1523.59 289.49,1523.59 95.31,1523.59" class="part"/>
-<polygon points="279.49,1808.65 105.31,1808.65 105.31,1802.05 279.49,1802.05 279.49,1808.65" class="feat"/>
-<polygon points="279.49,1788.65 105.31,1788.65 105.31,1782.05 279.49,1782.05 279.49,1788.65" class="feat"/>
-<polygon points="279.49,1768.65 105.31,1768.65 105.31,1762.05 279.49,1762.05 279.49,1768.65" class="feat"/>
-<polygon points="279.49,1748.65 105.31,1748.65 105.31,1742.05 279.49,1742.05 279.49,1748.65" class="feat"/>
-<polygon points="279.49,1728.65 105.31,1728.65 105.31,1722.05 279.49,1722.05 279.49,1728.65" class="feat"/>
-<polygon points="279.49,1708.65 105.31,1708.65 105.31,1702.05 279.49,1702.05 279.49,1708.65" class="feat"/>
-<polygon points="279.49,1688.65 105.31,1688.65 105.31,1682.05 279.49,1682.05 279.49,1688.65" class="feat"/>
-<polygon points="279.49,1828.65 105.31,1828.65 105.31,1822.05 279.49,1822.05 279.49,1828.65" class="feat"/>
-<polygon points="279.49,1668.65 105.31,1668.65 105.31,1662.05 279.49,1662.05 279.49,1668.65" class="feat"/>
-<polygon points="279.49,1648.65 105.31,1648.65 105.31,1642.05 279.49,1642.05 279.49,1648.65" class="feat"/>
-<polygon points="279.49,1628.65 105.31,1628.65 105.31,1622.05 279.49,1622.05 279.49,1628.65" class="feat"/>
-<polygon points="279.49,1608.65 105.31,1608.65 105.31,1602.05 279.49,1602.05 279.49,1608.65" class="feat"/>
-<polygon points="279.49,1588.65 105.31,1588.65 105.31,1582.05 279.49,1582.05 279.49,1588.65" class="feat"/>
-<polygon points="279.49,1568.65 105.31,1568.65 105.31,1562.05 279.49,1562.05 279.49,1568.65" class="feat"/>
-<polygon points="279.49,1548.65 105.31,1548.65 105.31,1542.05 279.49,1542.05 279.49,1548.65" class="feat"/>
-<path d="M105.31,1828.65 L279.49,1828.65 L279.49,1822.05 L105.31,1822.05 L105.31,1828.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1808.65 L279.49,1808.65 L279.49,1802.05 L105.31,1802.05 L105.31,1808.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1788.65 L279.49,1788.65 L279.49,1782.05 L105.31,1782.05 L105.31,1788.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1768.65 L279.49,1768.65 L279.49,1762.05 L105.31,1762.05 L105.31,1768.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1748.65 L279.49,1748.65 L279.49,1742.05 L105.31,1742.05 L105.31,1748.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1728.65 L279.49,1728.65 L279.49,1722.05 L105.31,1722.05 L105.31,1728.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1708.65 L279.49,1708.65 L279.49,1702.05 L105.31,1702.05 L105.31,1708.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1688.65 L279.49,1688.65 L279.49,1682.05 L105.31,1682.05 L105.31,1688.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1668.65 L279.49,1668.65 L279.49,1662.05 L105.31,1662.05 L105.31,1668.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1648.65 L279.49,1648.65 L279.49,1642.05 L105.31,1642.05 L105.31,1648.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1628.65 L279.49,1628.65 L279.49,1622.05 L105.31,1622.05 L105.31,1628.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1608.65 L279.49,1608.65 L279.49,1602.05 L105.31,1602.05 L105.31,1608.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1588.65 L279.49,1588.65 L279.49,1582.05 L105.31,1582.05 L105.31,1588.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1568.65 L279.49,1568.65 L279.49,1562.05 L105.31,1562.05 L105.31,1568.65 Z" class="feat" fill-rule="evenodd"/>
-<path d="M105.31,1548.65 L279.49,1548.65 L279.49,1542.05 L105.31,1542.05 L105.31,1548.65 Z" class="feat" fill-rule="evenodd"/>
-<circle cx="298.0" cy="1579.2" r="2" class="tab"/>
+<polygon points="95.31,1517.09 94.03,1517.44 93.10,1518.41 92.80,1519.54 92.80,1519.60 92.80,1851.10 93.16,1852.39 94.12,1853.31 95.25,1853.61 95.31,1853.61 289.49,1853.61 290.77,1853.26 291.70,1852.29 292.00,1851.16 292.00,1851.10 292.00,1519.60 291.64,1518.31 290.68,1517.39 289.55,1517.09 289.49,1517.09 95.31,1517.09" class="part"/>
+<polygon points="279.49,1698.65 105.31,1698.65 105.31,1692.05 279.49,1692.05 279.49,1698.65" class="feat"/>
+<polygon points="279.49,1838.65 105.31,1838.65 105.31,1832.05 279.49,1832.05 279.49,1838.65" class="feat"/>
+<polygon points="279.49,1818.65 105.31,1818.65 105.31,1812.05 279.49,1812.05 279.49,1818.65" class="feat"/>
+<polygon points="279.49,1798.65 105.31,1798.65 105.31,1792.05 279.49,1792.05 279.49,1798.65" class="feat"/>
+<polygon points="279.49,1778.65 105.31,1778.65 105.31,1772.05 279.49,1772.05 279.49,1778.65" class="feat"/>
+<polygon points="279.49,1758.65 105.31,1758.65 105.31,1752.05 279.49,1752.05 279.49,1758.65" class="feat"/>
+<polygon points="279.49,1738.65 105.31,1738.65 105.31,1732.05 279.49,1732.05 279.49,1738.65" class="feat"/>
+<polygon points="279.49,1718.65 105.31,1718.65 105.31,1712.05 279.49,1712.05 279.49,1718.65" class="feat"/>
+<polygon points="279.49,1678.65 105.31,1678.65 105.31,1672.05 279.49,1672.05 279.49,1678.65" class="feat"/>
+<polygon points="279.49,1658.65 105.31,1658.65 105.31,1652.05 279.49,1652.05 279.49,1658.65" class="feat"/>
+<polygon points="279.49,1638.65 105.31,1638.65 105.31,1632.05 279.49,1632.05 279.49,1638.65" class="feat"/>
+<polygon points="279.49,1618.65 105.31,1618.65 105.31,1612.05 279.49,1612.05 279.49,1618.65" class="feat"/>
+<polygon points="279.49,1598.65 105.31,1598.65 105.31,1592.05 279.49,1592.05 279.49,1598.65" class="feat"/>
+<polygon points="279.49,1578.65 105.31,1578.65 105.31,1572.05 279.49,1572.05 279.49,1578.65" class="feat"/>
+<polygon points="279.49,1558.65 105.31,1558.65 105.31,1552.05 279.49,1552.05 279.49,1558.65" class="feat"/>
+<polygon points="279.49,1538.65 105.31,1538.65 105.31,1532.05 279.49,1532.05 279.49,1538.65" class="feat"/>
+<path d="M105.31,1838.65 L279.49,1838.65 L279.49,1832.05 L105.31,1832.05 L105.31,1838.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1818.65 L279.49,1818.65 L279.49,1812.05 L105.31,1812.05 L105.31,1818.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1798.65 L279.49,1798.65 L279.49,1792.05 L105.31,1792.05 L105.31,1798.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1778.65 L279.49,1778.65 L279.49,1772.05 L105.31,1772.05 L105.31,1778.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1758.65 L279.49,1758.65 L279.49,1752.05 L105.31,1752.05 L105.31,1758.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1738.65 L279.49,1738.65 L279.49,1732.05 L105.31,1732.05 L105.31,1738.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1718.65 L279.49,1718.65 L279.49,1712.05 L105.31,1712.05 L105.31,1718.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1698.65 L279.49,1698.65 L279.49,1692.05 L105.31,1692.05 L105.31,1698.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1678.65 L279.49,1678.65 L279.49,1672.05 L105.31,1672.05 L105.31,1678.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1658.65 L279.49,1658.65 L279.49,1652.05 L105.31,1652.05 L105.31,1658.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1638.65 L279.49,1638.65 L279.49,1632.05 L105.31,1632.05 L105.31,1638.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1618.65 L279.49,1618.65 L279.49,1612.05 L105.31,1612.05 L105.31,1618.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1598.65 L279.49,1598.65 L279.49,1592.05 L105.31,1592.05 L105.31,1598.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1578.65 L279.49,1578.65 L279.49,1572.05 L105.31,1572.05 L105.31,1578.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1558.65 L279.49,1558.65 L279.49,1552.05 L105.31,1552.05 L105.31,1558.65 Z" class="feat" fill-rule="evenodd"/>
+<path d="M105.31,1538.65 L279.49,1538.65 L279.49,1532.05 L105.31,1532.05 L105.31,1538.65 Z" class="feat" fill-rule="evenodd"/>
+<circle cx="298.0" cy="1574.9" r="2" class="tab"/>
 <circle cx="298.0" cy="1685.4" r="2" class="tab"/>
-<circle cx="298.0" cy="1791.5" r="2" class="tab"/>
-<circle cx="192.4" cy="1853.1" r="2" class="tab"/>
-<circle cx="86.8" cy="1791.5" r="2" class="tab"/>
+<circle cx="298.0" cy="1795.9" r="2" class="tab"/>
+<circle cx="192.4" cy="1859.6" r="2" class="tab"/>
+<circle cx="86.8" cy="1795.9" r="2" class="tab"/>
 <circle cx="86.8" cy="1685.4" r="2" class="tab"/>
-<circle cx="86.8" cy="1579.2" r="2" class="tab"/>
-<circle cx="192.4" cy="1517.6" r="2" class="tab"/>
-<text x="192.4" y="1687.4" font-size="6" text-anchor="middle" class="plbl">SlicingBoard  204 x 329</text>
+<circle cx="86.8" cy="1574.9" r="2" class="tab"/>
+<circle cx="192.4" cy="1511.1" r="2" class="tab"/>
+<text x="192.4" y="1687.4" font-size="6" text-anchor="middle" class="plbl">SlicingBoard  204 x 342</text>
 <text x="40.0" y="1885.5" font-size="5" text-anchor="start" class="lbl">Glued width 368 mm (14.50 in) from 1 strips; blank 305 x 368 mm. Cut pieces 21 in long.</text>
 <text x="40.0" y="1911.5" font-size="7" text-anchor="start" class="lbl">2. P3 Drawer bottom - blank 457 x 279 x 6.35 mm (18.00 x 11.00 x 0.250 in), job J6_DrawerBottom</text>
 <rect x="40.0" y="1921.5" width="457.2" height="279.4" class="board"/>
@@ -211,51 +213,51 @@
 <rect x="40.0" y="1921.5" width="457.2" height="279.4" class="blank"/>
 <circle cx="40.0" cy="2200.9" r="2.5" class="origin"/>
 <text x="43.0" y="2208.9" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
-<polygon points="100.85,1955.61 100.85,2166.79 436.35,2166.79 436.35,1955.61 100.85,1955.61" class="part"/>
-<circle cx="380.4" cy="2170.3" r="2" class="tab"/>
+<polygon points="94.35,1955.61 94.35,2166.79 442.85,2166.79 442.85,1955.61 94.35,1955.61" class="part"/>
+<circle cx="384.8" cy="2170.3" r="2" class="tab"/>
 <circle cx="268.6" cy="2170.3" r="2" class="tab"/>
-<circle cx="156.8" cy="2170.3" r="2" class="tab"/>
-<circle cx="97.4" cy="2061.2" r="2" class="tab"/>
-<circle cx="156.8" cy="1952.1" r="2" class="tab"/>
+<circle cx="152.4" cy="2170.3" r="2" class="tab"/>
+<circle cx="90.9" cy="2061.2" r="2" class="tab"/>
+<circle cx="152.4" cy="1952.1" r="2" class="tab"/>
 <circle cx="268.6" cy="1952.1" r="2" class="tab"/>
-<circle cx="380.4" cy="1952.1" r="2" class="tab"/>
-<circle cx="439.8" cy="2061.2" r="2" class="tab"/>
-<text x="268.6" y="2063.2" font-size="6" text-anchor="middle" class="plbl">DrawerBottom  336 x 211</text>
+<circle cx="384.8" cy="1952.1" r="2" class="tab"/>
+<circle cx="446.3" cy="2061.2" r="2" class="tab"/>
+<text x="268.6" y="2063.2" font-size="6" text-anchor="middle" class="plbl">DrawerBottom  348 x 211</text>
 <text x="40.0" y="2216.9" font-size="5" text-anchor="start" class="lbl">Glued width 279 mm (11.00 in) from 1 strips; blank 457 x 279 mm. Cut pieces 22 in long.</text>
-<text x="40.0" y="2242.9" font-size="7" text-anchor="start" class="lbl">2. P4 Slat strips, method B (one of 6 blanks) - blank 390 x 104 x 7 mm (15.33 x 4.09 x 0.276 in), job J7_SlatStrips</text>
+<text x="40.0" y="2242.9" font-size="7" text-anchor="start" class="lbl">2. P4 Slat strips, method B (one of 6 blanks) - blank 402 x 104 x 7 mm (15.85 x 4.09 x 0.276 in), job J7_SlatStrips</text>
 <rect x="40.0" y="2252.9" width="419.1" height="114.3" class="board"/>
 <text x="37.0" y="2312.1" font-size="5" text-anchor="end" class="lbl">D 4.50in</text>
 <text x="462.1" y="2312.1" font-size="4" text-anchor="start" class="small">P4-1</text>
 <line x1="43.0" y1="2310.1" x2="61.0" y2="2310.1" class="grain" marker-end="url(#ar)"/>
-<rect x="54.8" y="2258.1" width="389.5" height="104.0" class="blank"/>
-<circle cx="54.8" cy="2362.1" r="2.5" class="origin"/>
-<text x="57.8" y="2370.1" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
-<polygon points="432.30,2340.05 66.80,2340.05 66.80,2352.05 432.30,2352.05 432.30,2340.05" class="part"/>
-<circle cx="340.9" cy="2355.5" r="2" class="tab"/>
-<circle cx="158.2" cy="2355.5" r="2" class="tab"/>
-<circle cx="158.2" cy="2336.6" r="2" class="tab"/>
-<circle cx="340.9" cy="2336.6" r="2" class="tab"/>
-<text x="249.5" y="2348.1" font-size="6" text-anchor="middle" class="plbl">Strip01  366 x 12</text>
-<polygon points="432.30,2316.05 66.80,2316.05 66.80,2328.05 432.30,2328.05 432.30,2316.05" class="part"/>
-<circle cx="340.9" cy="2331.5" r="2" class="tab"/>
-<circle cx="158.2" cy="2331.5" r="2" class="tab"/>
-<circle cx="158.2" cy="2312.6" r="2" class="tab"/>
-<circle cx="340.9" cy="2312.6" r="2" class="tab"/>
-<text x="249.5" y="2324.1" font-size="6" text-anchor="middle" class="plbl">Strip02  366 x 12</text>
-<polygon points="432.30,2292.05 66.80,2292.05 66.80,2304.05 432.30,2304.05 432.30,2292.05" class="part"/>
-<circle cx="340.9" cy="2307.5" r="2" class="tab"/>
-<circle cx="158.2" cy="2307.5" r="2" class="tab"/>
-<circle cx="158.2" cy="2288.6" r="2" class="tab"/>
-<circle cx="340.9" cy="2288.6" r="2" class="tab"/>
-<text x="249.5" y="2300.1" font-size="6" text-anchor="middle" class="plbl">Strip03  366 x 12</text>
-<polygon points="432.30,2268.05 66.80,2268.05 66.80,2280.05 432.30,2280.05 432.30,2268.05" class="part"/>
-<circle cx="340.9" cy="2283.5" r="2" class="tab"/>
-<circle cx="158.2" cy="2283.5" r="2" class="tab"/>
-<circle cx="158.2" cy="2264.6" r="2" class="tab"/>
-<circle cx="340.9" cy="2264.6" r="2" class="tab"/>
-<text x="249.5" y="2276.1" font-size="6" text-anchor="middle" class="plbl">Strip04  366 x 12</text>
-<text x="54.8" y="2378.1" font-size="5" text-anchor="start" class="lbl">One piece of board D, 114 mm (4.50 in) wide, NOT glued; blank 390 x 104 mm. Six such pieces, 16.5 in long, cut after D is planed to 7 mm: run the job once per piece.</text>
-<text x="40.0" y="2409.2" font-size="7" text-anchor="start" class="lbl">2. P5 Slat mat, method A (canvas under it) - blank 390 x 252 x 8 mm (15.33 x 9.92 x 0.315 in), job J7_SlatMat</text>
+<rect x="48.3" y="2258.1" width="402.5" height="104.0" class="blank"/>
+<circle cx="48.3" cy="2362.1" r="2.5" class="origin"/>
+<text x="51.3" y="2370.1" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
+<polygon points="438.80,2340.05 60.30,2340.05 60.30,2352.05 438.80,2352.05 438.80,2340.05" class="part"/>
+<circle cx="344.2" cy="2355.5" r="2" class="tab"/>
+<circle cx="154.9" cy="2355.5" r="2" class="tab"/>
+<circle cx="154.9" cy="2336.6" r="2" class="tab"/>
+<circle cx="344.2" cy="2336.6" r="2" class="tab"/>
+<text x="249.5" y="2348.1" font-size="6" text-anchor="middle" class="plbl">Strip01  378 x 12</text>
+<polygon points="438.80,2316.05 60.30,2316.05 60.30,2328.05 438.80,2328.05 438.80,2316.05" class="part"/>
+<circle cx="344.2" cy="2331.5" r="2" class="tab"/>
+<circle cx="154.9" cy="2331.5" r="2" class="tab"/>
+<circle cx="154.9" cy="2312.6" r="2" class="tab"/>
+<circle cx="344.2" cy="2312.6" r="2" class="tab"/>
+<text x="249.5" y="2324.1" font-size="6" text-anchor="middle" class="plbl">Strip02  378 x 12</text>
+<polygon points="438.80,2292.05 60.30,2292.05 60.30,2304.05 438.80,2304.05 438.80,2292.05" class="part"/>
+<circle cx="344.2" cy="2307.5" r="2" class="tab"/>
+<circle cx="154.9" cy="2307.5" r="2" class="tab"/>
+<circle cx="154.9" cy="2288.6" r="2" class="tab"/>
+<circle cx="344.2" cy="2288.6" r="2" class="tab"/>
+<text x="249.5" y="2300.1" font-size="6" text-anchor="middle" class="plbl">Strip03  378 x 12</text>
+<polygon points="438.80,2268.05 60.30,2268.05 60.30,2280.05 438.80,2280.05 438.80,2268.05" class="part"/>
+<circle cx="344.2" cy="2283.5" r="2" class="tab"/>
+<circle cx="154.9" cy="2283.5" r="2" class="tab"/>
+<circle cx="154.9" cy="2264.6" r="2" class="tab"/>
+<circle cx="344.2" cy="2264.6" r="2" class="tab"/>
+<text x="249.5" y="2276.1" font-size="6" text-anchor="middle" class="plbl">Strip04  378 x 12</text>
+<text x="48.3" y="2378.1" font-size="5" text-anchor="start" class="lbl">One piece of board D, 114 mm (4.50 in) wide, NOT glued; blank 402 x 104 mm. Six such pieces, 16.5 in long, cut after D is planed to 7 mm: run the job once per piece.</text>
+<text x="40.0" y="2409.2" font-size="7" text-anchor="start" class="lbl">2. P5 Slat mat, method A (canvas under it) - blank 402 x 252 x 8 mm (15.85 x 9.92 x 0.315 in), job J7_SlatMat</text>
 <rect x="40.0" y="2419.2" width="508.0" height="89.5" class="board"/>
 <text x="37.0" y="2466.0" font-size="5" text-anchor="end" class="lbl">D 3.65in</text>
 <text x="551.0" y="2466.0" font-size="4" text-anchor="start" class="small">P5-1</text>
@@ -268,30 +270,30 @@
 <text x="37.0" y="2641.9" font-size="5" text-anchor="end" class="lbl">D 3.65in</text>
 <text x="551.0" y="2641.9" font-size="4" text-anchor="start" class="small">P5-3</text>
 <line x1="43.0" y1="2639.9" x2="61.0" y2="2639.9" class="grain" marker-end="url(#ar)"/>
-<rect x="99.2" y="2425.9" width="389.5" height="252.0" class="blank"/>
-<circle cx="99.2" cy="2677.9" r="2.5" class="origin"/>
-<text x="102.2" y="2685.9" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
-<polygon points="476.75,2437.92 111.25,2437.92 111.25,2665.92 476.75,2665.92 476.75,2437.92" class="part"/>
-<text x="294.0" y="2553.9" font-size="6" text-anchor="middle" class="plbl">Mat  366 x 228</text>
-<line x1="106.2" y1="2653.9" x2="481.8" y2="2653.9" class="vg"/>
-<line x1="106.2" y1="2641.9" x2="481.8" y2="2641.9" class="vg"/>
-<line x1="106.2" y1="2629.9" x2="481.8" y2="2629.9" class="vg"/>
-<line x1="106.2" y1="2617.9" x2="481.8" y2="2617.9" class="vg"/>
-<line x1="106.2" y1="2605.9" x2="481.8" y2="2605.9" class="vg"/>
-<line x1="106.2" y1="2593.9" x2="481.8" y2="2593.9" class="vg"/>
-<line x1="106.2" y1="2581.9" x2="481.8" y2="2581.9" class="vg"/>
-<line x1="106.2" y1="2569.9" x2="481.8" y2="2569.9" class="vg"/>
-<line x1="106.2" y1="2557.9" x2="481.8" y2="2557.9" class="vg"/>
-<line x1="106.2" y1="2545.9" x2="481.8" y2="2545.9" class="vg"/>
-<line x1="106.2" y1="2533.9" x2="481.8" y2="2533.9" class="vg"/>
-<line x1="106.2" y1="2521.9" x2="481.8" y2="2521.9" class="vg"/>
-<line x1="106.2" y1="2509.9" x2="481.8" y2="2509.9" class="vg"/>
-<line x1="106.2" y1="2497.9" x2="481.8" y2="2497.9" class="vg"/>
-<line x1="106.2" y1="2485.9" x2="481.8" y2="2485.9" class="vg"/>
-<line x1="106.2" y1="2473.9" x2="481.8" y2="2473.9" class="vg"/>
-<line x1="106.2" y1="2461.9" x2="481.8" y2="2461.9" class="vg"/>
-<line x1="106.2" y1="2449.9" x2="481.8" y2="2449.9" class="vg"/>
-<text x="99.2" y="2693.9" font-size="5" text-anchor="start" class="lbl">Glued width 265 mm (10.45 in) from 3 strips; blank 390 x 252 mm. Cut pieces 20 in long.</text>
+<rect x="92.8" y="2425.9" width="402.5" height="252.0" class="blank"/>
+<circle cx="92.8" cy="2677.9" r="2.5" class="origin"/>
+<text x="95.8" y="2685.9" font-size="5" text-anchor="start" class="origin">X0 Y0</text>
+<polygon points="483.25,2437.92 104.75,2437.92 104.75,2665.92 483.25,2665.92 483.25,2437.92" class="part"/>
+<text x="294.0" y="2553.9" font-size="6" text-anchor="middle" class="plbl">Mat  378 x 228</text>
+<line x1="99.8" y1="2653.9" x2="488.2" y2="2653.9" class="vg"/>
+<line x1="99.8" y1="2641.9" x2="488.2" y2="2641.9" class="vg"/>
+<line x1="99.8" y1="2629.9" x2="488.2" y2="2629.9" class="vg"/>
+<line x1="99.8" y1="2617.9" x2="488.2" y2="2617.9" class="vg"/>
+<line x1="99.8" y1="2605.9" x2="488.2" y2="2605.9" class="vg"/>
+<line x1="99.8" y1="2593.9" x2="488.2" y2="2593.9" class="vg"/>
+<line x1="99.8" y1="2581.9" x2="488.2" y2="2581.9" class="vg"/>
+<line x1="99.8" y1="2569.9" x2="488.2" y2="2569.9" class="vg"/>
+<line x1="99.8" y1="2557.9" x2="488.2" y2="2557.9" class="vg"/>
+<line x1="99.8" y1="2545.9" x2="488.2" y2="2545.9" class="vg"/>
+<line x1="99.8" y1="2533.9" x2="488.2" y2="2533.9" class="vg"/>
+<line x1="99.8" y1="2521.9" x2="488.2" y2="2521.9" class="vg"/>
+<line x1="99.8" y1="2509.9" x2="488.2" y2="2509.9" class="vg"/>
+<line x1="99.8" y1="2497.9" x2="488.2" y2="2497.9" class="vg"/>
+<line x1="99.8" y1="2485.9" x2="488.2" y2="2485.9" class="vg"/>
+<line x1="99.8" y1="2473.9" x2="488.2" y2="2473.9" class="vg"/>
+<line x1="99.8" y1="2461.9" x2="488.2" y2="2461.9" class="vg"/>
+<line x1="99.8" y1="2449.9" x2="488.2" y2="2449.9" class="vg"/>
+<text x="92.8" y="2693.9" font-size="5" text-anchor="start" class="lbl">Glued width 265 mm (10.45 in) from 3 strips; blank 402 x 252 mm. Cut pieces 20 in long.</text>
 <line x1="40" y1="2724.6" x2="80" y2="2724.6" class="blank"/>
 <text x="86.0" y="2726.6" font-size="5" text-anchor="start" class="lbl">Panel / CNC blank outline (finished size)</text>
 <line x1="40" y1="2734.6" x2="80" y2="2734.6" class="board"/>
