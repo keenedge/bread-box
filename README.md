@@ -3,13 +3,21 @@
 A parametric bread box in ash, modelled in FreeCAD 1.1 and cut on an Onefinity Elite Foreman
 (48 x 48) with a Masso G3 controller.
 
-The box is 354 W x 207 D x 301 H mm (a 330 x 180 x 180 chamber). It has:
+The box is 455.6 W x 346.2 D x 326.4 H mm (branch `lid-under-top`, 2026-12-10, from the `small`
+design, which was 354 x 207 x 301). It has:
 
-- a tambour door of 20 plain ash slats (338 x 12 x 7 mm) on a canvas backing, running in 8.4 mm
-  grooves in the sides;
+- a tambour door of 22 plain ash slats (440 x 12 x 7 mm) on a canvas backing, running in 8.4 mm
+  grooves in the sides. The groove runs up the front, over the top radius and straight back under
+  the Top; there are no bends at the back. The open lid lies flat under the Top, with its handle
+  25 mm short of the Top's front edge (`HandleProud`). The depth is derived (`PathEndY`) so the
+  straight run holds the open lid;
 - a shelf;
-- a Top that laps the Back;
+- a Back flush at the rear, lapped by the Top;
 - a drawer with a slicing board.
+
+`BreadBox_param_v2_section_closed.png` / `_open.png` show the side section (written by
+`design_changes/render_section.py`). On this branch the other renders, the STEP export, the CAM, the
+NC files, the cut list and the panel layout are still from the `small` design and need rebuilding.
 
 ## Current spec
 
