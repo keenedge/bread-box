@@ -49,7 +49,8 @@ def retool(text, tool):
 def main(name):
     out = os.path.join(HERE, "param_v2", name)
     per_op, per_panel = os.path.join(out, "per_op"), os.path.join(out, "per_panel")
-    for d in (per_op, per_panel):
+    per_stage = os.path.join(out, "per_panel_by_bit")
+    for d in (per_op, per_panel, per_stage):
         if os.path.isdir(d):
             shutil.rmtree(d)
         os.makedirs(d)
@@ -67,6 +68,7 @@ def main(name):
         lines = ["(%s %s - ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish to 1 mm above"
                  " the bottom, upcut release pass)" % (PANEL[job], job)]
         tool = None
+        stages = []          # [(tool, [(new name, text), ...]), ...] consecutive ops on one bit
         for n, (f, t, mode) in enumerate(items, 1):
             base = re.sub(r"^.*?-\d+_T\d_", "", f)
             if mode == "stop":
@@ -79,6 +81,9 @@ def main(name):
                 text = clamp_z(text, STOP_IN)
             with open(os.path.join(per_op, new), "w", encoding="utf-8", newline="\r\n") as fh:
                 fh.write(text.replace("\r\n", "\n"))
+            if not stages or stages[-1][0] != t:
+                stages.append((t, []))
+            stages[-1][1].append((new, text))
             lines.append("(===== %s =====)" % new[:-3])
             for ln in text.splitlines():
                 s = ln.strip()
@@ -88,6 +93,8 @@ def main(name):
                         continue
                     if tool is not None:
                         lines.append("(BIT CHANGE: LOAD T%s %s, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)" % (m.group(1), BIT["T" + m.group(1)]))
+                        lines.append("MSG LOAD T%s %s ZERO Z" % (m.group(1), "UPCUT" if m.group(1) == "4" else
+                                                                         "DOWNCUT" if m.group(1) == "2" else "VBIT"))
                         lines.append("M0")
                     tool = "T" + m.group(1)
                 if s == "M30" and n < len(items):
@@ -96,8 +103,24 @@ def main(name):
             summary.append((job, new))
         with open(os.path.join(per_panel, "%s_%s.nc" % (PANEL[job], job)), "w", encoding="utf-8", newline="\r\n") as fh:
             fh.write("\n".join(lines) + "\n")
+        # one file per bit stage: no reliance on the controller pausing mid-file
+        for k, (t, ops) in enumerate(stages, 1):
+            body = ["(%s %s - STAGE %d OF %d: %s %s. Load %s, zero Z on the SPOILBOARD, run.)"
+                    % (PANEL[job], job, k, len(stages), t, BIT[t], BIT[t])]
+            for j, (new, text) in enumerate(ops):
+                body.append("(===== %s =====)" % new[:-3])
+                for ln in text.splitlines():
+                    if ln.strip() == "M30" and j < len(ops) - 1:
+                        continue
+                    body.append(ln)
+            fn = "%s_%d_of_%d_%s_%s.nc" % (PANEL[job], k, len(stages), t, BIT[t].split()[-1].replace("V-bit", "VBIT"))
+            with open(os.path.join(per_stage, fn), "w", encoding="utf-8", newline="\r\n") as fh:
+                fh.write("\n".join(body) + "\n")
     shutil.copy2(os.path.join(SRC, "check_report.txt"), per_op)
     with open(os.path.join(out, "RUN_ORDER.txt"), "w", encoding="utf-8") as fh:
+        fh.write("USE per_panel_by_bit\\ ON THE MASSO: one file per panel per bit, run in order 1, 2, 3 (, 4).\n"
+                 "  Before each file: load the bit its name says, zero Z on the SPOILBOARD, keep X/Y. The per_panel\\\n"
+                 "  files rely on the controller pausing at M0 (now with a MSG line) and can stop with no visible prompt.\n\n")
         fh.write("Bits: T2 = 1/4in DOWNCUT, T4 = 1/4in UPCUT (same 6.35 mm diameter), T3 = 30deg V-bit (slat mat only).\n"
                  "Re-zero Z on the spoilboard after every bit change (no tool-length offset in the files).\n"
                  "The toolpaths are the checked ones in cam\\param_v2\\per_op; only the bit and the order differ, except:\n"
