@@ -75,7 +75,8 @@ def main(name):
     out = os.path.join(HERE, "param_v2", name)
     per_op, per_panel = os.path.join(out, "per_op"), os.path.join(out, "per_panel")
     per_stage = os.path.join(out, "per_panel_by_bit")
-    for d in (per_op, per_panel, per_stage):
+    per_piece = os.path.join(out, "per_piece")
+    for d in (per_op, per_panel, per_stage, per_piece):
         if os.path.isdir(d):
             shutil.rmtree(d)
         os.makedirs(d)
@@ -93,6 +94,7 @@ def main(name):
         lines = ["(%s %s - ordered by bit: downcut pockets, upcut profile roughing, downcut profile finish to 1 mm above"
                  " the bottom, upcut release pass)" % (PANEL[job], job)]
         tool = None
+        pieces = {}          # part -> [(new name, text), ...] in run order
         stages = []          # [(tool, [(new name, text), ...]), ...] consecutive ops on one bit
         for n, (f, t, mode) in enumerate(items, 1):
             base = re.sub(r"^.*?-\d+_T\d_", "", f)
@@ -126,8 +128,33 @@ def main(name):
                     continue
                 lines.append(ln)
             summary.append((job, new))
+            part = re.match(r"(?:Pocket|Profile|VGroove)_([A-Za-z0-9]+)", base).group(1)
+            pieces.setdefault(part, []).append((new, text))
         with open(os.path.join(per_panel, "%s_%s.nc" % (PANEL[job], job)), "w", encoding="utf-8", newline="\r\n") as fh:
             fh.write("\n".join(spindle_once(lines)) + "\n")
+        # one file per part: every cut for that part, bit changes inside (MSG + M0 + T M6)
+        for k, (part, ops) in enumerate(pieces.items(), 1):
+            body = ["(%s %s - PART %s: all its cuts in run order. Start with the bit the first T line names, zero Z"
+                    " on the SPOILBOARD. At each prompt: load the bit named, re-zero Z on the spoilboard, cycle start.)"
+                    % (PANEL[job], job, part)]
+            cur = None
+            for j, (new, text) in enumerate(ops):
+                body.append("(===== %s =====)" % new[:-3])
+                for ln in text.splitlines():
+                    st = ln.strip()
+                    m = re.match(r"^T(\d+) M6$", st)
+                    if m and cur is not None and "T" + m.group(1) != cur:
+                        t = m.group(1)
+                        body.append("(BIT CHANGE: LOAD T%s %s, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)" % (t, BIT["T" + t]))
+                        body.append("MSG LOAD T%s %s ZERO Z" % (t, {"4": "UPCUT", "2": "DOWNCUT"}.get(t, "VBIT")))
+                        body.append("M0")
+                    if m:
+                        cur = "T" + m.group(1)
+                    if st == "M30" and j < len(ops) - 1:
+                        continue
+                    body.append(ln)
+            with open(os.path.join(per_piece, "%s_%d_%s.nc" % (PANEL[job], k, part)), "w", encoding="utf-8", newline="\r\n") as fh:
+                fh.write("\n".join(spindle_once(body)) + "\n")
         # one file per bit stage: no reliance on the controller pausing mid-file
         for k, (t, ops) in enumerate(stages, 1):
             body = ["(%s %s - STAGE %d OF %d: %s %s. Load %s, zero Z on the SPOILBOARD, run.)"
