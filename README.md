@@ -116,8 +116,8 @@ exec(open(r"D:\projects\breadbox\panels_layout.py").read())       # 8. panel lay
 3. Cut the parts free of their tabs and sand the tab stubs flush. Hand work: the slicing board's
    underside corner ease, the crumb tray, the pull and the handle.
 4. Slats:
-   - Method B: lay the 20 strips face down on a flat board, tight edge to edge and square, with
-     their ends lined up; glue the canvas (308 x 240 mm) on with its ends 15 mm in from each slat
+   - Method B: lay the 19 best strips face down on a flat board, tight edge to edge and square, with
+     their ends lined up; glue the canvas (349 x 228 mm) on with its ends 15 mm in from each slat
      end, so only wood runs in the grooves. Flex the door once the glue is dry.
    - Method A: after the job, cut the canvas back 15 mm from each slat end and flex the mat
      joint by joint: the 0.2 mm of wood left over the canvas at each V breaks cleanly.
