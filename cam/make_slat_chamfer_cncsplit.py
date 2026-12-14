@@ -6,8 +6,11 @@
 # each slat 12.0 wide with a 2.4 x 45 deg chamfer on both top edges (7.2 mm flat), full length.
 # Z0 = TOP OF THE SPOILBOARD, like every other file: the V bottom is Z 3.0 for a 7.0 mm blank
 # (a blank 0.2 mm thick makes each chamfer 0.2 mm bigger). X0 Y0 = lower-left corner of the blank.
-#   python cam\make_slat_chamfer.py   -> per_piece\P4_SlatBlank_90V_Chamfer.nc + slat_chamfer_layout.svg
+#   python cam\make_slat_chamfer_cncsplit.py -> per_piece\P4_SlatBlank_90V_Chamfer_CNCSplit.nc (both bits, M0 between),
+#   its one-file-per-bit copies _1_of_2_T6_VBIT.nc + _2_of_2_T5_COMPRESSION.nc, and slat_chamfer_cncsplit_layout.svg
 import os
+
+from slat_by_bit import write_by_bit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "param_v2", "optimized_compression", "per_piece")
@@ -46,26 +49,31 @@ g = ["(P4 SLAT BLANK OPTION 2 - 90deg V CHAMFERS + CNC SPLIT, %d slats per blank
      "(the slats stay joined by 10 mm at each end; cut them free when trimming to 379 mm. 12.0 mm slats, 2.4 mm chamfers.)",
      "G17 G54 G40 G80 G90 G94 G20", "G0 Z%s" % f(SAFE), "M5", "T6 M6", "M3 S18000",
      "MSG T6 90V ZERO Z ON SPOILBOARD"]
-fwd = True
+vbody = []
 for y in ys:
     a, b = (END, L - END)
-    g += ["G0 X%s Y%s" % (f(a), f(y)), "G0 Z%s" % f(T + 2)]
+    vbody += ["G0 X%s Y%s" % (f(a), f(y)), "G0 Z%s" % f(T + 2)]
     for d in PASSES:
-        g += ["G1 Z%s F%.1f" % (f(T - d), PLUNGE), "G1 X%s F%.1f" % (f(b), FEED)]
+        vbody += ["G1 Z%s F%.1f" % (f(T - d), PLUNGE), "G1 X%s F%.1f" % (f(b), FEED)]
         a, b = b, a
-    g += ["G0 Z%s" % f(SAFE)]
-g += ["(BIT CHANGE: LOAD T5 1/4in COMPRESSION, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)",
-      "MSG LOAD T5 COMPRESSION ZERO Z", "M5", "M0", "T5 M6", "M3 S18000"]
+    vbody += ["G0 Z%s" % f(SAFE)]
+cbody = []
 for y in ys:
     a, b = (CUT_END, L - CUT_END)
-    g += ["G0 X%s Y%s" % (f(a), f(y)), "G0 Z%s" % f(T + 2)]
+    cbody += ["G0 X%s Y%s" % (f(a), f(y)), "G0 Z%s" % f(T + 2)]
     for z in CUT_Z:
-        g += ["G1 Z%s F%.1f" % (f(z), MPLUNGE), "G1 X%s F%.1f" % (f(b), MFEED)]
+        cbody += ["G1 Z%s F%.1f" % (f(z), MPLUNGE), "G1 X%s F%.1f" % (f(b), MFEED)]
         a, b = b, a
-    g += ["G0 Z%s" % f(SAFE)]
+    cbody += ["G0 Z%s" % f(SAFE)]
+g += vbody
+g += ["(BIT CHANGE: LOAD T5 1/4in COMPRESSION, RE-ZERO Z ON THE SPOILBOARD, THEN CYCLE START)",
+      "MSG LOAD T5 COMPRESSION ZERO Z", "M5", "M0", "T5 M6", "M3 S18000"]
+g += cbody
 g += ["G0 Z%s" % f(SAFE), "M5", "G17 G54 G90 G80 G40", "M30"]
 with open(os.path.join(OUT, "P4_SlatBlank_90V_Chamfer_CNCSplit.nc"), "w", newline="\r\n") as fh:
     fh.write("\n".join(g) + "\n")
+# the same job as one file per bit: _1_of_2_T6_VBIT.nc then _2_of_2_T5_COMPRESSION.nc
+print(write_by_bit(OUT, "P4_SlatBlank_90V_Chamfer_CNCSplit", [g[1].replace(" Load T6 90deg V-bit.", "")] + g[2:5], [("T6", vbody), ("T5", cbody)], f(SAFE)))
 
 # layout svg, 2 px per mm
 s = 2

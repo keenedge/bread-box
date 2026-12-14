@@ -6,8 +6,11 @@
 #   P4_Slat10_Tenon_90V_CNCSplit.nc  T5 tenons, T6 V chamfers 5.6 deep on 18.35 pitch (7 slats), T5 cuts the
 #                                    slats apart, 10 mm short of the blank ends
 # Slat 378.5 long, centred: tenons 5.5 long (4 in the groove + 1.5 shoulder gap), body 367.5.
+# Each job is also written as one file per bit: <name>_1_of_N_T5_COMPRESSION.nc, _2_of_N_T6_VBIT.nc, ...
 # Z0 = TOP OF THE SPOILBOARD. X0 Y0 = lower-left corner of the blank. T5 = 1/4in compression, T6 = 90deg V.
 import os
+
+from slat_by_bit import write_by_bit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "param_v2", "optimized_compression", "per_piece")
@@ -97,21 +100,28 @@ def build(split):
             "; T5 then cuts through on each, X 10 to 420" if split else "; rip down each V with a 3.2 mm kerf"),
          "G17 G54 G40 G80 G90 G94 G20", "G0 Z%s" % f(SAFE), "M5", "T5 M6", "M3 S18000",
          "MSG T5 COMPRESSION ZERO Z"]
-    g += tenon_pockets()
+    comments = g[1:4]
+    stages = [("T5", tenon_pockets()), ("T6", vlines(ys, depth))]
+    g += stages[0][1]
     g += change("T6", "90deg V-bit", "LOAD T6 90V ZERO Z")
-    g += vlines(ys, depth)
+    g += stages[1][1]
     if split:
         g += change("T5", "1/4in COMPRESSION", "LOAD T5 COMPRESSION ZERO Z")
+        cut = []
         for y in ys:
             a, b = 10.0, L - 10.0
-            g += ["G0 X%s Y%s" % (f(a), f(y)), "G0 Z%s" % f(T + 2)]
+            cut += ["G0 X%s Y%s" % (f(a), f(y)), "G0 Z%s" % f(T + 2)]
             for z in (7.5, 5.0, 2.5, -0.2):
-                g += ["G1 Z%s F%.1f" % (f(z), MPLUNGE), "G1 X%s F%.1f" % (f(b), MFEED)]
+                cut += ["G1 Z%s F%.1f" % (f(z), MPLUNGE), "G1 X%s F%.1f" % (f(b), MFEED)]
                 a, b = b, a
-            g.append("G0 Z%s" % f(SAFE))
+            cut.append("G0 Z%s" % f(SAFE))
+        g += cut
+        stages.append(("T5", cut))
     g += ["G0 Z%s" % f(SAFE), "M5", "G17 G54 G90 G80 G40", "M30"]
     with open(os.path.join(OUT, name + ".nc"), "w", newline="\r\n") as fh:
         fh.write("\n".join(g) + "\n")
+    # the same job as one file per bit (T5 tenons, T6 V chamfers, [T5 split]), run in number order
+    print(write_by_bit(OUT, name, comments, stages, f(SAFE)))
     # layout
     s = 2
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" font-family="Arial" font-size="11">'
