@@ -19,7 +19,7 @@ import FreeCAD as App
 from Path.Post.Processor import PostProcessorFactory
 from Path.Post.Utils import FilenameGenerator
 
-ROOT = r"D:\projects\breadbox"
+ROOT = os.environ.get("BREADBOX_ROOT", r"D:\projects\breadbox")
 OUT_DIR = os.path.join(ROOT, "cam", "param_v2", "per_op")
 _CAM = ("BreadBox_CAM_12mm", os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd"))
 JOBS = [_CAM + (label,) for label in ("J12_BoxSides", "J12_BoxBackTop", "J12_Shelf", "J12_Drawer",

@@ -24,10 +24,10 @@ import FreeCAD as App
 import Part
 from FreeCAD import Vector as V
 import sys
-sys.path.insert(0, r"D:\projects\breadbox\cam")
+sys.path.insert(0, os.path.join(os.environ.get("BREADBOX_ROOT", r"D:\projects\breadbox"), "cam"))
 import tab_spacing as TabSpacing
 
-ROOT = r"D:\projects\breadbox"
+ROOT = os.environ.get("BREADBOX_ROOT", r"D:\projects\breadbox")
 DIR = os.path.join(ROOT, "cam", "param_v2", "per_op")
 IN = 25.4
 R = 6.35 / 2

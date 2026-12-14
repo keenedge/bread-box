@@ -10,7 +10,7 @@ import os
 import FreeCAD as App
 import MeshPart
 
-ROOT = r"D:\projects\breadbox"
+ROOT = os.environ.get("BREADBOX_ROOT", r"D:\projects\breadbox")
 CAM_FILE = os.path.join(ROOT, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd")
 OUT = os.path.join(ROOT, "cam", "param_v2", "sim", "ref")
 JOBS = ["J12_BoxSides", "J12_BoxBackTop", "J12_Shelf", "J12_Drawer", "J12_SlicingBoard", "J6_DrawerBottom",

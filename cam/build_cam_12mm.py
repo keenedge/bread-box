@@ -44,7 +44,7 @@ import Path.Op.PocketShape as PS
 import Path.Op.Profile as PR
 from FreeCAD import Placement, Rotation, Vector as V
 
-ROOT = r"D:\projects\breadbox"
+ROOT = os.environ.get("BREADBOX_ROOT", r"D:\projects\breadbox")
 CAM_DIR = os.path.join(ROOT, "cam")
 OUT_DIR = os.path.join(CAM_DIR, "param_v2", "per_op")
 MODEL = "BreadBox_param_v2"
