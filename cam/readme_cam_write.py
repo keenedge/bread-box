@@ -1,9 +1,9 @@
 # Writes README_CAM.txt from README_CAM.tmpl, the run order (readme_cam_runorder.py) and check_report.txt.
 #   python readme_cam_write.py
 import os, re, sys
-sys.path.insert(0, r"D:\projects\breadbox\cam")
+sys.path.insert(0, os.path.join(os.environ.get("BREADBOX_ROOT", r"D:\projects\breadbox"), "cam"))
 import readme_cam_runorder as R
-d = r"D:\projects\breadbox\cam"
+d = os.path.join(os.environ.get("BREADBOX_ROOT", r"D:\projects\breadbox"), "cam")
 t = open(os.path.join(d, "README_CAM.tmpl"), encoding="utf-8").read()
 text, mins = R.block()
 n = len([f for f in os.listdir(os.path.join(d, "param_v2", "per_op")) if f.endswith(".nc")])

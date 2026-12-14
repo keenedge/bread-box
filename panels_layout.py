@@ -13,7 +13,7 @@
 import json
 import os
 
-HERE = r"D:\projects\breadbox"
+HERE = os.environ.get("BREADBOX_ROOT", r"D:\projects\breadbox")
 JSON = os.path.join(HERE, "panels_layout.json")
 SVG = os.path.join(HERE, "panels_layout.svg")
 CAM_FILE = os.path.join(HERE, "cam", "param_v2", "BreadBox_CAM_12mm.FCStd")

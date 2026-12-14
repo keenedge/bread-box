@@ -7,8 +7,13 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import PathPatch
 from matplotlib.path import Path
 
-OUT = r"D:\projects\breadbox\BreadBox_param_v2_section_%s.png"
-doc = App.openDocument(r"D:\projects\breadbox\BreadBox_param_v2.FCStd")
+import os
+for ROOT in (r"C:\projects\bread-box", r"D:\projects\breadbox", r"D:\projects\bread-box",
+             os.environ.get("BREADBOX_ROOT", "")):
+    if ROOT and os.path.exists(os.path.join(ROOT, "BreadBox_param_v2.FCStd")):
+        break
+OUT = os.path.join(ROOT, "BreadBox_param_v2_section_%s.png")
+doc = App.openDocument(os.path.join(ROOT, "BreadBox_param_v2.FCStd"))
 dims = doc.getObjectsByLabel("Dims")[0]
 COL = {"SideLeft": "#e8d9b8", "Back": "#b08850", "Top": "#b08850", "Shelf": "#b08850", "Slats": "#5a3a22",
        "DrawerFront": "#c9a36a", "DrawerSideL": "#d8bb85", "DrawerBack": "#c9a36a", "DrawerBottom": "#c9a36a",
