@@ -29,35 +29,35 @@ Depths are Z from the spoilboard (Z0); the stock top is Z 12.0 (6.35 for J6, 7.0
 |---|---|---|---|---|---|---|---|
 | 01 | T2_Pocket_SideLeft_TambourGroove | 8.4 wide x 5.0 deep (curved groove, cleared as a pocket) | 12 / 7 | 9.5 / 7 | 2 | ramp 5 deg | leaves 0.30 mm |
 | 02 | T2_Pocket_SideLeft_TambourGroove_Finish | 8.4 wide x 5.0 deep (curved groove, cleared as a pocket) | 12 / 7 | 7 | 1 | 1 plunge in the cleared cut |  |
-| 03 | T2_Pocket_SideLeft_TopRabbet | 6.6 x 6.0 deep, open at the top edge and back | 12 / 6 | 9 / 6 | 2 | ramp 5 deg | leaves 0.30 mm |
-| 04 | T2_Pocket_SideLeft_TopRabbet_Finish | 6.6 x 6.0 deep, open at the top edge and back | 12 / 6 | 6 | 1 | 1 plunge in the cleared cut |  |
-| 05 | T2_Pocket_SideLeft_ShelfDado | 12.0 wide x 6.0 deep | 12 / 6 | 9 / 6 | 2 | ramp 5 deg | leaves 0.30 mm |
-| 06 | T2_Pocket_SideLeft_ShelfDado_Finish | 12.0 wide x 6.0 deep | 12 / 6 | 6 | 1 | 1 plunge in the cleared cut |  |
-| 07 | T2_Pocket_SideRight_TambourGroove | 8.4 wide x 5.0 deep (curved groove, cleared as a pocket) | 12 / 7 | 9.5 / 7 | 2 | ramp 5 deg | leaves 0.30 mm |
-| 08 | T2_Pocket_SideRight_TambourGroove_Finish | 8.4 wide x 5.0 deep (curved groove, cleared as a pocket) | 12 / 7 | 7 | 1 | 1 plunge in the cleared cut |  |
-| 09 | T2_Pocket_SideRight_ShelfDado | 12.0 wide x 6.0 deep | 12 / 6 | 9 / 6 | 2 | ramp 5 deg | leaves 0.30 mm |
-| 10 | T2_Pocket_SideRight_ShelfDado_Finish | 12.0 wide x 6.0 deep | 12 / 6 | 6 | 1 | 1 plunge in the cleared cut |  |
-| 11 | T2_Pocket_SideRight_TopRabbet | 6.6 x 6.0 deep, open at the top edge and back | 12 / 6 | 9 / 6 | 2 | ramp 5 deg | leaves 0.30 mm |
-| 12 | T2_Pocket_SideRight_TopRabbet_Finish | 6.6 x 6.0 deep, open at the top edge and back | 12 / 6 | 6 | 1 | 1 plunge in the cleared cut |  |
-| 13 | T2_Profile_SideLeft_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
-| 14 | T2_Profile_SideLeft_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
-| 15 | T2_Profile_SideRight_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
-| 16 | T2_Profile_SideRight_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
+| 03 | T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet |  | 12 / 6 | 9 / 6 | 2 | ramp 5 deg | leaves 0.30 mm |
+| 04 | T2_Pocket_SideLeft_ShelfDadoAndBackRabbetAndTopRabbet_Finish |  | 12 / 6 | 6 | 1 | 1 plunge in the cleared cut |  |
+| 05 | T2_Pocket_SideRight_TambourGroove | 8.4 wide x 5.0 deep (curved groove, cleared as a pocket) | 12 / 7 | 9.5 / 7 | 2 | ramp 5 deg | leaves 0.30 mm |
+| 06 | T2_Pocket_SideRight_TambourGroove_Finish | 8.4 wide x 5.0 deep (curved groove, cleared as a pocket) | 12 / 7 | 7 | 1 | 1 plunge in the cleared cut |  |
+| 07 | T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet |  | 12 / 6 | 9 / 6 | 2 | ramp 5 deg | leaves 0.30 mm |
+| 08 | T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish |  | 12 / 6 | 6 | 1 | 1 plunge in the cleared cut |  |
+| 09 | T2_Profile_SideLeft_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
+| 10 | T2_Profile_SideLeft_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
+| 11 | T2_Profile_SideRight_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
+| 12 | T2_Profile_SideRight_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
 
 ## J12_BoxBackTop
 
 | # | Operation | Cut | Start / final Z | Passes (Z) | n | Entry | Notes |
 |---|---|---|---|---|---|---|---|
-| 01 | T2_Pocket_Back_ShelfDado | 12.0 wide x 6.0 deep | 12 / 6 | 9 / 6 | 2 | ramp 5 deg | leaves 0.30 mm |
-| 02 | T2_Pocket_Back_ShelfDado_Finish | 12.0 wide x 6.0 deep | 12 / 6 | 6 | 1 | 1 plunge in the cleared cut |  |
-| 03 | T2_Pocket_Top_LipRabbet | 6.0 (ends) / 12.0 (back) wide x 5.4 deep, open at the edges | 12 / 6.6 | 9.3 / 6.6 | 2 | ramp 5 deg | leaves 0.30 mm |
-| 04 | T2_Pocket_Top_LipRabbet_Finish | 6.0 (ends) / 12.0 (back) wide x 5.4 deep, open at the edges | 12 / 6.6 | 6.6 | 1 | 1 plunge in the cleared cut |  |
-| 05 | T2_Pocket_Top_LipEase | 6.0 x 6.5 corner relief, 9.1 deep (3.7 below the rabbet) | 12 / 2.925 | 9.73 / 7.46 / 5.19 / 2.93 | 4 | ramp 5 deg | leaves 0.20 mm |
-| 06 | T2_Pocket_Top_LipEase_Finish | 6.0 x 6.5 corner relief, 9.1 deep (3.7 below the rabbet) | 12 / 2.925 | 2.93 | 1 | 2 plunge in the cleared cut |  |
-| 07 | T2_Profile_Back_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
-| 08 | T2_Profile_Back_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
-| 09 | T2_Profile_Top_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
-| 10 | T2_Profile_Top_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
+| 01 | T2_Pocket_Back_EndRabbetAndShelfDado |  | 12 / 6.6 | 9.3 / 6.6 | 2 | ramp 5 deg | leaves 0.30 mm |
+| 02 | T2_Pocket_Back_EndRabbetAndShelfDado_Finish |  | 12 / 6.6 | 6.6 | 1 | 2 plunge in the cleared cut |  |
+| 03 | T2_Pocket_Back_EndRabbet |  | 12 / 6.6 | 9.3 / 6.6 | 2 | ramp 5 deg | leaves 0.30 mm |
+| 04 | T2_Pocket_Back_EndRabbet_Finish |  | 12 / 6.6 | 6.6 | 1 | 2 plunge in the cleared cut |  |
+| 05 | T2_Pocket_Back_ShelfDado | 12.0 wide x 6.0 deep | 12 / 6 | 9 / 6 | 2 | ramp 5 deg | leaves 0.30 mm |
+| 06 | T2_Pocket_Back_ShelfDado_Finish | 12.0 wide x 6.0 deep | 12 / 6 | 6 | 1 | 1 plunge in the cleared cut |  |
+| 07 | T2_Pocket_Top_LipRabbet | 6.0 (ends) / 12.0 (back) wide x 5.4 deep, open at the edges | 12 / 6.6 | 9.3 / 6.6 | 2 | ramp 5 deg | leaves 0.30 mm |
+| 08 | T2_Pocket_Top_LipRabbet_Finish | 6.0 (ends) / 12.0 (back) wide x 5.4 deep, open at the edges | 12 / 6.6 | 6.6 | 1 | 1 plunge in the cleared cut |  |
+| 09 | T2_Pocket_Top_LipEase | 6.0 x 6.5 corner relief, 9.1 deep (3.7 below the rabbet) | 12 / 2.925 | 9.73 / 7.46 / 5.19 / 2.93 | 4 | ramp 5 deg | leaves 0.20 mm |
+| 10 | T2_Pocket_Top_LipEase_Finish | 6.0 x 6.5 corner relief, 9.1 deep (3.7 below the rabbet) | 12 / 2.925 | 2.93 | 1 | 2 plunge in the cleared cut |  |
+| 11 | T2_Profile_Back_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
+| 12 | T2_Profile_Back_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
+| 13 | T2_Profile_Top_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
+| 14 | T2_Profile_Top_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
 
 ## J12_Shelf
 
@@ -72,8 +72,8 @@ Depths are Z from the spoilboard (Z0); the stock top is Z 12.0 (6.35 for J6, 7.0
 |---|---|---|---|---|---|---|---|
 | 01 | T2_Pocket_DrawerFront_BoardRabbet | 12.0 wide x 3.0 deep | 12 / 9 | 9 | 1 | ramp 5 deg | leaves 0.30 mm |
 | 02 | T2_Pocket_DrawerFront_BoardRabbet_Finish | 12.0 wide x 3.0 deep | 12 / 9 | 9 | 1 | 1 plunge in the cleared cut |  |
-| 03 | T2_Pocket_DrawerFront_SideDadosAndBottomGroove | dados 12.0 x 6.0 deep; groove 6.6 x 6.0 deep | 12 / 6 | 10 / 8 / 6 | 3 | ramp 5 deg | leaves 0.10 mm |
-| 04 | T2_Pocket_DrawerFront_SideDadosAndBottomGroove_Finish | dados 12.0 x 6.0 deep; groove 6.6 x 6.0 deep | 12 / 6 | 6 | 1 | 1 plunge in the cleared cut |  |
+| 03 | T2_Pocket_DrawerFront_BottomGrooveAndSideDados |  | 12 / 6 | 10 / 8 / 6 | 3 | ramp 5 deg | leaves 0.10 mm |
+| 04 | T2_Pocket_DrawerFront_BottomGrooveAndSideDados_Finish |  | 12 / 6 | 6 | 1 | 1 plunge in the cleared cut |  |
 | 05 | T2_Pocket_DrawerBack_BoardRabbet | 12.0 wide x 3.0 deep | 12 / 9 | 9 | 1 | ramp 5 deg | leaves 0.30 mm |
 | 06 | T2_Pocket_DrawerBack_BoardRabbet_Finish | 12.0 wide x 3.0 deep | 12 / 9 | 9 | 1 | 1 plunge in the cleared cut |  |
 | 07 | T2_Pocket_DrawerBack_BottomGroove | 6.6 wide x 6.0 deep | 12 / 6 | 10 / 8 / 6 | 3 | ramp 5 deg | leaves 0.10 mm |
@@ -100,7 +100,7 @@ Depths are Z from the spoilboard (Z0); the stock top is Z 12.0 (6.35 for J6, 7.0
 | # | Operation | Cut | Start / final Z | Passes (Z) | n | Entry | Notes |
 |---|---|---|---|---|---|---|---|
 | 01 | T2_Pocket_SlicingBoard_Slots | 14 slots 6.6 x 125, through (12.2) | 12 / -0.2 | 9.56 / 7.12 / 4.68 / 2.24 / -0.2 | 5 | ramp 5 deg | leaves 0.10 mm |
-| 02 | T2_Pocket_SlicingBoard_Slots_Finish | 14 slots 6.6 x 125, through (12.2) | 12 / -0.2 | -0.2 | 1 | 14 plunge in the cleared cut |  |
+| 02 | T2_Pocket_SlicingBoard_Slots_Finish | 14 slots 6.6 x 125, through (12.2) | 12 / -0.2 | -0.2 | 1 | 16 plunge in the cleared cut |  |
 | 03 | T2_Profile_SlicingBoard_outline | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | 7.93 / 3.87 / -0.2 | 3 | ramp 5 deg | leaves 0.30 mm; 8 tabs 12x6, top Z 5.8 |
 | 04 | T2_Profile_SlicingBoard_outline_Finish | outside profile, through (12.2, 7.2 or 6.55) | 12 / -0.2 | -0.2 | 1 | 1 plunge in the cleared cut | 8 tabs 12x6, top Z 5.8 |
 
@@ -128,23 +128,23 @@ Depths are Z from the spoilboard (Z0); the stock top is Z 12.0 (6.35 for J6, 7.0
 
 | # | Operation | Cut | Start / final Z | Passes (Z) | n | Entry | Notes |
 |---|---|---|---|---|---|---|---|
-| 01 | T3_VGroove_Mat_joints | 19 V-grooves (30 deg), 6.8 deep, stop 0.2 above the canvas | 8 / 1.2 | 6.3 / 4.6 / 2.9 / 1.2 | 4 | 76 straight plunges in the waste past the mat ends |  |
+| 01 | T3_VGroove_Mat_joints | 19 V-grooves (30 deg), 6.8 deep, stop 0.2 above the canvas | 8 / 1.2 | 6.3 / 4.6 / 2.9 / 1.2 | 4 | 72 straight plunges in the waste past the mat ends |  |
 | 02 | T2_Profile_Mat_trim | outside profile of the mat, wood only (to 0.2 above the canvas) | 8 / 1.2 | 4.6 / 1.2 | 2 | ramp 5 deg | leaves 0.30 mm |
 | 03 | T2_Profile_Mat_trim_Finish | outside profile of the mat, wood only (to 0.2 above the canvas) | 8 / 1.2 | 1.2 | 1 | 1 plunge in the cleared cut |  |
 
 ## Run times (check_nc estimate at full feed)
 
-- J12_BoxSides: about 10 min
-- J12_BoxBackTop: about 10 min
+- J12_BoxSides: about 11 min
+- J12_BoxBackTop: about 16 min
 - J12_Shelf: about 2 min
-- J12_Drawer: about 17 min
-- J12_SlicingBoard: about 11 min
+- J12_Drawer: about 18 min
+- J12_SlicingBoard: about 15 min
 - J6_DrawerBottom: about 1 min
 - J7_SlatStrips: about 4 min per blank
-- J7_SlatMat: about 19 min
-- Box and drawer jobs (J12, J6): about 51 min
-- Slats, method B: J7_SlatStrips x 6 blanks = about 24 min; method A: J7_SlatMat about 19 min
-- Whole box: about 75 min with method B, 70 min with method A
+- J7_SlatMat: about 20 min
+- Box and drawer jobs (J12, J6): about 63 min
+- Slats, method B: J7_SlatStrips x 6 blanks = about 24 min; method A: J7_SlatMat about 20 min
+- Whole box: about 87 min with method B, 83 min with method A
 
 ## Pass counts by type
 

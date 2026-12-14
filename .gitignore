@@ -18,3 +18,6 @@ __pycache__/
 .~lock.*
 Thumbs.db
 desktop.ini
+cam/param_v2/*_nc.zip
+/glued_panels_394_nc/
+/glued_panels_394_nc.zip

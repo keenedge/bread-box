@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="978" height="866" viewBox="0 0 978 866" font-family="Arial" font-size="12">
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="20" font-size="14" font-weight="bold">P4 slat blank 60 deg: simulated cross-section at X = 215 mm (430 x 146 x 7 blank, Z0 = spoilboard)</text>
+<text x="30" y="50">Cut 1: T7 60 deg V-bit (file 1 of 2)</text>
+<g clip-path="none">
+<rect x="30" y="58" width="876" height="42" fill="none" stroke="#bbb" stroke-dasharray="3,3"/>
+<polygon points="30.00,100.00 30.00,58.00 48.90,58.00 49.50,58.52 63.30,82.42 63.90,82.43 77.70,58.53 78.30,58.00 87.30,58.00 101.70,82.94 102.30,81.91 116.10,58.01 116.70,58.00 158.70,58.00 159.30,58.01 173.10,81.91 173.70,82.94 188.10,58.00 197.10,58.00 197.70,58.53 211.50,82.43 212.10,82.42 225.90,58.52 226.50,58.00 269.10,58.00 269.70,58.51 283.50,82.41 284.10,82.44 297.90,58.54 298.50,58.00 307.50,58.00 308.10,59.03 321.90,82.93 322.50,81.92 336.30,58.02 336.90,58.00 378.90,58.00 379.50,58.00 393.90,82.95 408.30,58.01 408.90,58.00 417.30,58.00 417.90,58.52 431.70,82.43 432.30,82.43 446.10,58.53 446.70,58.00 489.30,58.00 489.90,58.53 503.70,82.44 504.30,82.42 518.10,58.51 518.70,58.00 527.10,58.00 527.70,58.01 541.50,81.92 542.10,82.94 555.90,59.03 556.50,58.00 599.70,58.00 614.10,82.94 614.70,81.91 628.50,58.01 629.10,58.00 637.50,58.00 638.10,58.52 651.90,82.42 652.50,82.43 666.30,58.53 666.90,58.00 709.50,58.00 710.10,58.53 723.90,82.43 724.50,82.42 738.30,58.52 738.90,58.00 747.30,58.00 747.90,58.01 761.70,81.91 762.30,82.94 776.70,58.00 819.90,58.00 834.30,82.94 834.90,81.92 848.70,58.02 849.30,58.00 857.70,58.00 858.30,58.51 872.10,82.42 872.70,82.44 886.50,58.54 887.10,58.00 906.00,58.00 906.00,100.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<line x1="30" y1="100" x2="906" y2="100" stroke="#4a6fa5" stroke-width="2"/>
+<line x1="30" y1="100" x2="30" y2="105" stroke="#333"/>
+<text x="30" y="117" text-anchor="middle" font-size="10">0</text>
+<line x1="90" y1="100" x2="90" y2="105" stroke="#333"/>
+<text x="90" y="117" text-anchor="middle" font-size="10">10</text>
+<line x1="150" y1="100" x2="150" y2="105" stroke="#333"/>
+<text x="150" y="117" text-anchor="middle" font-size="10">20</text>
+<line x1="210" y1="100" x2="210" y2="105" stroke="#333"/>
+<text x="210" y="117" text-anchor="middle" font-size="10">30</text>
+<line x1="270" y1="100" x2="270" y2="105" stroke="#333"/>
+<text x="270" y="117" text-anchor="middle" font-size="10">40</text>
+<line x1="330" y1="100" x2="330" y2="105" stroke="#333"/>
+<text x="330" y="117" text-anchor="middle" font-size="10">50</text>
+<line x1="390" y1="100" x2="390" y2="105" stroke="#333"/>
+<text x="390" y="117" text-anchor="middle" font-size="10">60</text>
+<line x1="450" y1="100" x2="450" y2="105" stroke="#333"/>
+<text x="450" y="117" text-anchor="middle" font-size="10">70</text>
+<line x1="510" y1="100" x2="510" y2="105" stroke="#333"/>
+<text x="510" y="117" text-anchor="middle" font-size="10">80</text>
+<line x1="570" y1="100" x2="570" y2="105" stroke="#333"/>
+<text x="570" y="117" text-anchor="middle" font-size="10">90</text>
+<line x1="630" y1="100" x2="630" y2="105" stroke="#333"/>
+<text x="630" y="117" text-anchor="middle" font-size="10">100</text>
+<line x1="690" y1="100" x2="690" y2="105" stroke="#333"/>
+<text x="690" y="117" text-anchor="middle" font-size="10">110</text>
+<line x1="750" y1="100" x2="750" y2="105" stroke="#333"/>
+<text x="750" y="117" text-anchor="middle" font-size="10">120</text>
+<line x1="810" y1="100" x2="810" y2="105" stroke="#333"/>
+<text x="810" y="117" text-anchor="middle" font-size="10">130</text>
+<line x1="870" y1="100" x2="870" y2="105" stroke="#333"/>
+<text x="870" y="117" text-anchor="middle" font-size="10">140</text>
+</g>
+<text x="30" y="148">Cut 1: T7 60 deg V-bit (file 1 of 2) (zoom Y 0 to 30.6)</text>
+<g clip-path="none">
+<rect x="30" y="156" width="918" height="210" fill="none" stroke="#bbb" stroke-dasharray="3,3"/>
+<polygon points="30.00,366.00 30.00,156.00 124.50,156.00 127.50,158.59 196.50,278.10 199.50,278.17 268.50,158.66 271.50,156.00 316.50,156.00 388.50,280.70 391.50,275.57 460.50,156.06 463.50,156.00 673.50,156.00 676.50,156.04 745.50,275.55 748.50,280.71 820.50,156.01 865.50,156.00 868.50,158.64 937.50,278.15 940.50,278.12 946.50,267.72 948.00,267.72 948.00,366.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<line x1="30" y1="366" x2="948" y2="366" stroke="#4a6fa5" stroke-width="2"/>
+<line x1="30" y1="366" x2="30" y2="371" stroke="#333"/>
+<text x="30" y="383" text-anchor="middle" font-size="10">0</text>
+<line x1="90" y1="366" x2="90" y2="371" stroke="#333"/>
+<text x="90" y="383" text-anchor="middle" font-size="10">2</text>
+<line x1="150" y1="366" x2="150" y2="371" stroke="#333"/>
+<text x="150" y="383" text-anchor="middle" font-size="10">4</text>
+<line x1="210" y1="366" x2="210" y2="371" stroke="#333"/>
+<text x="210" y="383" text-anchor="middle" font-size="10">6</text>
+<line x1="270" y1="366" x2="270" y2="371" stroke="#333"/>
+<text x="270" y="383" text-anchor="middle" font-size="10">8</text>
+<line x1="330" y1="366" x2="330" y2="371" stroke="#333"/>
+<text x="330" y="383" text-anchor="middle" font-size="10">10</text>
+<line x1="390" y1="366" x2="390" y2="371" stroke="#333"/>
+<text x="390" y="383" text-anchor="middle" font-size="10">12</text>
+<line x1="450" y1="366" x2="450" y2="371" stroke="#333"/>
+<text x="450" y="383" text-anchor="middle" font-size="10">14</text>
+<line x1="510" y1="366" x2="510" y2="371" stroke="#333"/>
+<text x="510" y="383" text-anchor="middle" font-size="10">16</text>
+<line x1="570" y1="366" x2="570" y2="371" stroke="#333"/>
+<text x="570" y="383" text-anchor="middle" font-size="10">18</text>
+<line x1="630" y1="366" x2="630" y2="371" stroke="#333"/>
+<text x="630" y="383" text-anchor="middle" font-size="10">20</text>
+<line x1="690" y1="366" x2="690" y2="371" stroke="#333"/>
+<text x="690" y="383" text-anchor="middle" font-size="10">22</text>
+<line x1="750" y1="366" x2="750" y2="371" stroke="#333"/>
+<text x="750" y="383" text-anchor="middle" font-size="10">24</text>
+<line x1="810" y1="366" x2="810" y2="371" stroke="#333"/>
+<text x="810" y="383" text-anchor="middle" font-size="10">26</text>
+<line x1="870" y1="366" x2="870" y2="371" stroke="#333"/>
+<text x="870" y="383" text-anchor="middle" font-size="10">28</text>
+<line x1="930" y1="366" x2="930" y2="371" stroke="#333"/>
+<text x="930" y="383" text-anchor="middle" font-size="10">30</text>
+</g>
+<text x="30" y="458">Cut 2: T5 1/4 in compression through (file 2 of 2) = finished slats</text>
+<g clip-path="none">
+<rect x="30" y="466" width="876" height="42" fill="none" stroke="#bbb" stroke-dasharray="3,3"/>
+<polygon points="30.00,508.00 30.00,466.00 48.90,466.00 49.50,466.52 63.30,490.42 63.60,490.42 63.60,508.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<polygon points="102.00,508.00 102.00,489.91 102.30,489.91 116.10,466.01 116.70,466.00 158.70,466.00 159.30,466.01 173.10,489.91 173.40,489.91 173.40,508.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<polygon points="211.80,508.00 211.80,490.42 212.10,490.42 225.90,466.52 226.50,466.00 269.10,466.00 269.70,466.51 283.50,490.41 283.80,490.41 283.80,508.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<polygon points="322.20,508.00 322.20,489.92 322.50,489.92 336.30,466.02 336.90,466.00 378.90,466.00 379.50,466.00 393.90,490.95 394.20,490.95 394.20,508.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<polygon points="432.00,508.00 432.00,490.43 432.30,490.43 446.10,466.53 446.70,466.00 489.30,466.00 489.90,466.53 503.70,490.44 504.00,490.44 504.00,508.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<polygon points="541.80,508.00 541.80,490.94 542.10,490.94 555.90,467.03 556.50,466.00 599.70,466.00 614.10,490.94 614.40,490.94 614.40,508.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<polygon points="652.20,508.00 652.20,490.43 652.50,490.43 666.30,466.53 666.90,466.00 709.50,466.00 710.10,466.53 723.90,490.43 724.20,490.43 724.20,508.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<polygon points="762.00,508.00 762.00,490.94 762.30,490.94 776.70,466.00 819.90,466.00 834.30,490.94 834.60,490.94 834.60,508.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<polygon points="872.40,508.00 872.40,490.44 872.70,490.44 886.50,466.54 887.10,466.00 906.00,466.00 906.00,508.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<line x1="30" y1="508" x2="906" y2="508" stroke="#4a6fa5" stroke-width="2"/>
+<line x1="30" y1="508" x2="30" y2="513" stroke="#333"/>
+<text x="30" y="525" text-anchor="middle" font-size="10">0</text>
+<line x1="90" y1="508" x2="90" y2="513" stroke="#333"/>
+<text x="90" y="525" text-anchor="middle" font-size="10">10</text>
+<line x1="150" y1="508" x2="150" y2="513" stroke="#333"/>
+<text x="150" y="525" text-anchor="middle" font-size="10">20</text>
+<line x1="210" y1="508" x2="210" y2="513" stroke="#333"/>
+<text x="210" y="525" text-anchor="middle" font-size="10">30</text>
+<line x1="270" y1="508" x2="270" y2="513" stroke="#333"/>
+<text x="270" y="525" text-anchor="middle" font-size="10">40</text>
+<line x1="330" y1="508" x2="330" y2="513" stroke="#333"/>
+<text x="330" y="525" text-anchor="middle" font-size="10">50</text>
+<line x1="390" y1="508" x2="390" y2="513" stroke="#333"/>
+<text x="390" y="525" text-anchor="middle" font-size="10">60</text>
+<line x1="450" y1="508" x2="450" y2="513" stroke="#333"/>
+<text x="450" y="525" text-anchor="middle" font-size="10">70</text>
+<line x1="510" y1="508" x2="510" y2="513" stroke="#333"/>
+<text x="510" y="525" text-anchor="middle" font-size="10">80</text>
+<line x1="570" y1="508" x2="570" y2="513" stroke="#333"/>
+<text x="570" y="525" text-anchor="middle" font-size="10">90</text>
+<line x1="630" y1="508" x2="630" y2="513" stroke="#333"/>
+<text x="630" y="525" text-anchor="middle" font-size="10">100</text>
+<line x1="690" y1="508" x2="690" y2="513" stroke="#333"/>
+<text x="690" y="525" text-anchor="middle" font-size="10">110</text>
+<line x1="750" y1="508" x2="750" y2="513" stroke="#333"/>
+<text x="750" y="525" text-anchor="middle" font-size="10">120</text>
+<line x1="810" y1="508" x2="810" y2="513" stroke="#333"/>
+<text x="810" y="525" text-anchor="middle" font-size="10">130</text>
+<line x1="870" y1="508" x2="870" y2="513" stroke="#333"/>
+<text x="870" y="525" text-anchor="middle" font-size="10">140</text>
+</g>
+<text x="30" y="556">Cut 2: T5 1/4 in compression through (file 2 of 2) = finished slats (zoom Y 0 to 30.6)</text>
+<g clip-path="none">
+<rect x="30" y="564" width="918" height="210" fill="none" stroke="#bbb" stroke-dasharray="3,3"/>
+<polygon points="30.00,774.00 30.00,564.00 124.50,564.00 127.50,566.59 196.50,686.10 198.00,686.10 198.00,774.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<polygon points="390.00,774.00 390.00,683.57 391.50,683.57 460.50,564.06 463.50,564.00 673.50,564.00 676.50,564.04 745.50,683.55 747.00,683.55 747.00,774.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<polygon points="939.00,774.00 939.00,686.12 940.50,686.12 946.50,675.72 948.00,675.72 948.00,774.00" fill="#deb887" stroke="#8a6d3b" stroke-width="1"/>
+<line x1="30" y1="774" x2="948" y2="774" stroke="#4a6fa5" stroke-width="2"/>
+<line x1="30" y1="774" x2="30" y2="779" stroke="#333"/>
+<text x="30" y="791" text-anchor="middle" font-size="10">0</text>
+<line x1="90" y1="774" x2="90" y2="779" stroke="#333"/>
+<text x="90" y="791" text-anchor="middle" font-size="10">2</text>
+<line x1="150" y1="774" x2="150" y2="779" stroke="#333"/>
+<text x="150" y="791" text-anchor="middle" font-size="10">4</text>
+<line x1="210" y1="774" x2="210" y2="779" stroke="#333"/>
+<text x="210" y="791" text-anchor="middle" font-size="10">6</text>
+<line x1="270" y1="774" x2="270" y2="779" stroke="#333"/>
+<text x="270" y="791" text-anchor="middle" font-size="10">8</text>
+<line x1="330" y1="774" x2="330" y2="779" stroke="#333"/>
+<text x="330" y="791" text-anchor="middle" font-size="10">10</text>
+<line x1="390" y1="774" x2="390" y2="779" stroke="#333"/>
+<text x="390" y="791" text-anchor="middle" font-size="10">12</text>
+<line x1="450" y1="774" x2="450" y2="779" stroke="#333"/>
+<text x="450" y="791" text-anchor="middle" font-size="10">14</text>
+<line x1="510" y1="774" x2="510" y2="779" stroke="#333"/>
+<text x="510" y="791" text-anchor="middle" font-size="10">16</text>
+<line x1="570" y1="774" x2="570" y2="779" stroke="#333"/>
+<text x="570" y="791" text-anchor="middle" font-size="10">18</text>
+<line x1="630" y1="774" x2="630" y2="779" stroke="#333"/>
+<text x="630" y="791" text-anchor="middle" font-size="10">20</text>
+<line x1="690" y1="774" x2="690" y2="779" stroke="#333"/>
+<text x="690" y="791" text-anchor="middle" font-size="10">22</text>
+<line x1="750" y1="774" x2="750" y2="779" stroke="#333"/>
+<text x="750" y="791" text-anchor="middle" font-size="10">24</text>
+<line x1="810" y1="774" x2="810" y2="779" stroke="#333"/>
+<text x="810" y="791" text-anchor="middle" font-size="10">26</text>
+<line x1="870" y1="774" x2="870" y2="779" stroke="#333"/>
+<text x="870" y="791" text-anchor="middle" font-size="10">28</text>
+<line x1="930" y1="774" x2="930" y2="779" stroke="#333"/>
+<text x="930" y="791" text-anchor="middle" font-size="10">30</text>
+</g>
+<text x="30" y="858" font-size="11" fill="#555">Tan = remaining wood, blue = spoilboard, dashed = 7 mm blank outline. Scale ticks in mm along Y.</text>
+</svg>

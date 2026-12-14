@@ -102,11 +102,11 @@ def rolltop(doc):
     return dict(
         TrackSpare=round(v.TrackSpare.Value, 2), TrackLength=round(v.TrackLength.Value, 2),
         DoorMaxTravel=round(v.DoorMaxTravel.Value, 2), MinBend=round(v.MinBendRadius.Value, 2),
-        web=round(v.BackEndZ.Value - (v.BayHeight.Value + v.ShelfDadoW.Value), 2),
+        depth=round(v.Depth.Value, 2), slats=v.SlatCount, path_end_y=round(v.PathEndY.Value, 2),
         slats_to_top=round(a.distToShape(top)[0], 3),
         slats_to_sides=round(min(a.distToShape(s)[0] for s in sides), 3),
         tongue_tip_x=round(min(s.BoundBox.XMin for s in a.Solids), 3),
-        tail_z=round(min(s.BoundBox.ZMin for s in a.Solids), 2), end_z=round(v.BackEndZ.Value, 2),
+        tail_y=round(max(s.BoundBox.YMax for s in a.Solids), 2), back_y=round(v.InnerD.Value, 2),
         handle_to_top=round(doc.getObject("TambourHandle").Shape.distToShape(top)[0], 4))
 
 
