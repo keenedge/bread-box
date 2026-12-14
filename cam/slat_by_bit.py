@@ -4,7 +4,8 @@
 # re-zero Z on the spoilboard after each bit change. The blank must NOT move between files.
 import os
 
-BITS = {"T5": ("COMPRESSION", "1/4in compression"), "T6": ("VBIT", "90deg V-bit")}
+BITS = {"T5": ("COMPRESSION", "1/4in compression"), "T6": ("VBIT", "90deg V-bit"),
+        "T7": ("VBIT60", "60deg V-bit")}
 
 
 def write_by_bit(out_dir, name, comments, stages, safe_in, newline="\r\n"):
