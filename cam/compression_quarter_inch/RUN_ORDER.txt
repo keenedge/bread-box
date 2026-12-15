@@ -1,0 +1,25 @@
+1/4in COMPRESSION BIT (T5): LATEST NC FILES, ONE FOLDER PER PANEL          (built 2026-12-15)
+
+Source: cam\param_v2\optimized_compression\per_piece as rebuilt on 2026-12-14 (commit 0bcd479:
+R75 front-top corner, through-the-back tambour slot). These are the same checked toolpaths as
+cam\param_v2\glued_panels_394\per_op; only the tool is T5 1/4in compression instead of T2 1/4in downcut.
+Each file = one part, all its cuts in run order (pockets, finishes, outline with tabs).
+
+Every file: Z0 = top of the SPOILBOARD. Load the bit named in the file name, re-zero Z after a bit change.
+Run the files in each folder in their number order.
+
+P1a_BoxSides       800 x 292 x 12   1_SideLeft_T5, 2_SideRight_T5
+P1b_BoxBackTop     800 x 368 x 12   1_Back_T5, 2_Top_T5
+P1c_Shelf          470 x 267 x 12   1_Shelf_T5
+P2a_Drawer         686 x 292 x 12   1_DrawerFront, 2_DrawerBack, 3_DrawerSideL, 4_DrawerSideR (all T5)
+P2b_SlicingBoard   305 x 368 x 12   1_SlicingBoard_T5
+P3_DrawerBottom    457 x 279 x 6.35 1_DrawerBottom_T5
+P4_SlatStrips      403 x 104 x 7    1..4 Strip01-04_T5   (older canvas-mat slat route)
+P5_SlatMat         403 x 252 x 8    1_Mat: T3 30deg V-bit first, then M0 pause, then T5 (older canvas-mat route)
+
+P4_SlatBlank_430x146  (430 x 146 x 7 or 10 mm blanks; each needs a V-bit as well as T5)
+  A_7mm_60V_latest   1_of_2_T7_VBIT60, 2_of_2_T5_COMPRESSION   (newest, 2026-12-14; simulated in cam\slats_60v\sim)
+  B_7mm_90V          1_of_2_T6_VBIT,   2_of_2_T5_COMPRESSION   (simulated in cam\slats_90v\sim)
+  C_10mm_tenon_90V   1_of_3_T5, 2_of_3_T6_VBIT, 3_of_3_T5      (10 mm slats with 7 x 5.5 tenons)
+  Pick ONE slat option. Note: the R75 change (21 slats) came after these slat jobs were made;
+  8 slats per blank, so plan on 3 blanks.
