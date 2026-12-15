@@ -21,7 +21,7 @@ SLAT_LEN = 378.5
 CHAMFER = 2.4
 V_DEPTH = KERF / 2 + CHAMFER                 # 90 deg V: half-width = depth -> 5.575
 PASSES = (2.0, 4.0, V_DEPTH)                 # V depth below the top
-CUT_Z = (4.8, 2.4, -0.2)                     # 1/4in end mill (T5), Z above the spoilboard: through + 0.2
+CUT_Z = (0.75, -0.2)                         # T5: first pass 6.25 mm (Max 2026-12-15), then through + 0.2
 CUT_END = 10.0                               # through cuts stop 10 mm short of the blank ends (slats stay joined)
 MFEED, MPLUNGE = 2000 / 25.4, 35.0
 END = 12.0                           # V lines start/stop this far in from the blank ends (clamp there)

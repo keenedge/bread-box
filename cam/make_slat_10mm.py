@@ -33,8 +33,8 @@ def f(v):
 
 def tenon_pockets():
     """T5: lower both end zones (X END..shoulder) to 7.0 mm, full width, lines across the grain."""
-    g = ["(T5: tenon zones X %.1f-%.2f and %.2f-%.1f down to Z 7.0, 2 passes)" % (END, SH0, SH1, L - END)]
-    for z in (8.5, TT):
+    g = ["(T5: tenon zones X %.1f-%.2f and %.2f-%.1f down to Z 7.0, 1 pass)" % (END, SH0, SH1, L - END)]
+    for z in (TT,):                               # 3 mm deep: one pass (first pass <= 6.25 mm, Max 2026-12-15)
         for lo, hi in ((END + R, SH0 - R), (SH1 + R, L - END - R)):
             xs, x = [], lo
             while x < hi - 1e-6:
@@ -111,7 +111,7 @@ def build(split):
         for y in ys:
             a, b = 10.0, L - 10.0
             cut += ["G0 X%s Y%s" % (f(a), f(y)), "G0 Z%s" % f(T + 2)]
-            for z in (7.5, 5.0, 2.5, -0.2):
+            for z in (T - 6.25, -0.2):              # first pass 6.25 mm (Max 2026-12-15)
                 cut += ["G1 Z%s F%.1f" % (f(z), MPLUNGE), "G1 X%s F%.1f" % (f(b), MFEED)]
                 a, b = b, a
             cut.append("G0 Z%s" % f(SAFE))
