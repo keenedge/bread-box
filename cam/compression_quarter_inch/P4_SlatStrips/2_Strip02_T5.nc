@@ -1,5 +1,5 @@
 (P4 J7_SlatStrips - PART Strip02: all its cuts in run order with ONE 1/4in COMPRESSION bit, T5. Zero Z on the SPOILBOARD.)
-(===== J7_SlatStrips-03_T2_Profile_Strip02_outline =====)
+(===== J7_SlatStrips-03_Profile_Strip02_outline =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -14,11 +14,9 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J7_SlatStrips)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J7_SlatStrips)
-(Begin toolchange)
-T5 M6
 M3 S18000
 (Finish operation: T5 1/4in COMPRESSION J7_SlatStrips)
-(Begin operation: 03_T2_Profile_Strip02_outline)
+(Begin operation: 03_Profile_Strip02_outline)
 (Machine units: in/min)
 G0 Z0.4724
 G0 X15.4709 Y1.9079 Z0.4724
@@ -74,11 +72,11 @@ G1 X12.0087 Y1.9480 Z-0.0079 F35.0000
 G1 X15.3740 Y1.9480 Z-0.0079 F145.0000
 G2 X15.4709 Y1.9079 Z-0.0079 I0.0000 J-0.1370 F145.0000
 G0 X15.4709 Y1.9079 Z0.4724
-(Finish operation: 03_T2_Profile_Strip02_outline)
+(Finish operation: 03_Profile_Strip02_outline)
 (Begin postamble)
 G0 Z0.4724
 G17 G54 G90 G80 G40
-(===== J7_SlatStrips-04_T2_Profile_Strip02_outline_Finish =====)
+(===== J7_SlatStrips-04_Profile_Strip02_outline_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -93,9 +91,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J7_SlatStrips)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J7_SlatStrips)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J7_SlatStrips)
-(Begin operation: 04_T2_Profile_Strip02_outline_Finish)
+(Begin operation: 04_Profile_Strip02_outline_Finish)
 (Machine units: in/min)
 G0 Z0.4724
 G0 X15.4624 Y1.8994 Z0.4724
@@ -127,7 +124,7 @@ G1 X12.0087 Y1.9360 Z-0.0079 F90.0000
 G1 X15.3740 Y1.9360 Z-0.0079 F145.0000
 G2 X15.4624 Y1.8994 Z-0.0079 I-0.0000 J-0.1250 F145.0000
 G0 X15.4624 Y1.8994 Z0.4724
-(Finish operation: 04_T2_Profile_Strip02_outline_Finish)
+(Finish operation: 04_Profile_Strip02_outline_Finish)
 (Begin postamble)
 G0 Z0.4724
 G17 G54 G90 G80 G40

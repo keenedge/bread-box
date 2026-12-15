@@ -1,5 +1,5 @@
 (P2b J12_SlicingBoard - PART SlicingBoard: all its cuts in run order with ONE 1/4in COMPRESSION bit, T5. Zero Z on the SPOILBOARD.)
-(===== J12_SlicingBoard-01_T2_Pocket_SlicingBoard_Slots =====)
+(===== J12_SlicingBoard-01_Pocket_SlicingBoard_Slots =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -14,13 +14,11 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_SlicingBoard)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_SlicingBoard)
-(Begin toolchange)
-T5 M6
 M3 S18000
 (Finish operation: T5 1/4in COMPRESSION J12_SlicingBoard)
-(Begin operation: 01_T2_Pocket_SlicingBoard_Slots)
+(Begin operation: 01_Pocket_SlicingBoard_Slots)
 (Machine units: in/min)
-(01_T2_Pocket_SlicingBoard_Slots_base)
+(01_Pocket_SlicingBoard_Slots_base)
 G0 Z0.6693
 G0 X9.2996 Y1.3436
 G0 X9.2996 Y1.3436 Z0.5906
@@ -710,11 +708,11 @@ G1 X2.7004 Y13.1564 Z-0.0079 F145.0000
 G1 X2.7004 Y13.1546 Z-0.0079 F145.0000
 G1 X9.2996 Y13.1546 Z-0.0079 F145.0000
 G0 Z0.6693
-(Finish operation: 01_T2_Pocket_SlicingBoard_Slots)
+(Finish operation: 01_Pocket_SlicingBoard_Slots)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_SlicingBoard-02_T2_Pocket_SlicingBoard_Slots_Finish =====)
+(===== J12_SlicingBoard-02_Pocket_SlicingBoard_Slots_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -729,11 +727,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_SlicingBoard)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_SlicingBoard)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_SlicingBoard)
-(Begin operation: 02_T2_Pocket_SlicingBoard_Slots_Finish)
+(Begin operation: 02_Pocket_SlicingBoard_Slots_Finish)
 (Machine units: in/min)
-(02_T2_Pocket_SlicingBoard_Slots_Finish)
+(02_Pocket_SlicingBoard_Slots_Finish)
 (Compensated Tool Path. Diameter: 6.35)
 G0 Z0.6693
 G0 X9.3036 Y1.3494
@@ -895,11 +892,11 @@ G1 X2.6964 Y13.1506 Z-0.0079 F145.0000
 G1 X9.3036 Y13.1506 Z-0.0079 F145.0000
 G0 Z0.6693
 G0 Z0.6693
-(Finish operation: 02_T2_Pocket_SlicingBoard_Slots_Finish)
+(Finish operation: 02_Pocket_SlicingBoard_Slots_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_SlicingBoard-03_T2_Profile_SlicingBoard_outline =====)
+(===== J12_SlicingBoard-03_Profile_SlicingBoard_outline =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -914,9 +911,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_SlicingBoard)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_SlicingBoard)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_SlicingBoard)
-(Begin operation: 03_T2_Profile_SlicingBoard_outline)
+(Begin operation: 03_Profile_SlicingBoard_outline)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X10.0583 Y14.0116 Z0.6693
@@ -1025,11 +1021,11 @@ G1 X6.3589 Y14.1094 Z-0.0079 F35.0000
 G1 X9.8223 Y14.1094 Z-0.0079 F145.0000
 G2 X10.0583 Y14.0116 Z-0.0079 I-0.0004 J-0.3342 F145.0000
 G0 X10.0583 Y14.0116 Z0.6693
-(Finish operation: 03_T2_Profile_SlicingBoard_outline)
+(Finish operation: 03_Profile_SlicingBoard_outline)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_SlicingBoard-04_T2_Profile_SlicingBoard_outline_Finish =====)
+(===== J12_SlicingBoard-04_Profile_SlicingBoard_outline_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -1044,9 +1040,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_SlicingBoard)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_SlicingBoard)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_SlicingBoard)
-(Begin operation: 04_T2_Profile_SlicingBoard_outline_Finish)
+(Begin operation: 04_Profile_SlicingBoard_outline_Finish)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X10.0498 Y14.0031 Z0.6693
@@ -1094,7 +1089,7 @@ G1 X6.3589 Y14.0974 Z-0.0079 F90.0000
 G1 X9.8223 Y14.0974 Z-0.0079 F145.0000
 G2 X10.0498 Y14.0031 Z-0.0079 I-0.0003 J-0.3222 F145.0000
 G0 X10.0498 Y14.0031 Z0.6693
-(Finish operation: 04_T2_Profile_SlicingBoard_outline_Finish)
+(Finish operation: 04_Profile_SlicingBoard_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40

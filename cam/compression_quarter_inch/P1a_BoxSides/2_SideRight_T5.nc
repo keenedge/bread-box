@@ -1,5 +1,5 @@
 (P1a J12_BoxSides - PART SideRight: all its cuts in run order with ONE 1/4in COMPRESSION bit, T5. Zero Z on the SPOILBOARD.)
-(===== J12_BoxSides-05_T2_Pocket_SideRight_TambourGroove =====)
+(===== J12_BoxSides-05_Pocket_SideRight_TambourGroove =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -14,13 +14,11 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxSides)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxSides)
-(Begin toolchange)
-T5 M6
 M3 S18000
 (Finish operation: T5 1/4in COMPRESSION J12_BoxSides)
-(Begin operation: 05_T2_Pocket_SideRight_TambourGroove)
+(Begin operation: 05_Pocket_SideRight_TambourGroove)
 (Machine units: in/min)
-(05_T2_Pocket_SideRight_TambourGroove_base)
+(05_Pocket_SideRight_TambourGroove_base)
 G0 Z0.6693
 G0 X19.9652 Y1.2497
 G0 X19.9652 Y1.2497 Z0.5906
@@ -55,11 +53,11 @@ G2 X26.0753 Y1.3064 Z0.2756 I-1.0360 J2.2662 F145.0000
 G1 X19.9652 Y1.3064 Z0.2756 F145.0000
 G1 X19.9652 Y1.2497 Z0.2756 F145.0000
 G0 Z0.6693
-(Finish operation: 05_T2_Pocket_SideRight_TambourGroove)
+(Finish operation: 05_Pocket_SideRight_TambourGroove)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxSides-06_T2_Pocket_SideRight_TambourGroove_Finish =====)
+(===== J12_BoxSides-06_Pocket_SideRight_TambourGroove_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -74,11 +72,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxSides)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxSides)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxSides)
-(Begin operation: 06_T2_Pocket_SideRight_TambourGroove_Finish)
+(Begin operation: 06_Pocket_SideRight_TambourGroove_Finish)
 (Machine units: in/min)
-(06_T2_Pocket_SideRight_TambourGroove_Finish)
+(06_Pocket_SideRight_TambourGroove_Finish)
 (Compensated Tool Path. Diameter: 6.35)
 G0 Z0.6693
 G0 X28.1244 Y10.4867
@@ -98,11 +95,11 @@ G1 X28.0842 Y10.3952 Z0.2756 F145.0000
 G2 X28.1244 Y10.4867 Z0.2756 I0.1230 J0.0005 F145.0000
 G0 Z0.6693
 G0 Z0.6693
-(Finish operation: 06_T2_Pocket_SideRight_TambourGroove_Finish)
+(Finish operation: 06_Pocket_SideRight_TambourGroove_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxSides-07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet =====)
+(===== J12_BoxSides-07_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -117,11 +114,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxSides)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxSides)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxSides)
-(Begin operation: 07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet)
+(Begin operation: 07_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet)
 (Machine units: in/min)
-(07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_base)
+(07_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_base)
 G0 Z0.6693
 G0 X29.0076 Y4.0347
 G0 X29.0076 Y4.0347 Z0.5906
@@ -195,11 +191,11 @@ G2 X19.6178 Y10.3952 Z0.2362 I0.0000 J-0.1370 F145.0000
 G1 X19.6178 Y1.9820 Z0.2362 F145.0000
 G1 X19.8162 Y1.9820 Z0.2362 F145.0000
 G0 Z0.6693
-(Finish operation: 07_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet)
+(Finish operation: 07_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxSides-08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish =====)
+(===== J12_BoxSides-08_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -214,11 +210,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxSides)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxSides)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxSides)
-(Begin operation: 08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
+(Begin operation: 08_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Machine units: in/min)
-(08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
+(08_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Compensated Tool Path. Diameter: 6.35)
 G0 Z0.6693
 G0 X29.1196 Y10.7466
@@ -241,11 +236,11 @@ G2 X29.1196 Y3.8824 Z0.2362 I0.0005 J-0.1230 F145.0000
 G1 X29.1196 Y10.7466 Z0.2362 F145.0000
 G0 Z0.6693
 G0 Z0.6693
-(Finish operation: 08_T2_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
+(Finish operation: 08_Pocket_SideRight_ShelfDadoAndBackRabbetAndTopRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxSides-11_T2_Profile_SideRight_outline =====)
+(===== J12_BoxSides-11_Profile_SideRight_outline =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -260,9 +255,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxSides)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxSides)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxSides)
-(Begin operation: 11_T2_Profile_SideRight_outline)
+(Begin operation: 11_Profile_SideRight_outline)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X29.1249 Y10.7519 Z0.6693
@@ -383,11 +377,11 @@ G1 X27.2052 Y10.7920 Z-0.0079 F35.0000
 G1 X29.0281 Y10.7920 Z-0.0079 F145.0000
 G2 X29.1249 Y10.7519 Z-0.0079 I0.0000 J-0.1370 F145.0000
 G0 X29.1249 Y10.7519 Z0.6693
-(Finish operation: 11_T2_Profile_SideRight_outline)
+(Finish operation: 11_Profile_SideRight_outline)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxSides-12_T2_Profile_SideRight_outline_Finish =====)
+(===== J12_BoxSides-12_Profile_SideRight_outline_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -402,9 +396,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxSides)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxSides)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxSides)
-(Begin operation: 12_T2_Profile_SideRight_outline_Finish)
+(Begin operation: 12_Profile_SideRight_outline_Finish)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X29.1164 Y10.7434 Z0.6693
@@ -464,7 +457,7 @@ G1 X27.2052 Y10.7800 Z-0.0079 F90.0000
 G1 X29.0281 Y10.7800 Z-0.0079 F145.0000
 G2 X29.1164 Y10.7434 Z-0.0079 I-0.0000 J-0.1250 F145.0000
 G0 X29.1164 Y10.7434 Z0.6693
-(Finish operation: 12_T2_Profile_SideRight_outline_Finish)
+(Finish operation: 12_Profile_SideRight_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40

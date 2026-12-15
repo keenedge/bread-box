@@ -4,6 +4,8 @@ Source: cam\param_v2\optimized_compression\per_piece as rebuilt on 2026-12-14 (c
 R75 front-top corner, through-the-back tambour slot). These are the same checked toolpaths as
 cam\param_v2\glued_panels_394\per_op; only the tool is T5 1/4in compression instead of T2 1/4in downcut.
 Each file = one part, all its cuts in run order (pockets, finishes, outline with tabs).
+P1a to P4_SlatStrips: NO tool change in the file (no M6, no M0): load the compression bit, zero Z, run.
+The old T2 tags are removed from the operation names. Motion lines are unchanged.
 
 Every file: Z0 = top of the SPOILBOARD. Load the bit named in the file name, re-zero Z after a bit change.
 Run the files in each folder in their number order.

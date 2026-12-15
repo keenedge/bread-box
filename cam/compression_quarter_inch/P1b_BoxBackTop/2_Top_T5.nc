@@ -1,5 +1,5 @@
 (P1b J12_BoxBackTop - PART Top: all its cuts in run order with ONE 1/4in COMPRESSION bit, T5. Zero Z on the SPOILBOARD.)
-(===== J12_BoxBackTop-07_T2_Pocket_Top_LipRabbet =====)
+(===== J12_BoxBackTop-07_Pocket_Top_LipRabbet =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -14,13 +14,11 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
-T5 M6
 M3 S18000
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 07_T2_Pocket_Top_LipRabbet)
+(Begin operation: 07_Pocket_Top_LipRabbet)
 (Machine units: in/min)
-(07_T2_Pocket_Top_LipRabbet_base)
+(07_Pocket_Top_LipRabbet_base)
 G0 Z0.6693
 G0 X30.8761 Y3.9418
 G0 X30.8761 Y3.9418 Z0.5906
@@ -112,11 +110,11 @@ G1 X15.8580 Y10.5023 Z0.2598 F145.0000
 G1 X15.8580 Y3.7418 Z0.2598 F145.0000
 G1 X31.0761 Y3.7418 Z0.2598 F145.0000
 G0 Z0.6693
-(Finish operation: 07_T2_Pocket_Top_LipRabbet)
+(Finish operation: 07_Pocket_Top_LipRabbet)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-08_T2_Pocket_Top_LipRabbet_Finish =====)
+(===== J12_BoxBackTop-08_Pocket_Top_LipRabbet_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -131,11 +129,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 08_T2_Pocket_Top_LipRabbet_Finish)
+(Begin operation: 08_Pocket_Top_LipRabbet_Finish)
 (Machine units: in/min)
-(08_T2_Pocket_Top_LipRabbet_Finish)
+(08_Pocket_Top_LipRabbet_Finish)
 (Compensated Tool Path. Diameter: 6.35)
 G0 Z0.6693
 G0 X31.0881 Y10.5143
@@ -153,11 +150,11 @@ G1 X31.0881 Y3.7298 Z0.2598 F145.0000
 G1 X31.0881 Y10.5143 Z0.2598 F145.0000
 G0 Z0.6693
 G0 Z0.6693
-(Finish operation: 08_T2_Pocket_Top_LipRabbet_Finish)
+(Finish operation: 08_Pocket_Top_LipRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-09_T2_Pocket_Top_LipEase =====)
+(===== J12_BoxBackTop-09_Pocket_Top_LipEase =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -172,11 +169,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 09_T2_Pocket_Top_LipEase)
+(Begin operation: 09_Pocket_Top_LipEase)
 (Machine units: in/min)
-(09_T2_Pocket_Top_LipEase_base)
+(09_Pocket_Top_LipEase_base)
 G0 Z0.6693
 G0 X15.9203 Y10.6959
 G0 X15.9203 Y10.6959 Z0.5906
@@ -1142,11 +1138,11 @@ G1 X30.8932 Y10.5556 Z0.1152 F145.0000
 G1 X30.9966 Y10.5556 Z0.1152 F145.0000
 G2 X31.0802 Y10.5255 Z0.1152 I0.0011 J-0.1280 F145.0000
 G0 Z0.6693
-(Finish operation: 09_T2_Pocket_Top_LipEase)
+(Finish operation: 09_Pocket_Top_LipEase)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-10_T2_Pocket_Top_LipEase_Finish =====)
+(===== J12_BoxBackTop-10_Pocket_Top_LipEase_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -1161,11 +1157,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 10_T2_Pocket_Top_LipEase_Finish)
+(Begin operation: 10_Pocket_Top_LipEase_Finish)
 (Machine units: in/min)
-(10_T2_Pocket_Top_LipEase_Finish)
+(10_Pocket_Top_LipEase_Finish)
 (Compensated Tool Path. Diameter: 6.35)
 G0 Z0.6693
 G0 X16.0890 Y10.7702
@@ -1191,11 +1186,11 @@ G1 X31.0881 Y10.7702 Z0.1152 F145.0000
 G1 X30.8450 Y10.7702 Z0.1152 F145.0000
 G0 Z0.6693
 G0 Z0.6693
-(Finish operation: 10_T2_Pocket_Top_LipEase_Finish)
+(Finish operation: 10_Pocket_Top_LipEase_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-13_T2_Profile_Top_outline =====)
+(===== J12_BoxBackTop-13_Profile_Top_outline =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -1210,9 +1205,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 13_T2_Profile_Top_outline)
+(Begin operation: 13_Profile_Top_outline)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X31.0934 Y10.7755 Z0.6693
@@ -1321,11 +1315,11 @@ G1 X29.4730 Y10.8156 Z-0.0079 F35.0000
 G1 X30.9966 Y10.8156 Z-0.0079 F145.0000
 G2 X31.0934 Y10.7755 Z-0.0079 I0.0000 J-0.1370 F145.0000
 G0 X31.0934 Y10.7755 Z0.6693
-(Finish operation: 13_T2_Profile_Top_outline)
+(Finish operation: 13_Profile_Top_outline)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-14_T2_Profile_Top_outline_Finish =====)
+(===== J12_BoxBackTop-14_Profile_Top_outline_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -1340,9 +1334,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 14_T2_Profile_Top_outline_Finish)
+(Begin operation: 14_Profile_Top_outline_Finish)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X31.0849 Y10.7670 Z0.6693
@@ -1390,7 +1383,7 @@ G1 X29.4730 Y10.8036 Z-0.0079 F90.0000
 G1 X30.9966 Y10.8036 Z-0.0079 F145.0000
 G2 X31.0849 Y10.7670 Z-0.0079 I-0.0000 J-0.1250 F145.0000
 G0 X31.0849 Y10.7670 Z0.6693
-(Finish operation: 14_T2_Profile_Top_outline_Finish)
+(Finish operation: 14_Profile_Top_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40

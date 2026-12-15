@@ -1,5 +1,5 @@
 (P2a J12_Drawer - PART DrawerSideL: all its cuts in run order with ONE 1/4in COMPRESSION bit, T5. Zero Z on the SPOILBOARD.)
-(===== J12_Drawer-09_T2_Pocket_DrawerSideL_BoardRabbet =====)
+(===== J12_Drawer-09_Pocket_DrawerSideL_BoardRabbet =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -14,13 +14,11 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_Drawer)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_Drawer)
-(Begin toolchange)
-T5 M6
 M3 S18000
 (Finish operation: T5 1/4in COMPRESSION J12_Drawer)
-(Begin operation: 09_T2_Pocket_DrawerSideL_BoardRabbet)
+(Begin operation: 09_Pocket_DrawerSideL_BoardRabbet)
 (Machine units: in/min)
-(09_T2_Pocket_DrawerSideL_BoardRabbet_base)
+(09_Pocket_DrawerSideL_BoardRabbet_base)
 G0 Z0.6693
 G0 X24.4661 Y5.4271
 G0 X24.4661 Y5.4271 Z0.5906
@@ -58,11 +56,11 @@ G1 X16.7640 Y5.2271 Z0.3543 F145.0000
 G1 X24.5866 Y5.2271 Z0.3543 F145.0000
 G2 X24.6661 Y5.2014 Z0.3543 I0.0008 J-0.1335 F145.0000
 G0 Z0.6693
-(Finish operation: 09_T2_Pocket_DrawerSideL_BoardRabbet)
+(Finish operation: 09_Pocket_DrawerSideL_BoardRabbet)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_Drawer-10_T2_Pocket_DrawerSideL_BoardRabbet_Finish =====)
+(===== J12_Drawer-10_Pocket_DrawerSideL_BoardRabbet_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -77,11 +75,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_Drawer)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_Drawer)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_Drawer)
-(Begin operation: 10_T2_Pocket_DrawerSideL_BoardRabbet_Finish)
+(Begin operation: 10_Pocket_DrawerSideL_BoardRabbet_Finish)
 (Machine units: in/min)
-(10_T2_Pocket_DrawerSideL_BoardRabbet_Finish)
+(10_Pocket_DrawerSideL_BoardRabbet_Finish)
 (Compensated Tool Path. Diameter: 6.35)
 G0 Z0.6693
 G0 X24.6781 Y5.6540
@@ -95,11 +92,11 @@ G2 X24.6781 Y5.1748 Z0.3543 I0.0005 J-0.1230 F145.0000
 G1 X24.6781 Y5.6540 Z0.3543 F145.0000
 G0 Z0.6693
 G0 Z0.6693
-(Finish operation: 10_T2_Pocket_DrawerSideL_BoardRabbet_Finish)
+(Finish operation: 10_Pocket_DrawerSideL_BoardRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_Drawer-11_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado =====)
+(===== J12_Drawer-11_Pocket_DrawerSideL_BottomGrooveAndBackDado =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -114,11 +111,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_Drawer)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_Drawer)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_Drawer)
-(Begin operation: 11_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado)
+(Begin operation: 11_Pocket_DrawerSideL_BottomGrooveAndBackDado)
 (Machine units: in/min)
-(11_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado_base)
+(11_Pocket_DrawerSideL_BottomGrooveAndBackDado_base)
 G0 Z0.6693
 G0 X24.8300 Y2.1104
 G0 X24.8300 Y2.1104 Z0.5906
@@ -239,11 +235,11 @@ G2 X24.7157 Y2.3342 Z0.2362 I0.0000 J-0.1291 F145.0000
 G1 X24.7157 Y2.0979 Z0.2362 F145.0000
 G2 X24.6813 Y2.0104 Z0.2362 I-0.1275 J-0.0004 F145.0000
 G0 Z0.6693
-(Finish operation: 11_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado)
+(Finish operation: 11_Pocket_DrawerSideL_BottomGrooveAndBackDado)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_Drawer-12_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish =====)
+(===== J12_Drawer-12_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -258,11 +254,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_Drawer)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_Drawer)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_Drawer)
-(Begin operation: 12_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish)
+(Begin operation: 12_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish)
 (Machine units: in/min)
-(12_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish)
+(12_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish)
 (Compensated Tool Path. Diameter: 6.35)
 G0 Z0.6693
 G0 X24.9744 Y5.6540
@@ -286,11 +281,11 @@ G1 X24.9341 Y5.5625 Z0.2362 F145.0000
 G2 X24.9744 Y5.6540 Z0.2362 I0.1230 J0.0005 F145.0000
 G0 Z0.6693
 G0 Z0.6693
-(Finish operation: 12_T2_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish)
+(Finish operation: 12_Pocket_DrawerSideL_BottomGrooveAndBackDado_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_Drawer-21_T2_Profile_DrawerSideL_outline =====)
+(===== J12_Drawer-21_Profile_DrawerSideL_outline =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -305,9 +300,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_Drawer)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_Drawer)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_Drawer)
-(Begin operation: 21_T2_Profile_DrawerSideL_outline)
+(Begin operation: 21_Profile_DrawerSideL_outline)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X25.3921 Y5.6594 Z0.6693
@@ -424,11 +418,11 @@ G2 X16.5089 Y5.6995 Z-0.0079 I0.1370 J0.0000 F145.0000
 G1 X25.2953 Y5.6995 Z-0.0079 F145.0000
 G2 X25.3921 Y5.6594 Z-0.0079 I-0.0000 J-0.1370 F145.0000
 G0 X25.3921 Y5.6594 Z0.6693
-(Finish operation: 21_T2_Profile_DrawerSideL_outline)
+(Finish operation: 21_Profile_DrawerSideL_outline)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_Drawer-22_T2_Profile_DrawerSideL_outline_Finish =====)
+(===== J12_Drawer-22_Profile_DrawerSideL_outline_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -443,9 +437,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_Drawer)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_Drawer)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_Drawer)
-(Begin operation: 22_T2_Profile_DrawerSideL_outline_Finish)
+(Begin operation: 22_Profile_DrawerSideL_outline_Finish)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X25.3837 Y5.6509 Z0.6693
@@ -493,7 +486,7 @@ G2 X16.5089 Y5.6875 Z-0.0079 I0.1250 J-0.0000 F145.0000
 G1 X25.2953 Y5.6875 Z-0.0079 F145.0000
 G2 X25.3837 Y5.6509 Z-0.0079 I-0.0000 J-0.1250 F145.0000
 G0 X25.3837 Y5.6509 Z0.6693
-(Finish operation: 22_T2_Profile_DrawerSideL_outline_Finish)
+(Finish operation: 22_Profile_DrawerSideL_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40

@@ -1,5 +1,5 @@
 (P1b J12_BoxBackTop - PART Back: all its cuts in run order with ONE 1/4in COMPRESSION bit, T5. Zero Z on the SPOILBOARD.)
-(===== J12_BoxBackTop-01_T2_Pocket_Back_EndRabbetAndShelfDado =====)
+(===== J12_BoxBackTop-01_Pocket_Back_EndRabbetAndShelfDado =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -14,13 +14,11 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
-T5 M6
 M3 S18000
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 01_T2_Pocket_Back_EndRabbetAndShelfDado)
+(Begin operation: 01_Pocket_Back_EndRabbetAndShelfDado)
 (Machine units: in/min)
-(01_T2_Pocket_Back_EndRabbetAndShelfDado_base)
+(01_Pocket_Back_EndRabbetAndShelfDado_base)
 G0 Z0.6693
 G0 X0.5347 Y0.8236
 G0 X0.5347 Y0.8236 Z0.5906
@@ -144,11 +142,11 @@ G1 X15.4633 Y0.8346 Z0.2598 F145.0000
 G2 X15.4376 Y0.7551 Z0.2598 I-0.1335 J-0.0008 F145.0000
 G1 X15.6420 Y0.7551 Z0.2598 F145.0000
 G0 Z0.6693
-(Finish operation: 01_T2_Pocket_Back_EndRabbetAndShelfDado)
+(Finish operation: 01_Pocket_Back_EndRabbetAndShelfDado)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-02_T2_Pocket_Back_EndRabbetAndShelfDado_Finish =====)
+(===== J12_BoxBackTop-02_Pocket_Back_EndRabbetAndShelfDado_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -163,11 +161,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 02_T2_Pocket_Back_EndRabbetAndShelfDado_Finish)
+(Begin operation: 02_Pocket_Back_EndRabbetAndShelfDado_Finish)
 (Machine units: in/min)
-(02_T2_Pocket_Back_EndRabbetAndShelfDado_Finish)
+(02_Pocket_Back_EndRabbetAndShelfDado_Finish)
 (Compensated Tool Path. Diameter: 6.35)
 G0 Z0.6693
 G0 X0.6550 Y4.4695
@@ -193,11 +190,11 @@ G1 X15.6540 Y4.4695 Z0.2598 F145.0000
 G1 X15.4110 Y4.4695 Z0.2598 F145.0000
 G0 Z0.6693
 G0 Z0.6693
-(Finish operation: 02_T2_Pocket_Back_EndRabbetAndShelfDado_Finish)
+(Finish operation: 02_Pocket_Back_EndRabbetAndShelfDado_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-03_T2_Pocket_Back_EndRabbet =====)
+(===== J12_BoxBackTop-03_Pocket_Back_EndRabbet =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -212,11 +209,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 03_T2_Pocket_Back_EndRabbet)
+(Begin operation: 03_Pocket_Back_EndRabbet)
 (Machine units: in/min)
-(03_T2_Pocket_Back_EndRabbet_base)
+(03_Pocket_Back_EndRabbet_base)
 G0 Z0.6693
 G0 X0.5347 Y4.8394
 G0 X0.5347 Y4.8394 Z0.5906
@@ -326,11 +322,11 @@ G1 X15.4633 Y4.8504 Z0.2598 F145.0000
 G2 X15.4376 Y4.7709 Z0.2598 I-0.1335 J-0.0008 F145.0000
 G1 X15.6420 Y4.7709 Z0.2598 F145.0000
 G0 Z0.6693
-(Finish operation: 03_T2_Pocket_Back_EndRabbet)
+(Finish operation: 03_Pocket_Back_EndRabbet)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-04_T2_Pocket_Back_EndRabbet_Finish =====)
+(===== J12_BoxBackTop-04_Pocket_Back_EndRabbet_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -345,11 +341,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 04_T2_Pocket_Back_EndRabbet_Finish)
+(Begin operation: 04_Pocket_Back_EndRabbet_Finish)
 (Machine units: in/min)
-(04_T2_Pocket_Back_EndRabbet_Finish)
+(04_Pocket_Back_EndRabbet_Finish)
 (Compensated Tool Path. Diameter: 6.35)
 G0 Z0.6693
 G0 X0.6550 Y13.7569
@@ -375,11 +370,11 @@ G1 X15.6540 Y13.7569 Z0.2598 F145.0000
 G1 X15.4110 Y13.7569 Z0.2598 F145.0000
 G0 Z0.6693
 G0 Z0.6693
-(Finish operation: 04_T2_Pocket_Back_EndRabbet_Finish)
+(Finish operation: 04_Pocket_Back_EndRabbet_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-05_T2_Pocket_Back_ShelfDado =====)
+(===== J12_BoxBackTop-05_Pocket_Back_ShelfDado =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -394,11 +389,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 05_T2_Pocket_Back_ShelfDado)
+(Begin operation: 05_Pocket_Back_ShelfDado)
 (Machine units: in/min)
-(05_T2_Pocket_Back_ShelfDado_base)
+(05_Pocket_Back_ShelfDado_base)
 G0 Z0.6693
 G0 X15.5735 Y4.5828
 G0 X15.5735 Y4.5828 Z0.5906
@@ -474,11 +468,11 @@ G2 X15.5625 Y4.7134 Z0.2362 I-0.0792 J0.1083 F145.0000
 G1 X0.5034 Y4.7134 Z0.2362 F145.0000
 G2 X0.4239 Y4.7391 Z0.2362 I-0.0008 J0.1335 F145.0000
 G0 Z0.6693
-(Finish operation: 05_T2_Pocket_Back_ShelfDado)
+(Finish operation: 05_Pocket_Back_ShelfDado)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-06_T2_Pocket_Back_ShelfDado_Finish =====)
+(===== J12_BoxBackTop-06_Pocket_Back_ShelfDado_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -493,11 +487,10 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 06_T2_Pocket_Back_ShelfDado_Finish)
+(Begin operation: 06_Pocket_Back_ShelfDado_Finish)
 (Machine units: in/min)
-(06_T2_Pocket_Back_ShelfDado_Finish)
+(06_Pocket_Back_ShelfDado_Finish)
 (Compensated Tool Path. Diameter: 6.35)
 G0 Z0.6693
 G0 X15.6540 Y4.7657
@@ -513,11 +506,11 @@ G2 X15.6540 Y4.4627 Z0.2362 I0.0005 J-0.1230 F145.0000
 G1 X15.6540 Y4.7657 Z0.2362 F145.0000
 G0 Z0.6693
 G0 Z0.6693
-(Finish operation: 06_T2_Pocket_Back_ShelfDado_Finish)
+(Finish operation: 06_Pocket_Back_ShelfDado_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-11_T2_Profile_Back_outline =====)
+(===== J12_BoxBackTop-11_Profile_Back_outline =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -532,9 +525,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 11_T2_Profile_Back_outline)
+(Begin operation: 11_Profile_Back_outline)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X15.6594 Y13.7622 Z0.6693
@@ -643,11 +635,11 @@ G1 X13.4115 Y13.8024 Z-0.0079 F35.0000
 G1 X15.5625 Y13.8024 Z-0.0079 F145.0000
 G2 X15.6594 Y13.7622 Z-0.0079 I0.0000 J-0.1370 F145.0000
 G0 X15.6594 Y13.7622 Z0.6693
-(Finish operation: 11_T2_Profile_Back_outline)
+(Finish operation: 11_Profile_Back_outline)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_BoxBackTop-12_T2_Profile_Back_outline_Finish =====)
+(===== J12_BoxBackTop-12_Profile_Back_outline_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -662,9 +654,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_BoxBackTop)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_BoxBackTop)
-(Begin operation: 12_T2_Profile_Back_outline_Finish)
+(Begin operation: 12_Profile_Back_outline_Finish)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X15.6509 Y13.7537 Z0.6693
@@ -712,7 +703,7 @@ G1 X13.4115 Y13.7904 Z-0.0079 F90.0000
 G1 X15.5625 Y13.7904 Z-0.0079 F145.0000
 G2 X15.6509 Y13.7537 Z-0.0079 I-0.0000 J-0.1250 F145.0000
 G0 X15.6509 Y13.7537 Z0.6693
-(Finish operation: 12_T2_Profile_Back_outline_Finish)
+(Finish operation: 12_Profile_Back_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40

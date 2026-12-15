@@ -1,5 +1,5 @@
 (P1c J12_Shelf - PART Shelf: all its cuts in run order with ONE 1/4in COMPRESSION bit, T5. Zero Z on the SPOILBOARD.)
-(===== J12_Shelf-01_T2_Profile_Shelf_outline =====)
+(===== J12_Shelf-01_Profile_Shelf_outline =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -14,11 +14,9 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_Shelf)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_Shelf)
-(Begin toolchange)
-T5 M6
 M3 S18000
 (Finish operation: T5 1/4in COMPRESSION J12_Shelf)
-(Begin operation: 01_T2_Profile_Shelf_outline)
+(Begin operation: 01_Profile_Shelf_outline)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X16.8764 Y10.1338 Z0.6693
@@ -145,11 +143,11 @@ G1 X14.6285 Y10.1739 Z-0.0079 F35.0000
 G1 X16.7795 Y10.1739 Z-0.0079 F145.0000
 G2 X16.8764 Y10.1338 Z-0.0079 I0.0000 J-0.1370 F145.0000
 G0 X16.8764 Y10.1338 Z0.6693
-(Finish operation: 01_T2_Profile_Shelf_outline)
+(Finish operation: 01_Profile_Shelf_outline)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
-(===== J12_Shelf-02_T2_Profile_Shelf_outline_Finish =====)
+(===== J12_Shelf-02_Profile_Shelf_outline_Finish =====)
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: BreadBox_CAM_12mm.FCStd)
@@ -164,9 +162,8 @@ G54
 (Begin operation: T5 1/4in COMPRESSION J12_Shelf)
 (Machine units: in/min)
 (T5 1/4in COMPRESSION J12_Shelf)
-(Begin toolchange)
 (Finish operation: T5 1/4in COMPRESSION J12_Shelf)
-(Begin operation: 02_T2_Profile_Shelf_outline_Finish)
+(Begin operation: 02_Profile_Shelf_outline_Finish)
 (Machine units: in/min)
 G0 Z0.6693
 G0 X16.8679 Y10.1253 Z0.6693
@@ -220,7 +217,7 @@ G1 X14.6285 Y10.1619 Z-0.0079 F90.0000
 G1 X16.7795 Y10.1619 Z-0.0079 F145.0000
 G2 X16.8679 Y10.1253 Z-0.0079 I-0.0000 J-0.1250 F145.0000
 G0 X16.8679 Y10.1253 Z0.6693
-(Finish operation: 02_T2_Profile_Shelf_outline_Finish)
+(Finish operation: 02_Profile_Shelf_outline_Finish)
 (Begin postamble)
 G0 Z0.6693
 G17 G54 G90 G80 G40
