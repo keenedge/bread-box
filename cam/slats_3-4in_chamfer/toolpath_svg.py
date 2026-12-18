@@ -1,0 +1,32 @@
+"""Write toolpaths.svg: the real tool-centre paths from the NC files, 1:1 in mm, for import into VCarve.
+Origin = lower-left of the blank (SVG Y is flipped so it imports with Y up). Layers: Stock, T6_VBIT_centreline,
+T5_COMPRESSION_centreline, Slat_edges (reference)."""
+import os, re
+d = os.path.dirname(os.path.abspath(__file__)); IN = 25.4
+SX, SY = 19 * IN, 5.875 * IN
+def cuts(fn):
+    x = y = None; out = []
+    for ln in open(os.path.join(d, fn)):
+        if ln.startswith("("): continue
+        v = {k: float(n) * IN for k, n in re.findall(r"([XYZ])(-?[\d.]+)", ln)}
+        nx, ny = v.get("X", x), v.get("Y", y)
+        if ln.startswith("G1") and (nx, ny) != (x, y): out.append((x, y, nx, ny))
+        x, y = nx, ny
+    return sorted({(min(a, c), b, max(a, c), e) for a, b, c, e in out})   # unique XY paths (depth passes overlap)
+Y = lambda y: SY - y
+def layer(name, col, paths):
+    s = [f'<g id="{name}" inkscape:groupmode="layer" inkscape:label="{name}" fill="none" stroke="{col}" stroke-width="0.2">']
+    s += [f'<path d="M {a:.4f} {Y(b):.4f} L {c:.4f} {Y(e):.4f}"/>' for a, b, c, e in paths]
+    return s + ["</g>"]
+V = cuts("1_of_2_T6_VBIT.nc"); E = cuts("2_of_2_T5_COMPRESSION.nc")
+R = 0.125 * IN
+edges = [(V[0][0], y + s * R, V[0][2], y + s * R) for _, y, _, _ in E for s in (-1, 1)]
+o = ['<?xml version="1.0" encoding="UTF-8"?>',
+     f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
+     f'width="{SX:.3f}mm" height="{SY:.3f}mm" viewBox="0 0 {SX:.3f} {SY:.3f}">',
+     f'<g id="Stock" inkscape:groupmode="layer" inkscape:label="Stock" fill="none" stroke="black" stroke-width="0.2">'
+     f'<rect x="0" y="0" width="{SX:.3f}" height="{SY:.3f}"/></g>']
+o += layer("T6_VBIT_centreline", "#e08000", V) + layer("T5_COMPRESSION_centreline", "#0000ff", E) + layer("Slat_edges_reference", "#999999", edges)
+o.append("</svg>")
+open(os.path.join(d, "toolpaths.svg"), "w").write("\n".join(o) + "\n")
+print(len(V), len(E), V[0], E[0])
