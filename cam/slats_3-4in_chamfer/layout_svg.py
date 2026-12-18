@@ -25,7 +25,7 @@ W = SX * S + 2 * M + 60; H0 = SY * S
 px = lambda x: M + x * S; py = lambda y: M + H0 - y * S        # Y up
 o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H0 + 230:.0f}" font-family="sans-serif" font-size="12">',
      '<rect width="100%" height="100%" fill="white"/>',
-     f'<text x="{M}" y="20" font-size="15" font-weight="bold">3/4in x 7mm slats, 1mm x 45deg chamfer: 5 7/8 x 19in x 7mm blank (top view, X0 Y0 lower-left)</text>',
+     f'<text x="{M}" y="20" font-size="15" font-weight="bold">3/4in x 7mm slats, 2mm x 45deg chamfer: 5 7/8 x 19in x 7mm blank (top view, X0 Y0 lower-left)</text>',
      f'<rect x="{px(0)}" y="{py(SY)}" width="{SX*S}" height="{H0}" fill="#f3e3c3" stroke="black"/>']
 lines = sorted({round(s[2], 3) for s in ecut})
 for y in lines:
@@ -70,6 +70,6 @@ for y in cuts:
     o.append(f'<polyline points="{X(y-vhalf):.1f},{Z(SZ):.1f} {X(y):.1f},{Z(vdeep):.1f} {X(y+vhalf):.1f},{Z(SZ):.1f}" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>')
     o.append(f'<rect x="{X(y-R):.1f}" y="{Z(SZ):.1f}" width="{2*R*k:.1f}" height="{(SZ+0.2)*k:.1f}" fill="none" stroke="#333" stroke-dasharray="2 2"/>')
 o.append(f'<line x1="{X(0)}" y1="{Z(0)}" x2="{X(sec_w)}" y2="{Z(0)}" stroke="#888"/><text x="{X(sec_w)+6}" y="{Z(0)+4}" font-size="10">Z0 spoilboard</text>')
-o.append(f'<text x="{X(cuts[1])}" y="{Z(SZ)-8}" text-anchor="middle" font-size="10">1 mm x 45deg chamfer each edge</text>')
+o.append(f'<text x="{X(cuts[1])}" y="{Z(SZ)-8}" text-anchor="middle" font-size="10">2 mm x 45deg chamfer each edge</text>')
 o.append('</svg>')
 open(os.path.join(d, "layout.svg"), "w").write("\n".join(o))

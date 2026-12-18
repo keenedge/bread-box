@@ -1,7 +1,7 @@
-(P4_Slat19_Chamfer1_90V: file 2 of 2, T5 1/4in compression only)
+(P4_Slat19_Chamfer2_90V: file 2 of 2, T5 1/4in compression only)
 (Stock 5 7/8 x 19in x 7mm. Z0 = TOP OF THE SPOILBOARD. X0 Y0 = lower-left corner of the blank, X along the 19in.)
 (Gap lines at Y 11.11 36.51 61.91 87.31 112.71 138.11 mm, tool centre X 20.0 to 462.6 mm: hold the blank outside X 15 and 468)
-(5 slats 19.05mm / 0.750in wide, 1mm x 45deg chamfer both top edges. Slat edges start at Y 14.29 39.69 65.09 90.49 115.89 mm)
+(5 slats 19.05mm / 0.750in wide, 2mm x 45deg chamfer both top edges. Slat edges start at Y 14.29 39.69 65.09 90.49 115.89 mm)
 (Slats stay joined by ~17mm at each end: crosscut to length. Outer 7.9mm strips each side are waste.)
 (Run after file 1. Do not move the blank. Load T5, re-zero Z on the spoilboard.)
 G17 G54 G40 G80 G90 G94 G20

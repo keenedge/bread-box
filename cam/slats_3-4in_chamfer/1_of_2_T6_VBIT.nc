@@ -1,9 +1,9 @@
-(P4_Slat19_Chamfer1_90V: file 1 of 2, T6 90deg V-bit only (needs >= 9mm / 3/8in cutting diameter))
+(P4_Slat19_Chamfer2_90V: file 1 of 2, T6 90deg V-bit only (needs >= 10.5mm / 7/16in cutting diameter))
 (Stock 5 7/8 x 19in x 7mm. Z0 = TOP OF THE SPOILBOARD. X0 Y0 = lower-left corner of the blank, X along the 19in.)
 (Gap lines at Y 11.11 36.51 61.91 87.31 112.71 138.11 mm, tool centre X 20.0 to 462.6 mm: hold the blank outside X 15 and 468)
-(5 slats 19.05mm / 0.750in wide, 1mm x 45deg chamfer both top edges. Slat edges start at Y 14.29 39.69 65.09 90.49 115.89 mm)
+(5 slats 19.05mm / 0.750in wide, 2mm x 45deg chamfer both top edges. Slat edges start at Y 14.29 39.69 65.09 90.49 115.89 mm)
 (Slats stay joined by ~17mm at each end: crosscut to length. Outer 7.9mm strips each side are waste.)
-(V tip Z 2.825mm = 4.175mm below the top: V is 8.35mm wide = 1/4in slot + 1mm chamfer each side)
+(V tip Z 1.825mm = 5.175mm below the top: V is 10.35mm wide = 1/4in slot + 2mm chamfer each side)
 G17 G54 G40 G80 G90 G94 G20
 G0 Z0.5118
 M5
@@ -12,57 +12,69 @@ M3 S18000
 MSG T6 VBIT ZERO Z ON SPOILBOARD
 G0 X0.7874 Y0.4375
 G0 Z0.3543
-G1 Z0.1969 F20.0
+G1 Z0.2244 F20.0
 G1 X18.2126 F60.0
-G1 Z0.1417 F20.0
+G1 Z0.1732 F20.0
 G1 X0.7874 F60.0
-G1 Z0.1112 F20.0
+G1 Z0.1220 F20.0
 G1 X18.2126 F60.0
+G1 Z0.0719 F20.0
+G1 X0.7874 F60.0
 G0 Z0.5118
 G0 X0.7874 Y1.4375
 G0 Z0.3543
-G1 Z0.1969 F20.0
+G1 Z0.2244 F20.0
 G1 X18.2126 F60.0
-G1 Z0.1417 F20.0
+G1 Z0.1732 F20.0
 G1 X0.7874 F60.0
-G1 Z0.1112 F20.0
+G1 Z0.1220 F20.0
 G1 X18.2126 F60.0
+G1 Z0.0719 F20.0
+G1 X0.7874 F60.0
 G0 Z0.5118
 G0 X0.7874 Y2.4375
 G0 Z0.3543
-G1 Z0.1969 F20.0
+G1 Z0.2244 F20.0
 G1 X18.2126 F60.0
-G1 Z0.1417 F20.0
+G1 Z0.1732 F20.0
 G1 X0.7874 F60.0
-G1 Z0.1112 F20.0
+G1 Z0.1220 F20.0
 G1 X18.2126 F60.0
+G1 Z0.0719 F20.0
+G1 X0.7874 F60.0
 G0 Z0.5118
 G0 X0.7874 Y3.4375
 G0 Z0.3543
-G1 Z0.1969 F20.0
+G1 Z0.2244 F20.0
 G1 X18.2126 F60.0
-G1 Z0.1417 F20.0
+G1 Z0.1732 F20.0
 G1 X0.7874 F60.0
-G1 Z0.1112 F20.0
+G1 Z0.1220 F20.0
 G1 X18.2126 F60.0
+G1 Z0.0719 F20.0
+G1 X0.7874 F60.0
 G0 Z0.5118
 G0 X0.7874 Y4.4375
 G0 Z0.3543
-G1 Z0.1969 F20.0
+G1 Z0.2244 F20.0
 G1 X18.2126 F60.0
-G1 Z0.1417 F20.0
+G1 Z0.1732 F20.0
 G1 X0.7874 F60.0
-G1 Z0.1112 F20.0
+G1 Z0.1220 F20.0
 G1 X18.2126 F60.0
+G1 Z0.0719 F20.0
+G1 X0.7874 F60.0
 G0 Z0.5118
 G0 X0.7874 Y5.4375
 G0 Z0.3543
-G1 Z0.1969 F20.0
+G1 Z0.2244 F20.0
 G1 X18.2126 F60.0
-G1 Z0.1417 F20.0
+G1 Z0.1732 F20.0
 G1 X0.7874 F60.0
-G1 Z0.1112 F20.0
+G1 Z0.1220 F20.0
 G1 X18.2126 F60.0
+G1 Z0.0719 F20.0
+G1 X0.7874 F60.0
 G0 Z0.5118
 G0 Z0.5118
 M5

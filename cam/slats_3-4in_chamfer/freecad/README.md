@@ -8,12 +8,12 @@
 
 | File | Tool | Op |
 |---|---|---|
-| `1_of_2_T6_VBIT_freecad.nc` | T6 90deg V-bit | Engrave on the centrelines, tip to Z 2.825 (4.175 deep) in 3 steps, 60 / 20 in/min |
+| `1_of_2_T6_VBIT_freecad.nc` | T6 90deg V-bit | Engrave on the centrelines, tip to Z 1.825 (5.175 deep) in 4 steps, 60 / 20 in/min |
 | `2_of_2_T5_COMPRESSION_freecad.nc` | T5 1/4in compression | Engrave on the same centrelines, through to Z -0.2 in 3 steps, 78.7 / 35 in/min |
 
-The V runs on the slot centreline, so it is 8.35mm wide at the top: the 6.35mm slot plus 1mm of 45deg chamfer on
+The V runs on the slot centreline, so it is 10.35mm wide at the top: the 6.35mm slot plus 2mm of 45deg chamfer on
 **both** edges. A section of the model at X 240 confirms the chamfer on each side of every slot.
-Same toolpath as the hand-written `../1_of_2_T6_VBIT.nc` / `../2_of_2_T5_COMPRESSION.nc`; only the step-down heights differ.
+Same toolpath as the hand-written `../1_of_2_T6_VBIT.nc` / `../2_of_2_T5_COMPRESSION.nc`; only the step-down heights differ. Chamfer changed from 1mm to 2mm on 2026-12-18 (Max).
 
 Posted with FreeCAD's `refactored_masso_g3` post, inch output. It emits `G43 Hn` after each tool change and no
 `MSG` prompt: zero Z on the spoilboard for each tool as before.

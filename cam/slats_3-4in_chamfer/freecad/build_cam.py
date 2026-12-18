@@ -1,8 +1,8 @@
 """CAM job for the slat panel (run in FreeCAD after build_model.py, document SlatPanel_3_4in_Chamfer).
 
-Op 1  T6 90deg V-bit, Engrave on the six gap centrelines, tip to Z 2.825 (4.175mm deep) in 3 steps.
-      Running on the centreline is what chamfers BOTH slot edges: the V is 8.35mm wide at the top,
-      the 1/4in slot is 6.35mm, so 1mm of 45deg chamfer is left on each side.
+Op 1  T6 90deg V-bit, Engrave on the six gap centrelines, tip to Z 1.825 (5.175mm deep) in 4 steps.
+      Running on the centreline is what chamfers BOTH slot edges: the V is 10.35mm wide at the top,
+      the 1/4in slot is 6.35mm, so 2mm of 45deg chamfer is left on each side.
 Op 2  T5 1/4in compression, Engrave on the same centrelines, through to Z -0.2 in 3 steps.
 Posts one file per tool with the MASSO G3 post, inch output.
 """
@@ -90,7 +90,7 @@ def build():
     job.Proxy.addToolController(tc5)
 
     lines = [o for o in doc.getObject("GapCentrelines").Group]
-    engrave(job, "Op1_VChamfer_T6", tc6, lines, STOCK_Z - 4.175, 1.4)
+    engrave(job, "Op1_VChamfer_T6", tc6, lines, STOCK_Z - 5.175, 1.3)
     engrave(job, "Op2_Split_T5", tc5, lines, -0.2, 2.4)
     doc.recompute()
     return job
