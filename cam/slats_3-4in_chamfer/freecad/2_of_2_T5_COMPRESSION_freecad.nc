@@ -1,7 +1,7 @@
 (Exported by FreeCAD)
 (Post Processor: refactored_masso_g3_post)
 (Cam File: SlatPanel_3-4in_Chamfer.FCStd)
-(Output Time: 2026-12-18 00:35:50.852074)
+(Output Time: 2026-12-18 00:49:51.768518)
 (Begin preamble)
 G17 G54 G40 G49 G80 G90
 G20
@@ -11,7 +11,7 @@ G20
 (Begin toolchange)
 M5
 T5 M6
-G43 H5
+MSG T5 COMPRESSION ZERO Z ON SPOILBOARD
 M3 S18000
 (Finish operation: TC_T5_Compression)
 (Begin operation: Fixture)

@@ -30,7 +30,19 @@ from Path.Post.Processor import PostProcessorFactory
 post = PostProcessorFactory.get_post_processor(job, job.PostProcessor)
 sections = post.export()
 names = {6: "1_of_2_T6_VBIT_freecad.nc", 5: "2_of_2_T5_COMPRESSION_freecad.nc"}
+MSG = {6: "MSG T6 VBIT ZERO Z ON SPOILBOARD", 5: "MSG T5 COMPRESSION ZERO Z ON SPOILBOARD"}
 for sec_name, gcode in sections:        # split by tool: section name is the tool number
-    fn = os.path.join(B, names[int(sec_name)])
+    tn = int(sec_name)
+    fn = os.path.join(B, names[tn])
+    # Onefinity Elite (MASSO G3): match the hand-written files that run on it. No G43 tool-length
+    # offset (Z is zeroed on the spoilboard for each tool), and a MSG prompt after the tool change.
+    out = []
+    for ln in gcode.splitlines():
+        if ln.startswith("G43"):
+            continue
+        out.append(ln)
+        if ln.startswith(f"T{tn} M6"):
+            out.append(MSG[tn])
+    gcode = "\n".join(out) + "\n"
     open(fn, "w", newline="\r\n").write(gcode)
     print("wrote", sec_name, "->", fn, len(gcode.splitlines()), "lines")
