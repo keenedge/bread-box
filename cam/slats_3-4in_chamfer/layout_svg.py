@@ -7,7 +7,7 @@ def moves(fn):
     x = y = z = None; segs = []
     for ln in open(os.path.join(d, fn)):
         if ln.startswith("("): continue
-        g = re.match(r"G([01])\b", ln)
+        g = re.match(r"G([0123])\b", ln)
         v = {k: float(n) * IN for k, n in re.findall(r"([XYZ])(-?[\d.]+)", ln)}
         if not g or not v: continue
         nx, ny, nz = v.get("X", x), v.get("Y", y), v.get("Z", z)
@@ -18,7 +18,10 @@ def moves(fn):
 V = moves("1_of_2_T6_VBIT.nc"); E = moves("2_of_2_T5_COMPRESSION.nc")
 vcut = [s for s in V if s[0] == "1" and s[2] == s[5] and s[1] != s[4]]
 ecut = [s for s in E if s[0] == "1" and s[2] == s[5] and s[1] != s[4]]
-vdeep = min(s[3] for s in vcut); vhalf = SZ - vdeep           # 90deg V half width at top
+vdeep = min(s[3] for s in vcut)
+_gaps = sorted({round(s[2], 3) for s in ecut})
+voff = min(abs(s[2] - g) for s in vcut for g in _gaps)          # V loop offset from the gap centreline
+vhalf = voff + (SZ - vdeep)                                     # 90deg V: outer edge of the chamfer at the top
 R = 0.125 * IN
 S, M = 2.0, 30                                                  # px per mm, margin
 W = SX * S + 2 * M + 60; H0 = SY * S
@@ -41,8 +44,9 @@ for i in range(len(lines) - 1):
 xa = min(min(s[1], s[4]) for s in ecut)
 o.append(f'<text x="{px(2)}" y="{py(SY/2)}" font-size="10" transform="rotate(-90 {px(4)} {py(SY/2)})">bridge ~{xa-R:.0f}mm</text>')
 y = py(0) + 22
-for c, t in [("#2bd", "tool centreline (both files, X 38.1 to 444.5 mm = 16in, centred)"), ("#e39b3b", f"file 1, T6 90deg V-bit: {2*vhalf:.2f} mm wide at the top, tip Z {vdeep:.3f} mm, 4 passes"),
-             ("#333", "file 2, T5 1/4in compression: through to Z -0.2 mm, 4 passes")]:
+for c, t in [("#2bd", "T5 tool centreline, X 38.1 to 444.5 mm = 16in, centred (T6 loops round the slot)"),
+             ("#e39b3b", f"file 1, T6 90deg V-bit loop {voff:.3f} mm each side of the centreline, tip Z {vdeep:.3f} mm, 2 passes: chamfer {2*vhalf:.2f} mm across"),
+             ("#333", "file 2, T5 1/4in compression: through to Z -0.2 mm, 3 passes")]:
     o.append(f'<rect x="{M}" y="{y-10}" width="22" height="10" fill="{c}"/><text x="{M+30}" y="{y}">{t}</text>'); y += 18
 # end section, scaled up, first two gaps
 k = 8.0; y0 = y + 30; ox = M
@@ -67,7 +71,9 @@ for i in range(0, len(edges), 2):
     poly.append((b, 0))
     o.append('<polygon points="' + " ".join(f"{X(p):.1f},{Z(q):.1f}" for p, q in poly) + '" fill="#f3e3c3" stroke="black"/>')
 for y in cuts:
-    o.append(f'<polyline points="{X(y-vhalf):.1f},{Z(SZ):.1f} {X(y):.1f},{Z(vdeep):.1f} {X(y+vhalf):.1f},{Z(SZ):.1f}" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>')
+    h = SZ - vdeep
+    for c in (y - voff, y + voff):    # the V-bit at each side of its loop
+        o.append(f'<polyline points="{X(c-h):.1f},{Z(SZ):.1f} {X(c):.1f},{Z(vdeep):.1f} {X(c+h):.1f},{Z(SZ):.1f}" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>')
     o.append(f'<rect x="{X(y-R):.1f}" y="{Z(SZ):.1f}" width="{2*R*k:.1f}" height="{(SZ+0.2)*k:.1f}" fill="none" stroke="#333" stroke-dasharray="2 2"/>')
 o.append(f'<line x1="{X(0)}" y1="{Z(0)}" x2="{X(sec_w)}" y2="{Z(0)}" stroke="#888"/><text x="{X(sec_w)+6}" y="{Z(0)+4}" font-size="10">Z0 spoilboard</text>')
 o.append(f'<text x="{X(cuts[1])}" y="{Z(SZ)-8}" text-anchor="middle" font-size="10">2 mm x 45deg chamfer each edge</text>')

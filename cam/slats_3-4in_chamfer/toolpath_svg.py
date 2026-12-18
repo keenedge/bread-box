@@ -1,5 +1,5 @@
 """Write toolpaths.svg: the real tool-centre paths from the NC files, 1:1 in mm, for import into VCarve.
-Origin = lower-left of the blank (SVG Y is flipped so it imports with Y up). Layers: Stock, T6_VBIT_centreline,
+Origin = lower-left of the blank (SVG Y is flipped so it imports with Y up). Layers: Stock, T6_VBIT_loop,
 T5_COMPRESSION_centreline, Slat_edges (reference), Slot_outlines_closed (for a VCarve Chamfer toolpath: both sides of each slot)."""
 import os, re
 d = os.path.dirname(os.path.abspath(__file__)); IN = 25.4
@@ -30,7 +30,12 @@ def slot(a, y, c):   # closed 1/4in slot outline (stadium), the slat edges that 
     t, b = Y(y + R), Y(y - R)
     return f'<path d="M {a:.4f} {t:.4f} L {c:.4f} {t:.4f} A {R:.4f} {R:.4f} 0 0 1 {c:.4f} {b:.4f} L {a:.4f} {b:.4f} A {R:.4f} {R:.4f} 0 0 1 {a:.4f} {t:.4f} Z"/>'
 o += ['<g id="Slot_outlines_closed" inkscape:groupmode="layer" inkscape:label="Slot_outlines_closed" fill="none" stroke="#008000" stroke-width="0.2">'] + [slot(a, y, c) for a, y, c, _ in E] + ["</g>"]
-o += layer("T6_VBIT_centreline", "#e08000", V) + layer("T5_COMPRESSION_centreline", "#0000ff", E) + layer("Slat_edges_reference", "#999999", edges)
+VOFF = min(abs(b - e) for _, b, _, _ in V for _, e, _, _ in E)   # T6 loop offset from the slot centreline
+def loop(a, y, c, r):   # closed stadium of radius r round the slot centreline (the T6 tool-centre loop)
+    t, b = Y(y + r), Y(y - r)
+    return f'<path d="M {a:.4f} {b:.4f} L {c:.4f} {b:.4f} A {r:.4f} {r:.4f} 0 0 0 {c:.4f} {t:.4f} L {a:.4f} {t:.4f} A {r:.4f} {r:.4f} 0 0 0 {a:.4f} {b:.4f} Z"/>'
+o += ['<g id="T6_VBIT_loop" inkscape:groupmode="layer" inkscape:label="T6_VBIT_loop" fill="none" stroke="#e08000" stroke-width="0.2">'] + [loop(a, y, c, VOFF) for a, y, c, _ in E] + ["</g>"]
+o += layer("T5_COMPRESSION_centreline", "#0000ff", E) + layer("Slat_edges_reference", "#999999", edges)
 o.append("</svg>")
 open(os.path.join(d, "toolpaths.svg"), "w").write("\n".join(o) + "\n")
 print(len(V), len(E), V[0], E[0])

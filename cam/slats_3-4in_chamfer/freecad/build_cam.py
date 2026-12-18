@@ -1,8 +1,9 @@
 """CAM job for the slat panel (run in FreeCAD after build_model.py, document SlatPanel_3_4in_Chamfer).
 
-Op 1  T6 90deg V-bit, Engrave on the six gap centrelines, tip to Z 1.825 (5.175mm deep) in 4 steps.
-      Running on the centreline is what chamfers BOTH slot edges: the V is 10.35mm wide at the top,
-      the 1/4in slot is 6.35mm, so 2mm of 45deg chamfer is left on each side.
+Op 1  T6 3/8in 90deg V-bit, Engrave on a closed loop round each slot (2.675mm each side of the gap
+      centreline, tip 0.5mm inside the slot edge), tip to Z 4.5 (2.5mm deep) in 2 steps.
+      The loop chamfers BOTH long slot edges and the round ends 2 x 2mm at 45deg. (A centreline V would
+      need a 10.35mm wide V, too big for the 3/8in bit.)
 Op 2  T5 1/4in compression, Engrave on the same centrelines, through to Z -0.2 in 3 steps.
 Posts one file per tool with the MASSO G3 post, inch output.
 """
@@ -78,9 +79,9 @@ def build():
         job.Tools.Group = g
         doc.removeObject(tc.Name)
 
-    vbit = ToolBit.from_dict({"name": "T6 90deg V-bit", "shape": "v-bit.fcstd", "parameter": {
-        "Diameter": "12.7 mm", "CuttingEdgeAngle": "90 deg", "TipDiameter": "0 mm",
-        "CuttingEdgeHeight": "6.35 mm", "Length": "50 mm", "ShankDiameter": "6.35 mm", "Flutes": 2}})
+    vbit = ToolBit.from_dict({"name": "T6 3/8in 90deg V-bit", "shape": "v-bit.fcstd", "parameter": {
+        "Diameter": "9.525 mm", "CuttingEdgeAngle": "90 deg", "TipDiameter": "0 mm",
+        "CuttingEdgeHeight": "4.7625 mm", "Length": "50 mm", "ShankDiameter": "6.35 mm", "Flutes": 2}})
     comp = ToolBit.from_dict({"name": "T5 1/4in compression", "shape": "endmill.fcstd", "parameter": {
         "Diameter": "6.35 mm", "CuttingEdgeHeight": "22 mm", "Length": "50 mm",
         "ShankDiameter": "6.35 mm", "Flutes": 2}})
@@ -90,7 +91,8 @@ def build():
     job.Proxy.addToolController(tc5)
 
     lines = [o for o in doc.getObject("GapCentrelines").Group]
-    engrave(job, "Op1_VChamfer_T6", tc6, lines, STOCK_Z - 5.175, 1.3)
+    loops = [o for o in doc.getObject("VBitLoops").Group]
+    engrave(job, "Op1_VChamfer_T6", tc6, loops, STOCK_Z - 2.5, 1.25)
     engrave(job, "Op2_Split_T5", tc5, lines, -0.2, 2.4)
     doc.recompute()
     return job

@@ -2,27 +2,27 @@
 <rect width="100%" height="100%" fill="white"/>
 <text x="30" y="20" font-size="15" font-weight="bold">3/4in x 7mm slats, 2mm x 45deg chamfer: 5 7/8 x 19in x 7mm blank (top view, X0 Y0 lower-left)</text>
 <rect x="30.0" y="30.0" width="965.1999999999999" height="298.45" fill="#f3e3c3" stroke="black"/>
-<rect x="95.85251999999998" y="295.87852" width="833.49496" height="20.694960000000002" rx="10.347480000000001" fill="#e39b3b"/>
+<rect x="95.85352000000002" y="295.87952" width="833.4929599999999" height="20.692959999999953" rx="10.346479999999977" fill="#e39b3b"/>
 <rect x="99.85" y="299.876" width="825.5" height="12.7" rx="6.35" fill="#333"/>
 <line x1="106.19999999999999" y1="306.226" x2="919.0" y2="306.226" stroke="#2bd" stroke-width="1" stroke-dasharray="6 3"/>
 <text x="999.1999999999999" y="310.226" font-size="10">Y 11.11</text>
-<rect x="95.85251999999998" y="245.07851999999997" width="833.49496" height="20.694960000000002" rx="10.347480000000001" fill="#e39b3b"/>
+<rect x="95.85352000000002" y="245.07952" width="833.4929599999999" height="20.692959999999953" rx="10.346479999999977" fill="#e39b3b"/>
 <rect x="99.85" y="249.076" width="825.5" height="12.7" rx="6.35" fill="#333"/>
 <line x1="106.19999999999999" y1="255.426" x2="919.0" y2="255.426" stroke="#2bd" stroke-width="1" stroke-dasharray="6 3"/>
 <text x="999.1999999999999" y="259.426" font-size="10">Y 36.51</text>
-<rect x="95.85251999999998" y="194.27852" width="833.49496" height="20.694960000000002" rx="10.347480000000001" fill="#e39b3b"/>
+<rect x="95.85352000000002" y="194.27952000000002" width="833.4929599999999" height="20.692959999999953" rx="10.346479999999977" fill="#e39b3b"/>
 <rect x="99.85" y="198.27599999999998" width="825.5" height="12.7" rx="6.35" fill="#333"/>
 <line x1="106.19999999999999" y1="204.62599999999998" x2="919.0" y2="204.62599999999998" stroke="#2bd" stroke-width="1" stroke-dasharray="6 3"/>
 <text x="999.1999999999999" y="208.62599999999998" font-size="10">Y 61.91</text>
-<rect x="95.85251999999998" y="143.47852" width="833.49496" height="20.694960000000002" rx="10.347480000000001" fill="#e39b3b"/>
+<rect x="95.85352000000002" y="143.47952" width="833.4929599999999" height="20.692959999999953" rx="10.346479999999977" fill="#e39b3b"/>
 <rect x="99.85" y="147.476" width="825.5" height="12.7" rx="6.35" fill="#333"/>
 <line x1="106.19999999999999" y1="153.826" x2="919.0" y2="153.826" stroke="#2bd" stroke-width="1" stroke-dasharray="6 3"/>
 <text x="999.1999999999999" y="157.826" font-size="10">Y 87.31</text>
-<rect x="95.85251999999998" y="92.67851999999999" width="833.49496" height="20.694960000000002" rx="10.347480000000001" fill="#e39b3b"/>
+<rect x="95.85352000000002" y="92.67952" width="833.4929599999999" height="20.692959999999953" rx="10.346479999999977" fill="#e39b3b"/>
 <rect x="99.85" y="96.67599999999999" width="825.5" height="12.7" rx="6.35" fill="#333"/>
 <line x1="106.19999999999999" y1="103.02599999999998" x2="919.0" y2="103.02599999999998" stroke="#2bd" stroke-width="1" stroke-dasharray="6 3"/>
 <text x="999.1999999999999" y="107.02599999999998" font-size="10">Y 112.71</text>
-<rect x="95.85251999999998" y="41.87851999999998" width="833.49496" height="20.694960000000002" rx="10.347480000000001" fill="#e39b3b"/>
+<rect x="95.85352000000002" y="41.879520000000014" width="833.4929599999999" height="20.692959999999953" rx="10.346479999999977" fill="#e39b3b"/>
 <rect x="99.85" y="45.875999999999976" width="825.5" height="12.7" rx="6.35" fill="#333"/>
 <line x1="106.19999999999999" y1="52.226" x2="919.0" y2="52.226" stroke="#2bd" stroke-width="1" stroke-dasharray="6 3"/>
 <text x="999.1999999999999" y="56.226" font-size="10">Y 138.11</text>
@@ -32,19 +32,22 @@
 <text x="512.5999999999999" y="132.426" text-anchor="middle" font-size="11">slat 4: 19.05 mm (3/4in)</text>
 <text x="512.5999999999999" y="81.62599999999998" text-anchor="middle" font-size="11">slat 5: 19.05 mm (3/4in)</text>
 <text x="34.0" y="179.225" font-size="10" transform="rotate(-90 38.0 179.225)">bridge ~35mm</text>
-<rect x="30" y="340.45" width="22" height="10" fill="#2bd"/><text x="60" y="350.45">tool centreline (both files, X 38.1 to 444.5 mm = 16in, centred)</text>
-<rect x="30" y="358.45" width="22" height="10" fill="#e39b3b"/><text x="60" y="368.45">file 1, T6 90deg V-bit: 10.35 mm wide at the top, tip Z 1.826 mm, 4 passes</text>
-<rect x="30" y="376.45" width="22" height="10" fill="#333"/><text x="60" y="386.45">file 2, T5 1/4in compression: through to Z -0.2 mm, 4 passes</text>
+<rect x="30" y="340.45" width="22" height="10" fill="#2bd"/><text x="60" y="350.45">T5 tool centreline, X 38.1 to 444.5 mm = 16in, centred (T6 loops round the slot)</text>
+<rect x="30" y="358.45" width="22" height="10" fill="#e39b3b"/><text x="60" y="368.45">file 1, T6 90deg V-bit loop 2.674 mm each side of the centreline, tip Z 4.501 mm, 2 passes: chamfer 10.35 mm across</text>
+<rect x="30" y="376.45" width="22" height="10" fill="#333"/><text x="60" y="386.45">file 2, T5 1/4in compression: through to Z -0.2 mm, 3 passes</text>
 <text x="30" y="422.45" font-weight="bold">End section, 8x scale (Y left to right, Z up), from Y 0 to Y 77</text>
 <polygon points="30.0,500.4 30.0,444.4 77.5,444.4 93.5,460.4 93.5,500.4" fill="#f3e3c3" stroke="black"/>
 <polygon points="144.3,500.4 144.3,460.4 160.3,444.4 280.7,444.4 296.7,460.4 296.7,500.4" fill="#f3e3c3" stroke="black"/>
 <polygon points="347.5,500.4 347.5,460.4 363.5,444.4 483.9,444.4 499.9,460.4 499.9,500.4" fill="#f3e3c3" stroke="black"/>
 <polygon points="550.7,500.4 550.7,460.4 566.7,444.4 645.3,444.4 645.3,500.4" fill="#f3e3c3" stroke="black"/>
-<polyline points="77.5,444.4 118.9,485.8 160.3,444.4" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>
+<polyline points="77.5,444.4 97.5,464.4 117.5,444.4" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>
+<polyline points="120.3,444.4 140.3,464.4 160.3,444.4" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>
 <rect x="93.5" y="444.4" width="50.8" height="57.6" fill="none" stroke="#333" stroke-dasharray="2 2"/>
-<polyline points="280.7,444.4 322.1,485.8 363.5,444.4" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>
+<polyline points="280.7,444.4 300.7,464.4 320.7,444.4" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>
+<polyline points="323.5,444.4 343.5,464.4 363.5,444.4" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>
 <rect x="296.7" y="444.4" width="50.8" height="57.6" fill="none" stroke="#333" stroke-dasharray="2 2"/>
-<polyline points="483.9,444.4 525.3,485.8 566.7,444.4" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>
+<polyline points="483.9,444.4 503.9,464.4 523.9,444.4" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>
+<polyline points="526.7,444.4 546.7,464.4 566.7,444.4" fill="none" stroke="#e39b3b" stroke-dasharray="4 3"/>
 <rect x="499.9" y="444.4" width="50.8" height="57.6" fill="none" stroke="#333" stroke-dasharray="2 2"/>
 <line x1="30.0" y1="500.45" x2="645.296" y2="500.45" stroke="#888"/><text x="651.296" y="504.45" font-size="10">Z0 spoilboard</text>
 <text x="322.096" y="436.45" text-anchor="middle" font-size="10">2 mm x 45deg chamfer each edge</text>

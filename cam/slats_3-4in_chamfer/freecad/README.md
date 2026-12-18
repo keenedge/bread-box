@@ -8,12 +8,13 @@
 
 | File | Tool | Op |
 |---|---|---|
-| `1_of_2_T6_VBIT_freecad.nc` | T6 90deg V-bit | Engrave on the centrelines, tip to Z 1.825 (5.175 deep) in 4 steps, 60 / 20 in/min |
-| `2_of_2_T5_COMPRESSION_freecad.nc` | T5 1/4in compression | Engrave on the same centrelines, through to Z -0.2 in 3 steps, 78.7 / 35 in/min |
+| `1_of_2_T6_VBIT_freecad.nc` | T6 3/8in 90deg V-bit | Engrave on a closed loop round each slot (`VBitLoops`), tip to Z 4.5 (2.5 deep) in 2 steps, 60 / 20 in/min |
+| `2_of_2_T5_COMPRESSION_freecad.nc` | T5 1/4in compression | Engrave on the gap centrelines, through to Z -0.2 in 3 steps, 78.7 / 35 in/min |
 
-The V runs on the slot centreline, so it is 10.35mm wide at the top: the 6.35mm slot plus 2mm of 45deg chamfer on
-**both** edges. A section of the model at X 240 confirms the chamfer on each side of every slot.
-Same toolpath as the hand-written `../1_of_2_T6_VBIT.nc` / `../2_of_2_T5_COMPRESSION.nc`; only the step-down heights differ. Chamfer changed from 1mm to 2mm on 2026-12-18 (Max).
+The V-bit loop runs 2.675mm each side of the gap centreline, so its tip is 0.5mm inside the 1/4in slot edge. At 2.5mm deep
+it leaves a 2 x 2mm 45deg chamfer on **both** long edges and round the slot ends (model sections at X 240 and along a gap
+confirm it). A centreline V would have to be 10.35mm wide, too big for the 3/8in (9.5mm) bit, so the loop replaced it on
+2026-12-18 (Max). Same toolpaths as the hand-written `../1_of_2_T6_VBIT.nc` / `../2_of_2_T5_COMPRESSION.nc`.
 
 Posted with FreeCAD's `refactored_masso_g3` post, inch output. For the Onefinity Elite (MASSO G3), run_headless.py strips the
 post's `G43 Hn` and adds a `MSG ... ZERO Z ON SPOILBOARD` prompt after each tool change, like the hand-written files.
