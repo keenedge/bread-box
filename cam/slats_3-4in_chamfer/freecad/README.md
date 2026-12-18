@@ -15,8 +15,8 @@ The V runs on the slot centreline, so it is 10.35mm wide at the top: the 6.35mm 
 **both** edges. A section of the model at X 240 confirms the chamfer on each side of every slot.
 Same toolpath as the hand-written `../1_of_2_T6_VBIT.nc` / `../2_of_2_T5_COMPRESSION.nc`; only the step-down heights differ. Chamfer changed from 1mm to 2mm on 2026-12-18 (Max).
 
-Posted with FreeCAD's `refactored_masso_g3` post, inch output. It emits `G43 Hn` after each tool change and no
-`MSG` prompt: zero Z on the spoilboard for each tool as before.
+Posted with FreeCAD's `refactored_masso_g3` post, inch output. For the Onefinity Elite (MASSO G3), run_headless.py strips the
+post's `G43 Hn` and adds a `MSG ... ZERO Z ON SPOILBOARD` prompt after each tool change, like the hand-written files.
 
 Rebuild everything (model, job, FCStd, NC) without the GUI:
 
