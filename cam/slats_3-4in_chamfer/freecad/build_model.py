@@ -4,7 +4,7 @@ Blank 5 7/8 x 19in x 7mm. X along the 19in, Y across, Z0 = spoilboard (bottom of
 Six gap centrelines on a 1in (25.4mm) pitch give five 3/4in slats; the outer strips are waste.
 Each gap: 90deg V-bit (T6) to 5.175mm below the top (10.35mm wide at the top = 1/4in slot + 2mm
 chamfer on BOTH sides, because the V runs on the centreline), then 1/4in compression (T5) through.
-Tool centre runs X 20 to 462.6mm, so the slats stay joined by ~17mm bridges at each end.
+Tool centre runs X 38.1 to 444.5mm (16in, centred), so the slats stay joined by ~35mm at each end.
 """
 import FreeCAD as App
 import Part
@@ -17,7 +17,7 @@ N = 5
 SPAN = N * SLAT + (N + 1) * GAP
 Y0 = (STOCK_Y - SPAN) / 2 + GAP / 2
 LINES = [Y0 + i * (SLAT + GAP) for i in range(N + 1)]
-X_A, X_B = 20.0, STOCK_X - 20.0
+X_A, X_B = 1.5 * IN, STOCK_X - 1.5 * IN   # 16in tool-centre run, centred on the 19in
 V_DEPTH = GAP / 2 + CHAMF            # 5.175
 V_TIP = STOCK_Z - V_DEPTH            # 1.825
 THRU = -0.2                          # 0.2mm into the spoilboard

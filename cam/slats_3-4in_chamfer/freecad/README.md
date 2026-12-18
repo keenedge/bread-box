@@ -4,7 +4,7 @@
 
 - Blank 5 7/8 x 19in x 7mm. X along the 19in, X0 Y0 = blank lower-left, **Z0 = spoilboard**.
 - Five 19.05mm (3/4in) slats on a 1in pitch, six gap cuts at Y 11.11 / 36.51 / 61.91 / 87.31 / 112.71 / 138.11 mm.
-- Tool centre runs X 20 to 462.6mm, so the slats stay joined by ~17mm at each end (crosscut later).
+- Tool centre runs X 38.1 to 444.5mm (16in, centred on the 19in), so the slats stay joined by ~35mm at each end (crosscut later).
 
 | File | Tool | Op |
 |---|---|---|

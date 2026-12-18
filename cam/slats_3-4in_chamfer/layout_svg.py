@@ -41,8 +41,8 @@ for i in range(len(lines) - 1):
 xa = min(min(s[1], s[4]) for s in ecut)
 o.append(f'<text x="{px(2)}" y="{py(SY/2)}" font-size="10" transform="rotate(-90 {px(4)} {py(SY/2)})">bridge ~{xa-R:.0f}mm</text>')
 y = py(0) + 22
-for c, t in [("#2bd", "tool centreline (both files, X 20 to 462.6 mm)"), ("#e39b3b", f"file 1, T6 90deg V-bit: {2*vhalf:.2f} mm wide at the top, tip Z {vdeep:.3f} mm, 3 passes"),
-             ("#333", "file 2, T5 1/4in compression: through to Z -0.2 mm, 3 passes")]:
+for c, t in [("#2bd", "tool centreline (both files, X 38.1 to 444.5 mm = 16in, centred)"), ("#e39b3b", f"file 1, T6 90deg V-bit: {2*vhalf:.2f} mm wide at the top, tip Z {vdeep:.3f} mm, 4 passes"),
+             ("#333", "file 2, T5 1/4in compression: through to Z -0.2 mm, 4 passes")]:
     o.append(f'<rect x="{M}" y="{y-10}" width="22" height="10" fill="{c}"/><text x="{M+30}" y="{y}">{t}</text>'); y += 18
 # end section, scaled up, first two gaps
 k = 8.0; y0 = y + 30; ox = M
