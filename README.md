@@ -3,7 +3,7 @@
 A parametric bread box in ash, modelled in FreeCAD 1.1 and cut on an Onefinity Elite Foreman
 (48 x 48) with a Masso G3 controller.
 
-The box is 354 W x 207 D x 256.4 H mm (a 330 x 180 x 180 chamber). It has:
+The box is 354 W x 257.8 D x 205.6 H mm. It has:
 
 - a tambour door of 15 plain ash slats (338 x 12 x 7 mm) on a canvas backing, running in 8.4 mm
   grooves in the sides;

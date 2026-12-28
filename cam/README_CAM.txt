@@ -1,4 +1,4 @@
-BREAD BOX CAM - 12 mm ash, Onefinity Elite Foreman (48x48), Masso G3       (2026-12-27: box 354 W x 207 D x 256.4 H, drawer 43.4 high with 0.75 in under the board, 330 x 180 x 180 chamber; 8.4 mm tambour groove; plain 7 x 12 slats on canvas)
+BREAD BOX CAM - 12 mm ash, Onefinity Elite Foreman (48x48), Masso G3       (2026-12-27: box 354 W x 257.8 D x 205.6 H, drawer 43.4 high with 0.75 in under the board, hidden drawer runners; 8.4 mm tambour groove; plain 7 x 12 slats on canvas)
 
 CURRENT FILES: cam\param_v2\per_op\   one .nc file per operation, inches (G20), 73 files.
 CAM FILE:      cam\param_v2\BreadBox_CAM_12mm.FCStd   (8 jobs: J12_BoxSides, J12_BoxBackTop, J12_Shelf,
