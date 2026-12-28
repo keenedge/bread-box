@@ -7,7 +7,8 @@ import Part
 from FreeCAD import Vector as V
 
 PARTS = ["SideLeft", "SideRight", "Shelf", "Back", "Top", "TambourHandle", "DrawerFront", "DrawerPull",
-         "SlicingBoard", "CrumbTray", "DrawerSideLeft", "DrawerSideRight", "DrawerBackPanel", "DrawerBottomPanel"]
+         "SlicingBoard", "CrumbTray", "DrawerSideLeft", "DrawerSideRight", "DrawerBackPanel", "DrawerBottomPanel",
+         "DrawerRunnerLeft", "DrawerRunnerRight"]
 
 
 def ev(doc, expr):

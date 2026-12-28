@@ -1,7 +1,55 @@
 {
  "J12_BoxSides": [
   {
-   "label": "01_T2_Pocket_SideLeft_TambourGroove",
+   "label": "01_T2_Pocket_SideLeft_RunnerGroove",
+   "type": "Pocket",
+   "finish": false,
+   "start": 12.0,
+   "final": 10.0,
+   "step": 2.0,
+   "stock": 0.1028927612304691,
+   "stepover": 40,
+   "cut": "Climb",
+   "side": "",
+   "feed": 3683.0,
+   "plunge": 889.0,
+   "rpm": 18000.0,
+   "dia": 6.35,
+   "tool": 2,
+   "clearance": 17.0,
+   "safe": 15.0,
+   "ramp": true,
+   "ramp_angle": 5.0,
+   "tab_h": null,
+   "tab_w": null,
+   "tabs": 0
+  },
+  {
+   "label": "02_T2_Pocket_SideLeft_RunnerGroove_Finish",
+   "type": "Profile",
+   "finish": true,
+   "start": 12.0,
+   "final": 10.0,
+   "step": 2.0,
+   "stock": 0.0,
+   "stepover": null,
+   "cut": "CCW",
+   "side": "Inside",
+   "feed": 3683.0,
+   "plunge": 889.0,
+   "rpm": 18000.0,
+   "dia": 6.35,
+   "tool": 2,
+   "clearance": 17.0,
+   "safe": 15.0,
+   "ramp": false,
+   "ramp_angle": null,
+   "tab_h": null,
+   "tab_w": null,
+   "tabs": 0
+  },
+  {
+   "label": "03_T2_Pocket_SideLeft_TambourGroove",
    "type": "Pocket",
    "finish": false,
    "start": 12.0,
@@ -25,7 +73,7 @@
    "tabs": 0
   },
   {
-   "label": "02_T2_Pocket_SideLeft_TambourGroove_Finish",
+   "label": "04_T2_Pocket_SideLeft_TambourGroove_Finish",
    "type": "Profile",
    "finish": true,
    "start": 12.0,
@@ -49,7 +97,7 @@
    "tabs": 0
   },
   {
-   "label": "03_T2_Pocket_SideLeft_TopRabbet",
+   "label": "05_T2_Pocket_SideLeft_TopRabbet",
    "type": "Pocket",
    "finish": false,
    "start": 12.0,
@@ -73,7 +121,7 @@
    "tabs": 0
   },
   {
-   "label": "04_T2_Pocket_SideLeft_TopRabbet_Finish",
+   "label": "06_T2_Pocket_SideLeft_TopRabbet_Finish",
    "type": "Profile",
    "finish": true,
    "start": 12.0,
@@ -97,7 +145,7 @@
    "tabs": 0
   },
   {
-   "label": "05_T2_Pocket_SideLeft_ShelfDado",
+   "label": "07_T2_Pocket_SideLeft_ShelfDado",
    "type": "Pocket",
    "finish": false,
    "start": 12.0,
@@ -121,7 +169,7 @@
    "tabs": 0
   },
   {
-   "label": "06_T2_Pocket_SideLeft_ShelfDado_Finish",
+   "label": "08_T2_Pocket_SideLeft_ShelfDado_Finish",
    "type": "Profile",
    "finish": true,
    "start": 12.0,
@@ -145,7 +193,55 @@
    "tabs": 0
   },
   {
-   "label": "07_T2_Pocket_SideRight_TambourGroove",
+   "label": "09_T2_Pocket_SideRight_RunnerGroove",
+   "type": "Pocket",
+   "finish": false,
+   "start": 12.0,
+   "final": 10.0,
+   "step": 2.0,
+   "stock": 0.1028927612304691,
+   "stepover": 40,
+   "cut": "Climb",
+   "side": "",
+   "feed": 3683.0,
+   "plunge": 889.0,
+   "rpm": 18000.0,
+   "dia": 6.35,
+   "tool": 2,
+   "clearance": 17.0,
+   "safe": 15.0,
+   "ramp": true,
+   "ramp_angle": 5.0,
+   "tab_h": null,
+   "tab_w": null,
+   "tabs": 0
+  },
+  {
+   "label": "10_T2_Pocket_SideRight_RunnerGroove_Finish",
+   "type": "Profile",
+   "finish": true,
+   "start": 12.0,
+   "final": 10.0,
+   "step": 2.0,
+   "stock": 0.0,
+   "stepover": null,
+   "cut": "CCW",
+   "side": "Inside",
+   "feed": 3683.0,
+   "plunge": 889.0,
+   "rpm": 18000.0,
+   "dia": 6.35,
+   "tool": 2,
+   "clearance": 17.0,
+   "safe": 15.0,
+   "ramp": false,
+   "ramp_angle": null,
+   "tab_h": null,
+   "tab_w": null,
+   "tabs": 0
+  },
+  {
+   "label": "11_T2_Pocket_SideRight_TambourGroove",
    "type": "Pocket",
    "finish": false,
    "start": 12.0,
@@ -169,7 +265,7 @@
    "tabs": 0
   },
   {
-   "label": "08_T2_Pocket_SideRight_TambourGroove_Finish",
+   "label": "12_T2_Pocket_SideRight_TambourGroove_Finish",
    "type": "Profile",
    "finish": true,
    "start": 12.0,
@@ -193,7 +289,7 @@
    "tabs": 0
   },
   {
-   "label": "09_T2_Pocket_SideRight_ShelfDado",
+   "label": "13_T2_Pocket_SideRight_TopRabbet",
    "type": "Pocket",
    "finish": false,
    "start": 12.0,
@@ -217,7 +313,7 @@
    "tabs": 0
   },
   {
-   "label": "10_T2_Pocket_SideRight_ShelfDado_Finish",
+   "label": "14_T2_Pocket_SideRight_TopRabbet_Finish",
    "type": "Profile",
    "finish": true,
    "start": 12.0,
@@ -241,7 +337,7 @@
    "tabs": 0
   },
   {
-   "label": "11_T2_Pocket_SideRight_TopRabbet",
+   "label": "15_T2_Pocket_SideRight_ShelfDado",
    "type": "Pocket",
    "finish": false,
    "start": 12.0,
@@ -265,7 +361,7 @@
    "tabs": 0
   },
   {
-   "label": "12_T2_Pocket_SideRight_TopRabbet_Finish",
+   "label": "16_T2_Pocket_SideRight_ShelfDado_Finish",
    "type": "Profile",
    "finish": true,
    "start": 12.0,
@@ -289,7 +385,7 @@
    "tabs": 0
   },
   {
-   "label": "13_T2_Profile_SideLeft_outline",
+   "label": "17_T2_Profile_SideLeft_outline",
    "type": "Profile",
    "finish": false,
    "start": 12.0,
@@ -313,7 +409,7 @@
    "tabs": 8
   },
   {
-   "label": "14_T2_Profile_SideLeft_outline_Finish",
+   "label": "18_T2_Profile_SideLeft_outline_Finish",
    "type": "Profile",
    "finish": true,
    "start": 12.0,
@@ -337,7 +433,7 @@
    "tabs": 8
   },
   {
-   "label": "15_T2_Profile_SideRight_outline",
+   "label": "19_T2_Profile_SideRight_outline",
    "type": "Profile",
    "finish": false,
    "start": 12.0,
@@ -361,7 +457,7 @@
    "tabs": 8
   },
   {
-   "label": "16_T2_Profile_SideRight_outline_Finish",
+   "label": "20_T2_Profile_SideRight_outline_Finish",
    "type": "Profile",
    "finish": true,
    "start": 12.0,
@@ -727,7 +823,7 @@
    "tabs": 0
   },
   {
-   "label": "03_T2_Pocket_DrawerFront_SideDadosAndBottomGroove",
+   "label": "03_T2_Pocket_DrawerFront_BottomGrooveAndSideDados",
    "type": "Pocket",
    "finish": false,
    "start": 12.0,
@@ -751,7 +847,7 @@
    "tabs": 0
   },
   {
-   "label": "04_T2_Pocket_DrawerFront_SideDadosAndBottomGroove_Finish",
+   "label": "04_T2_Pocket_DrawerFront_BottomGrooveAndSideDados_Finish",
    "type": "Profile",
    "finish": true,
    "start": 12.0,

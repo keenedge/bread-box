@@ -28,7 +28,7 @@ def block():
     for job, rows in ops.items():
         extra = ""
         if job == "J7_SlatStrips":
-            extra = ", per blank; run it on 6 blanks"
+            extra = ", per blank; run it on 5 blanks"
         out.append("%s (about %d min%s)" % (job, mins.get(job, 0), extra))
         for r in rows:
             z, t, ok = per.get((job, r["label"]), (r["final"], 0.0, "?"))

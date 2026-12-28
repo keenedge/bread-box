@@ -10,11 +10,11 @@ n = len([f for f in os.listdir(os.path.join(d, "param_v2", "per_op")) if f.endsw
 panels = sum(v for k, v in mins.items() if not k.startswith("J7"))
 rep = open(os.path.join(d, "param_v2", "per_op", "check_report.txt")).read()
 bad = [ln.strip() for ln in rep.splitlines() if re.match(r"\s+\d\d_", ln) and not ln.rstrip().endswith("OK")]
-notes = ("Result (2026-12-04): all %d files OK." % n) if not bad else (
+notes = ("Result (2026-12-27): all %d files OK." % n) if not bad else (
     "Result: %d file(s) NOT OK:\n  " % len(bad) + "\n  ".join(bad))
-b6 = 6 * mins["J7_SlatStrips"]
+b6 = 5 * mins["J7_SlatStrips"]
 a1 = mins["J7_SlatMat"]
-totals = ("TOTALS: box and drawer jobs about %d min. Slats: method B, J7_SlatStrips on 6 blanks, about %d min;\n"
+totals = ("TOTALS: box and drawer jobs about %d min. Slats: method B, J7_SlatStrips on 5 blanks, about %d min;\n"
           "  method A, J7_SlatMat, about %d min. Run only ONE slat job. Whole box about %d min (B) or %d min (A)."
           % (panels, b6, a1, panels + b6, panels + a1))
 t = (t.replace("{NFILES}", str(n)).replace("{RUN_ORDER}", text).replace("{TOTALS}", totals)

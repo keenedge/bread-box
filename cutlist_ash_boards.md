@@ -12,10 +12,10 @@ Allowances: 1" off each board end; a 0.25" straight-line rip off each board edge
 
 | Board | Cuts | Left over |
 |---|---|---|
-| A (8") | 32" (P1b), 31" (P1a), 27" (P2a), 12" (P2b) | 4" x 8" |
-| B (8") | 32" (P1b), 19" (P1c), 18" (P3), 18" (P3), 12" (P2b) | 6" x 8" |
-| C (5") | 31" (P1a), 32" (P1b), 27" (P2a) | 16" x 5" |
-| D (5") | 15" (P4), 15" (P4), 15" (P4), 15" (P4), 15" (P4), 15" (P4) | 15" x 5" |
+| A (8") | 29" (P1b), 24" (P1a), 24" (P1a), 14" (P2b) | 14" x 8" |
+| B (8") | 29" (P1b), 19" (P1c), 18" (P3), 14" (P2b) | 26" x 8" |
+| C (5") | 29" (P1b), 19" (P1c), 18" (P3), 29" (P2a) | 10" x 5" |
+| D (5") | 15" (P4), 15" (P4), 15" (P4), 15" (P4), 15" (P4) | 30" x 5" |
 | D, method A instead | 19" (P5), 19" (P5), 19" (P5) | 49" x 5" |
 
 Board D, method B: plane the whole board (or a 92" length) to 7.0 mm FIRST, then crosscut the six
@@ -27,18 +27,18 @@ Straight-line rip one edge, joint it, then rip to width. The 8" pieces are rippe
 
 | Board | Piece | Rip widths -> strip |
 |---|---|---|
-| A | 32" for P1b | 3.69" -> P1b-1, 3.69" -> P1b-2 |
-| A | 31" for P1a | 3.69" -> P1a-1, 3.69" -> P1a-3 |
-| A | 27" for P2a | 3.69" -> P2a-1, 3.69" -> P2a-3 |
-| A | 12" for P2b | 3.69" -> P2b-1, 3.69" -> P2b-2 |
-| B | 32" for P1b | 3.69" -> P1b-3, 3.69" -> P1c-3 (cut 19" from it; 13" left) |
+| A | 29" for P1b | 3.69" -> P1b-1, 3.69" -> P1b-2 |
+| A | 24" for P1a | 3.69" -> P1a-1, 3.69" -> P1a-2 |
+| A | 24" for P1a | 3.69" -> P1a-3, 3.69" -> P1a-4 |
+| A | 14" for P2b | 3.69" -> P2b-1, 3.69" -> P2b-2 |
+| B | 29" for P1b | 3.69" -> P1b-3, 3.69" -> P2a-1 (same 29" crosscut) |
 | B | 19" for P1c | 3.69" -> P1c-1, 3.69" -> P1c-2 |
 | B | 18" for P3 | 3.69" -> P3-1, 3.69" -> P3-2 |
-| B | 18" for P3 | 3.69" -> P3-3, 3.69" -> spare |
-| B | 12" for P2b | 3.69" -> P2b-3, 3.69" -> P2b-4 |
-| C | 31" for P1a | 4.50" -> P1a-2 |
-| C | 32" for P1b | 4.13" -> P1b-4 (rip to 4.13") |
-| C | 27" for P2a | 4.50" -> P2a-2 |
+| B | 14" for P2b | 3.69" -> P2b-3, 3.69" -> P2b-4 |
+| C | 29" for P1b | 4.13" -> P1b-4 (rip to 4.13") |
+| C | 19" for P1c | 4.50" -> P1c-3 |
+| C | 18" for P3 | 4.50" -> P3-3 |
+| C | 29" for P2a | 4.50" -> P2a-2 |
 | D | 15" for P4 (x6) | one strip each, 4.50" wide (the blank is 4.09": 4 strips + margins) |
 | D | 19" for P5 (x3), method A | one strip each, 4.50", glued edge to edge |
 
@@ -46,19 +46,19 @@ Straight-line rip one edge, joint it, then rip to width. The 8" pieces are rippe
 
 | Panel | Finished (blank) | Strips, in glue order | Width of strips | Needed (incl. joints and trim) | Glued width |
 |---|---|---|---|---|---|
-| P1a Box sides blank (J12_BoxSides) | 675 x 231 mm x 12 mm (26.59 x 9.09") | P1a-1(A) + P1a-2(C) + P1a-3(A) | 11.88" | 10.09" | 11.38" |
-| P1b Box back and top blank (J12_BoxBackTop) | 710 x 354 mm x 12 mm (27.94 x 13.94") | P1b-1(A) + P1b-2(A) + P1b-3(B) + P1b-4(C) | 15.19" | 15.19" | 14.44" |
-| P1c Shelf blank (J12_Shelf) | 366 x 225 mm x 12 mm (14.41 x 8.86") | P1c-1(B) + P1c-2(B) + P1c-3(B) | 11.06" | 9.86" | 10.56" |
-| P2a Drawer blank (J12_Drawer) | 580 x 249 mm x 12 mm (22.85 x 9.82") | P2a-1(A) + P2a-2(C) + P2a-3(A) | 11.88" | 10.82" | 11.38" |
-| P2b Slicing board blank (J12_SlicingBoard) | 186 x 325 mm x 12 mm (7.32 x 12.80") | P2b-1(A) + P2b-2(A) + P2b-3(B) + P2b-4(B) | 14.75" | 14.05" | 14.00" |
-| P3 Drawer bottom blank (J6_DrawerBottom) | 332 x 193 mm x 6.35 mm (13.07 x 7.60") | P3-1(B) + P3-2(B) + P3-3(B) | 11.06" | 8.60" | 10.56" |
-| P4 Slat strip blanks, method B (J7_SlatStrips; 6 pieces, not glued) | 362 x 104 mm x 7 mm (14.25 x 4.09") | P4-1(D) + P4-2(D) + P4-3(D) + P4-4(D) + P4-5(D) + P4-6(D) | 27.00" | 4.09" | not glued (each piece one blank) |
-| P5 Slat mat blank, method A (J7_SlatMat; canvas glued under it) | 362 x 264 mm x 7 mm (14.25 x 10.39") | P5-1(D) + P5-2(D) + P5-3(D) | 13.50" | 11.39" | 13.00" |
+| P1a Box sides blank (J12_BoxSides) | 485 x 282 mm x 12 mm (19.08 x 11.09") | P1a-1(A) + P1a-2(A) + P1a-3(A) + P1a-4(A) | 14.75" | 12.34" | 14.00" |
+| P1b Box back and top blank (J12_BoxBackTop) | 614 x 354 mm x 12 mm (24.19 x 13.94") | P1b-1(A) + P1b-2(A) + P1b-3(B) + P1b-4(C) | 15.19" | 15.19" | 14.44" |
+| P1c Shelf blank (J12_Shelf) | 366 x 276 mm x 12 mm (14.41 x 10.86") | P1c-1(B) + P1c-2(B) + P1c-3(C) | 11.88" | 11.86" | 11.38" |
+| P2a Drawer blank (J12_Drawer) | 631 x 160 mm x 12 mm (24.85 x 6.31") | P2a-1(B) + P2a-2(C) | 8.19" | 7.06" | 7.94" |
+| P2b Slicing board blank (J12_SlicingBoard) | 237 x 325 mm x 12 mm (9.32 x 12.80") | P2b-1(A) + P2b-2(A) + P2b-3(B) + P2b-4(B) | 14.75" | 14.05" | 14.00" |
+| P3 Drawer bottom blank (J6_DrawerBottom) | 332 x 244 mm x 6.35 mm (13.07 x 9.60") | P3-1(B) + P3-2(B) + P3-3(C) | 11.88" | 10.60" | 11.38" |
+| P4 Slat strip blanks, method B (J7_SlatStrips; 5 pieces, not glued) | 362 x 104 mm x 7 mm (14.25 x 4.09") | P4-1(D) + P4-2(D) + P4-3(D) + P4-4(D) + P4-5(D) | 22.50" | 4.09" | not glued (each piece one blank) |
+| P5 Slat mat blank, method A (J7_SlatMat; canvas glued under it) | 362 x 204 mm x 7 mm (14.25 x 8.03") | P5-1(D) + P5-2(D) + P5-3(D) | 13.50" | 9.03" | 13.00" |
 
 Every glued panel is at most 14.5" wide, so it planes in one pass on a 15" planer.
 P1b is tight: rip P1b-4 from board C to exactly 4.13" (14.44" glued). The Shelf (P1c) has its own
 blank: on the back/top blank it made the panel 14.9" wide, over the planer limit.
-Grain: P1a sides run up the side (along 301); P1b back vertical (along 294), top left to right; P1c shelf
+Grain: P1a sides run up the side (along 205.6); P1b back vertical (along 199), top left to right; P1c shelf
 left to right; P2a drawer parts along their length; P2b slicing board along the slots (the board's 162
 side); slats along their length. On every blank the grain runs along X; on P2b X is the short side (186).
 
@@ -73,20 +73,20 @@ side); slats along their length. On every blank the grain runs along X; on P2b X
 4. Glue each panel in one go with cauls, then plane it to 12.0 mm in one pass (all are under 14.5").
 5. P3: glue P3-1 + P3-2 + P3-3 at 12 mm, then plane to 6.35 mm (1/4"), taking equal amounts off both faces.
 6. Slats, method B (P4): plane board D to 7.0 mm full length, crosscut six 15" pieces. Each piece is one
-   J7_SlatStrips blank (4 strips): 24 strips, 20 needed. Pick the 20 straightest.
+   J7_SlatStrips blank (4 strips): 4 strips each, 15 needed. Pick the 15 straightest.
 7. Slats, method A (P5): crosscut three 19" pieces of D, plane them to about 8 mm, glue them edge to edge,
    plane the panel to 7.0 mm, trim it to 362 x 264 mm, then glue the canvas over the whole back (see
    cam\README_CAM.txt). The mat is 10.4" wide, so one 4.5" strip of D is not enough: it must be glued up.
-8. Trim each panel square to its blank size on the table saw: P1a 675 x 231, P1b 710 x 354, P1c 366 x 225, P2a 580 x 249, P2b 186 x 325, P3 332 x 193, P4 362 x 104, P5 362 x 264 mm.
+8. Trim each panel square to its blank size on the table saw: P1a 485 x 282, P1b 614 x 354, P1c 366 x 276, P2a 631 x 160, P2b 237 x 325, P3 332 x 244, P4 362 x 104, P5 362 x 204 mm.
 9. Measure each panel's thickness before cutting: Z0 is the spoilboard, so thickness sets the dado depth
    (aim for 12.0 +/- 0.2 mm; 7.0 for the slats, 8.0 with the canvas for the mat).
 
 ## 5. Left over
 
-- A: 4" x 8"
-- B: 6" x 8"
-- C: 16" x 5"
-- D: 15" x 5"
+- A: 14" x 8"
+- B: 26" x 8"
+- C: 10" x 5"
+- D: 30" x 5"
 - D with method A instead: 49" x 5".
 - B: one 3.69" x 18" strip (the spare half of the second P3 piece) and one 3.69" x 13" strip (what is left of the P1b half after P1c-3).
 

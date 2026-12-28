@@ -22,10 +22,10 @@ JOBS = [("P1a", "J12_BoxSides", "Box sides"), ("P1b", "J12_BoxBackTop", "Box bac
         ("P1c", "J12_Shelf", "Shelf"),
         ("P2a", "J12_Drawer", "Drawer"), ("P2b", "J12_SlicingBoard", "Slicing board"),
         ("P3", "J6_DrawerBottom", "Drawer bottom"),
-        ("P4", "J7_SlatStrips", "Slat strips, method B (one of 6 blanks)"),
+        ("P4", "J7_SlatStrips", "Slat strips, method B (one of 5 blanks)"),
         ("P5", "J7_SlatMat", "Slat mat, method A (canvas under it)")]
 PIDS = [j[0] for j in JOBS]
-NOT_GLUED = ("P4",)     # six separate pieces of board D, each one blank
+NOT_GLUED = ("P4",)     # five separate pieces of board D, each one blank
 
 
 # ------------------------------------------------------------------ FreeCAD export
@@ -423,7 +423,7 @@ def _boards_page(m, total):
         pg.t(x + 1.5, y + Wb * s / 2 + 0.8, "%.0f in left" % m.leftover(b, plan), 2.0, cls="small")
         y += Wb * s + 4
     pg.t(ox, y + 2, "Board B: cut the 19 in P1c-3 strip from the spare half of the P1b piece; 13 in of it is left. "
-                    "Board D makes the slats by ONE method: P4 (six 15 in pieces) or P5 (three 19 in pieces glued).", 2.1, cls="small")
+                    "Board D makes the slats by ONE method: P4 (five 15 in pieces) or P5 (three 19 in pieces glued).", 2.1, cls="small")
     _legend(pg, 150, y + 12)
     _title_block(pg, 1, total, "Board breakdown (boards A-D)", None, "4/4 rough ash: A-C planed to 12 mm, D to 7 mm", k, [],
                  ["Strip labels give the glue order (P1a-1, -2 ...); alternate the growth rings strip to strip.",
@@ -470,7 +470,7 @@ def _panel_page(num, total, pid, d, m, strips):
 
     pg.t(10, 12, "%d. %s %s" % (num, pid, d["title"]), 4)
     if pid in NOT_GLUED:
-        pg.t(10, 17, "Blank %s x %s x %g mm. One piece of board D (planed to 7 mm), %s wide, NOT glued; six pieces %g in long, "
+        pg.t(10, 17, "Blank %s x %s x %g mm. One piece of board D (planed to 7 mm), %s wide, NOT glued; five pieces %g in long, "
                      "the job runs once per piece." % (_mi(L), _mi(Wb), T, _mi(glued), m.cutlen(pid)), 2.3, cls="small")
     else:
         pg.t(10, 17, "Blank %s x %s x %g mm. Glued from %d strips, %s wide after jointing; crosscut pieces %g in long." % (
@@ -535,7 +535,7 @@ def _panel_page(num, total, pid, d, m, strips):
     thick = "%g mm (%.3f in)" % (T, T / IN) + (" - plane a 12 mm glue-up down" if T < 12 else "")
     if pid == "P4":
         note = ["4 strips 338 x 12 x 7 per blank, 12 mm apart (10 mm edge margins). 4 tabs per strip, 3 mm high.",
-                "Run the job on all six pieces: 24 strips, 20 needed + 4 spare. Cut the tabs with a knife, sand flush.",
+                "Run the job on all five pieces: 20 strips, 15 needed + 5 spare. Cut the tabs with a knife, sand flush.",
                 "Legend on page 1."]
         thick = "7 mm (0.276 in) - board D planed to 7 mm"
     elif pid == "P5":

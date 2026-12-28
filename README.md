@@ -3,13 +3,15 @@
 A parametric bread box in ash, modelled in FreeCAD 1.1 and cut on an Onefinity Elite Foreman
 (48 x 48) with a Masso G3 controller.
 
-The box is 354 W x 207 D x 301 H mm (a 330 x 180 x 180 chamber). It has:
+The box is 354 W x 207 D x 256.4 H mm (a 330 x 180 x 180 chamber). It has:
 
-- a tambour door of 20 plain ash slats (338 x 12 x 7 mm) on a canvas backing, running in 8.4 mm
+- a tambour door of 15 plain ash slats (338 x 12 x 7 mm) on a canvas backing, running in 8.4 mm
   grooves in the sides;
 - a shelf;
 - a Top that laps the Back;
-- a drawer with a slicing board.
+- a drawer with a slicing board, 0.75 in (19 mm) deep under the board. It hangs on two ash runners
+  glued into hidden seats in the box sides; the runners slide in a 7.2 x 5 mm groove along the
+  outside of each drawer side, so nothing shows from the front.
 
 ## Current spec
 
@@ -20,7 +22,7 @@ The box is 354 W x 207 D x 301 H mm (a 330 x 180 x 180 chamber). It has:
   the slat mat (method A), which use T3, a 30 deg V-bit.
 - Slats, made on the CNC one of two ways (pick one):
   - Method B, J7_SlatStrips: loose 12 mm strips, 4 per 15 in piece of board D planed to 7 mm. Run
-    it on 6 pieces (24 strips, 20 needed), then glue the strips to the canvas.
+    it on 5 pieces (20 strips, 15 needed), then glue the strips to the canvas.
   - Method A, J7_SlatMat: glue up a 7 mm mat from 3 strips of board D, glue the canvas over its
     back, lay it canvas down; T3 cuts a V at every slat joint down to 0.2 mm above the canvas, T2
     trims the edges. No tabs: tape or clamp it outside the trim.
@@ -44,7 +46,7 @@ work done by hand.
 | Path | What it is |
 |---|---|
 | `BreadBox_param_v2.FCStd` | The current parametric model. Edit its `Dims` spreadsheet to change sizes. |
-| `BreadBox_param_v2.step`, `BreadBox_param_v2_*.png` | STEP export and renders of the current model (closed, open, rear and joint details) |
+| `BreadBox_param_v2.step`, `BreadBox_param_v2_*.png` | STEP export of the current model. The PNG renders are from before the 2026-12-27 changes (box 301 tall, 88 mm drawer, no runners); re-render them from FreeCAD's GUI. |
 | `validate_model.py` | Checks the model for overlaps, joint clashes and the tambour track |
 | `cam/param_v2/BreadBox_CAM_12mm.FCStd` | The CAM file with all 8 jobs: BoxSides, BoxBackTop, Shelf, Drawer, SlicingBoard, DrawerBottom, SlatStrips, SlatMat |
 | `cam/param_v2/per_op/` | The posted G-code, one file per operation, and `check_report.txt` |
@@ -57,6 +59,7 @@ work done by hand.
 | `cam/cam_passes.py`, `cam/cam_passes.md` | Table of passes, feeds and run times |
 | `cam/readme_cam_write.py`, `cam/readme_cam_runorder.py`, `cam/README_CAM.tmpl` | Rewrite `README_CAM.txt` (run order, run times, check result) from the template and the check report |
 | `cam/README_CAM.txt` | Shop sheet for running the jobs |
+| `cam/drawer_side_flip/` | Second CNC setup for the drawer sides: the runner groove on their outside face (`make_nc.py` writes the .nc) |
 | `cutlist_ash.py`, `cutlist_ash.md/.csv` | Cut list and glued panels |
 | `cutlist_ash_boards.py`, `cutlist_ash_boards.md`, `boards_layout.svg` | How the four 9 ft boards break down into strips: A-C for the panels, D for the slats. Each crosscut is 4 in longer than its panel (2 in spare each end), except the 15 in slat pieces. The same drawing is section 1 of `panels_layout.svg`. |
 | `panels_layout.py`, `panels_layout.svg/.json` | The shop drawing. It shows the board breakdown first, then each panel with its strips and the parts nested on it, tabs included. |
@@ -101,14 +104,16 @@ exec(open(r"D:\projects\breadbox\panels_layout.py").read())       # 8. panel lay
 3. Cut the parts free of their tabs and sand the tab stubs flush. Hand work: the slicing board's
    underside corner ease, the crumb tray, the pull and the handle.
 4. Slats:
-   - Method B: lay the 20 strips face down on a flat board, tight edge to edge and square, with
-     their ends lined up; glue the canvas (308 x 240 mm) on with its ends 15 mm in from each slat
+   - Method B: lay the 15 strips face down on a flat board, tight edge to edge and square, with
+     their ends lined up; glue the canvas (308 x 180 mm) on with its ends 15 mm in from each slat
      end, so only wood runs in the grooves. Flex the door once the glue is dry.
    - Method A: after the job, cut the canvas back 15 mm from each slat end and flex the mat
      joint by joint: the 0.2 mm of wood left over the canvas at each V breaks cleanly.
 5. Dry-fit the box. The grooves are closed, so the tambour door goes in at glue-up: glue the
    Shelf, Back and Top to one side, slide the door into that side's groove, then add the other
-   side. Fit the drawer and the slicing board last.
+   side. Before glue-up, glue the two runners (230.8 x 11.5 x 6.6 mm) into the 2 mm seats in the
+   box sides, front ends 15 mm behind the front edge. Slide the drawer in on them. Fit the slicing
+   board last.
 
 If the CAM rebuild stops with "label ... is taken", save, close and reopen the CAM document, then
 run it again. Do not open the CAM operations' task panels while a script runs: an operation created

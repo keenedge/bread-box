@@ -21,18 +21,18 @@ MAX_GLUED = 14.5       # glued width limit: one pass through Max's 15" planer
 
 # id: (title, finished L, finished W, finished T). Every glued panel is at most MAX_GLUED wide.
 PANELS = {
-    "P1a": ("Box sides blank (J12_BoxSides)", 675.4 / IN, 231 / IN, "12 mm"),
-    "P1b": ("Box back and top blank (J12_BoxBackTop)", 709.8 / IN, 354 / IN, "12 mm"),
-    "P1c": ("Shelf blank (J12_Shelf)", 366 / IN, 225 / IN, "12 mm"),
-    "P2a": ("Drawer blank (J12_Drawer)", 580.4 / IN, 249.4 / IN, "12 mm"),
-    "P2b": ("Slicing board blank (J12_SlicingBoard)", 186 / IN, 325 / IN, "12 mm"),
-    "P3": ("Drawer bottom blank (J6_DrawerBottom)", 332 / IN, 193 / IN, "6.35 mm"),
-    "P4": ("Slat strip blanks, method B (J7_SlatStrips; 6 pieces, not glued)", 362 / IN, 104 / IN, "7 mm"),
-    "P5": ("Slat mat blank, method A (J7_SlatMat; canvas glued under it)", 362 / IN, 264 / IN, "7 mm"),
+    "P1a": ("Box sides blank (J12_BoxSides)", 484.6 / IN, 281.8 / IN, "12 mm"),
+    "P1b": ("Box back and top blank (J12_BoxBackTop)", 614.4 / IN, 354 / IN, "12 mm"),
+    "P1c": ("Shelf blank (J12_Shelf)", 366 / IN, 275.8 / IN, "12 mm"),
+    "P2a": ("Drawer blank (J12_Drawer)", 631.2 / IN, 160.2 / IN, "12 mm"),
+    "P2b": ("Slicing board blank (J12_SlicingBoard)", 236.8 / IN, 325 / IN, "12 mm"),
+    "P3": ("Drawer bottom blank (J6_DrawerBottom)", 332 / IN, 243.8 / IN, "6.35 mm"),
+    "P4": ("Slat strip blanks, method B (J7_SlatStrips; 5 pieces, not glued)", 362 / IN, 104 / IN, "7 mm"),
+    "P5": ("Slat mat blank, method A (J7_SlatMat; canvas glued under it)", 362 / IN, 204 / IN, "7 mm"),
 }
 PIDS = ["P1a", "P1b", "P1c", "P2a", "P2b", "P3", "P4", "P5"]
 SLAT_PIECE = 15.0       # P4: board D is planed to 7 mm full length first, so no snipe allowance
-SLAT_PIECES = 6
+SLAT_PIECES = 5
 
 
 def usable(b):
@@ -57,18 +57,18 @@ D1 = usable("D")
 # Board D makes the slats, one of two ways (P4 or P5); the other boards make P1-P3.
 PLAN = {
     "A": [("P1b", [(A2, "P1b-1"), (A2, "P1b-2")]),
-          ("P1a", [(A2, "P1a-1"), (A2, "P1a-3")]),
-          ("P2a", [(A2, "P2a-1"), (A2, "P2a-3")]),
+          ("P1a", [(A2, "P1a-1"), (A2, "P1a-2")]),
+          ("P1a", [(A2, "P1a-3"), (A2, "P1a-4")]),
           ("P2b", [(A2, "P2b-1"), (A2, "P2b-2")])],
-    "B": [("P1b", [(A2, "P1b-3"), (A2, "P1c-3 (cut 19\" from it; 13\" left)")]),
+    "B": [("P1b", [(A2, "P1b-3"), (A2, "P2a-1 (same 29\" crosscut)")]),
           ("P1c", [(A2, "P1c-1"), (A2, "P1c-2")]),
           ("P3", [(A2, "P3-1"), (A2, "P3-2")]),
-          ("P3", [(A2, "P3-3"), (A2, "spare")]),
           ("P2b", [(A2, "P2b-3"), (A2, "P2b-4")])],
-    "C": [("P1a", [(C1, "P1a-2")]),
-          ("P1b", [(4.13, "P1b-4 (rip to 4.13\")")]),
+    "C": [("P1b", [(4.13, "P1b-4 (rip to 4.13\")")]),
+          ("P1c", [(C1, "P1c-3")]),
+          ("P3", [(C1, "P3-3")]),
           ("P2a", [(C1, "P2a-2")])],
-    # method B: plane D to 7 mm full length, then six 15" pieces, each one J7_SlatStrips blank
+    # method B: plane D to 7 mm full length, then five 15" pieces, each one J7_SlatStrips blank
     "D": [("P4", [(D1, "P4-%d" % (k + 1))]) for k in range(SLAT_PIECES)],
 }
 # method A instead: three 19" pieces of D, glued edge to edge into the mat (P5-1..3)
@@ -86,7 +86,7 @@ def check():
         assert used <= BOARD_L, b
         for p, rips in cuts:
             for w, lab in rips:
-                q = lab.split("-")[0] if lab[:2] == "P1" or lab[:2] in ("P4", "P5") else p
+                q = lab.split(" ")[0].split("-")[0] if lab[0] == "P" else p
                 if lab.startswith(q):
                     rows.setdefault(q, []).append((b, w, lab))
     out = {}
@@ -96,7 +96,7 @@ def check():
         if p == "P4":    # not glued: each piece is one blank
             need = PANELS[p][2]
             assert min(w for _, w, _ in strips) >= need, (p, "piece narrower than the blank")
-            assert n * 4 >= 20 + 2, "not enough strips"
+            assert n * 4 >= 15 + 2, "not enough strips"
         else:
             need = need_width(p, n)
             assert have >= need, (p, have, need)
@@ -153,7 +153,7 @@ def md(widths):
     L += ["", "Every glued panel is at most %g\" wide, so it planes in one pass on a 15\" planer." % MAX_GLUED,
           "P1b is tight: rip P1b-4 from board C to exactly 4.13\" (14.44\" glued). The Shelf (P1c) has its own",
           "blank: on the back/top blank it made the panel 14.9\" wide, over the planer limit.",
-          "Grain: P1a sides run up the side (along 301); P1b back vertical (along 294), top left to right; P1c shelf",
+          "Grain: P1a sides run up the side (along 205.6); P1b back vertical (along 199), top left to right; P1c shelf",
           "left to right; P2a drawer parts along their length; P2b slicing board along the slots (the board's 162",
           "side); slats along their length. On every blank the grain runs along X; on P2b X is the short side (186).", "",
           "## 4. Glue-up order", "",
@@ -166,7 +166,7 @@ def md(widths):
           "4. Glue each panel in one go with cauls, then plane it to 12.0 mm in one pass (all are under %g\")." % MAX_GLUED,
           "5. P3: glue P3-1 + P3-2 + P3-3 at 12 mm, then plane to 6.35 mm (1/4\"), taking equal amounts off both faces.",
           "6. Slats, method B (P4): plane board D to 7.0 mm full length, crosscut six 15\" pieces. Each piece is one",
-          "   J7_SlatStrips blank (4 strips): 24 strips, 20 needed. Pick the 20 straightest.",
+          "   J7_SlatStrips blank (4 strips): 4 strips each, 15 needed. Pick the 15 straightest.",
           "7. Slats, method A (P5): crosscut three 19\" pieces of D, plane them to about 8 mm, glue them edge to edge,",
           "   plane the panel to 7.0 mm, trim it to 362 x 264 mm, then glue the canvas over the whole back (see",
           "   cam\\README_CAM.txt). The mat is 10.4\" wide, so one 4.5\" strip of D is not enough: it must be glued up.",

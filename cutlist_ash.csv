@@ -1,23 +1,24 @@
 Part,Qty,Length mm,Width mm,Thickness mm,Length in,Width in,Thickness in,Grain,Panel,Stock
-SideLeft,1,301.0,207.0,12.0,11.85,8.15,0.472,"vertical, along the 301 height",P1a,12 mm panel as is
-SideRight,1,301.0,207.0,12.0,11.85,8.15,0.472,"vertical, along the 301 height",P1a,12 mm panel as is
-Back,1,294.4,330.0,12.0,11.59,12.99,0.472,"vertical, parallel to the sides (not the long side)",P1b,12 mm panel as is
-Top,1,342.0,107.0,12.0,13.46,4.21,0.472,"left to right, along 342",P1b,12 mm panel as is
-Shelf,1,342.0,201.0,12.0,13.46,7.91,0.472,"left to right, along 342",P1c,12 mm panel as is
-DrawerFront,1,326.0,88.0,12.0,12.83,3.46,0.472,"left to right, along 326",P2a,12 mm panel as is
-DrawerBack,1,308.0,88.0,12.0,12.13,3.46,0.472,"left to right, along 308",P2a,12 mm panel as is
-DrawerSideL,1,181.0,88.0,12.0,7.13,3.46,0.472,"front to back, along 181",P2a,12 mm panel as is
-DrawerSideR,1,181.0,88.0,12.0,7.13,3.46,0.472,"front to back, along 181",P2a,12 mm panel as is
-SlicingBoard,1,162.0,301.0,12.0,6.38,11.85,0.472,"along the slots (162, not the long side)",P2b,12 mm panel as is
-DrawerBottom,1,308.0,169.0,6.35,12.13,6.65,0.250,"side to side, along 308",P3,"glue up at 12 mm and plane to 6.35 (1/4""), or resaw"
-Slat,20,338.0,12.0,7.0,13.31,0.47,0.276,along the slat (338),P4 or P5,board D planed to 7 mm; the CNC cuts the 12 mm slat width (J7_SlatStrips or J7_SlatMat)
+SideLeft,1,205.6,257.8,12.0,8.09,10.15,0.472,"vertical, along the 205.6 height",P1a,12 mm panel as is
+SideRight,1,205.6,257.8,12.0,8.09,10.15,0.472,"vertical, along the 205.6 height",P1a,12 mm panel as is
+Back,1,199.0,330.0,12.0,7.83,12.99,0.472,"vertical, parallel to the sides (not the long side)",P1b,12 mm panel as is
+Top,1,342.0,157.8,12.0,13.46,6.21,0.472,"left to right, along 342",P1b,12 mm panel as is
+Shelf,1,342.0,251.8,12.0,13.46,9.91,0.472,"left to right, along 342",P1c,12 mm panel as is
+DrawerFront,1,326.0,43.4,12.0,12.83,1.71,0.472,"left to right, along 326",P2a,12 mm panel as is
+DrawerBack,1,308.0,43.4,12.0,12.13,1.71,0.472,"left to right, along 308",P2a,12 mm panel as is
+DrawerSideL,1,231.8,43.4,12.0,9.13,1.71,0.472,"front to back, along 231.8",P2a,12 mm panel as is
+DrawerSideR,1,231.8,43.4,12.0,9.13,1.71,0.472,"front to back, along 231.8",P2a,12 mm panel as is
+SlicingBoard,1,212.8,301.0,12.0,8.38,11.85,0.472,"along the slots (212.8, not the long side)",P2b,12 mm panel as is
+DrawerBottom,1,308.0,219.8,6.35,12.13,8.65,0.250,"side to side, along 308",P3,"glue up at 12 mm and plane to 6.35 (1/4""), or resaw"
+Slat,15,338.0,12.0,7.0,13.31,0.47,0.276,along the slat (338),P4 or P5,board D planed to 7 mm; the CNC cuts the 12 mm slat width (J7_SlatStrips or J7_SlatMat)
+DrawerRunner,2,230.8,11.5,6.6,9.09,0.45,0.260,along the runner; glued into the seats in the box sides,board D offcut,rip from a board D offcut to 6.6 mm (a snug fit in the 6.6 mm seats; the drawer side grooves are 7.2)
 
 Panel,Title,Rough length mm,Rough width mm,Rough length in,Rough width in,Finished (blank) mm,Yields
-P1a,Box sides blank (J12_BoxSides),777.0,243.7,30.59,9.59,675 x 231 x 12,"SideLeft, SideRight"
-P1b,Box back and top blank (J12_BoxBackTop),811.4,366.7,31.94,14.44,710 x 354 x 12,"Back, Top"
-P1c,Shelf blank (J12_Shelf),467.6,237.7,18.41,9.36,366 x 225 x 12,Shelf
-P2a,Drawer blank (J12_Drawer),682.0,262.1,26.85,10.32,580 x 249 x 12,"DrawerFront, DrawerBack, DrawerSideL, DrawerSideR"
-P2b,Slicing board blank (J12_SlicingBoard),287.6,337.7,11.32,13.30,186 x 325 x 12,"SlicingBoard (grain along X, the short side)"
-P3,Drawer bottom blank (J6_DrawerBottom),433.6,205.7,17.07,8.10,332 x 193 x 6.35,DrawerBottom
-P4,"Slat strip blanks, method B (J7_SlatStrips, run 6 times)",381.1,104.0,15.00,4.09,362 x 104 x 7,"6 pieces of board D, each 4 strips 338 x 12 x 7 -> 24 strips (20 + 4 spare)"
-P5,"Slat mat blank, method A (J7_SlatMat), canvas glued under it",463.6,276.7,18.25,10.89,362 x 264 x 7,"20 slats 338 x 12 x 7 on canvas, V-grooved apart (3 strips of board D glued up)"
+P1a,Box sides blank (J12_BoxSides),586.2,294.5,23.08,11.59,485 x 282 x 12,"SideLeft, SideRight"
+P1b,Box back and top blank (J12_BoxBackTop),716.0,366.7,28.19,14.44,614 x 354 x 12,"Back, Top"
+P1c,Shelf blank (J12_Shelf),467.6,288.5,18.41,11.36,366 x 276 x 12,Shelf
+P2a,Drawer blank (J12_Drawer),732.8,172.9,28.85,6.81,631 x 160 x 12,"DrawerFront, DrawerBack, DrawerSideL, DrawerSideR"
+P2b,Slicing board blank (J12_SlicingBoard),338.4,337.7,13.32,13.30,237 x 325 x 12,"SlicingBoard (grain along X, the short side)"
+P3,Drawer bottom blank (J6_DrawerBottom),433.6,256.5,17.07,10.10,332 x 244 x 6.35,DrawerBottom
+P4,"Slat strip blanks, method B (J7_SlatStrips, run 5 times)",381.1,104.0,15.00,4.09,362 x 104 x 7,"5 pieces of board D, each 4 strips 338 x 12 x 7 -> 20 strips (15 + 5 spare)"
+P5,"Slat mat blank, method A (J7_SlatMat), canvas glued under it",463.6,216.7,18.25,8.53,362 x 204 x 7,"15 slats 338 x 12 x 7 on canvas, V-grooved apart (3 strips of board D glued up)"

@@ -1,19 +1,26 @@
-BREAD BOX CAM - 12 mm ash, Onefinity Elite Foreman (48x48), Masso G3       (2026-12-04: box 354 W x 207 D x 301 H, 330 x 180 x 180 chamber; 8.4 mm tambour groove; plain 7 x 12 slats on canvas)
+BREAD BOX CAM - 12 mm ash, Onefinity Elite Foreman (48x48), Masso G3       (2026-12-27: box 354 W x 207 D x 256.4 H, drawer 43.4 high with 0.75 in under the board, 330 x 180 x 180 chamber; 8.4 mm tambour groove; plain 7 x 12 slats on canvas)
 
 CURRENT FILES: cam\param_v2\per_op\   one .nc file per operation, inches (G20), {NFILES} files.
 CAM FILE:      cam\param_v2\BreadBox_CAM_12mm.FCStd   (8 jobs: J12_BoxSides, J12_BoxBackTop, J12_Shelf,
                J12_Drawer, J12_SlicingBoard, J6_DrawerBottom, J7_SlatStrips, J7_SlatMat)
 SLATS: two CNC methods; make the slats ONE way:
-  J7_SlatStrips (method B) - loose strips from board D planed to 7 mm, 4 per blank, run on 6 blanks.
+  J7_SlatStrips (method B) - loose strips from board D planed to 7 mm, 4 per blank, run on 5 blanks.
   J7_SlatMat    (method A) - a glued-up 7 mm mat with canvas glued under it, V-grooved into slats.
 PANELS: every glued blank is at most 14.5 in wide so it planes in one pass on a 15 in planer. The
   Shelf has its own blank (J12_Shelf): with the Top and Back it made a 14.9 in panel.
 TOP / BACK JOINT: the Top runs the full depth (107 deep) and laps the Back: its underside is
   rabbeted 5.4 mm on the ends and back, leaving a 6.6 mm lip that sits in rabbets along the top
-  of the sides and over the Back's top edge. The Back stops 6.6 mm under the top (294.4 high).
+  of the sides and over the Back's top edge. The Back stops 6.6 mm under the top (249.8 high).
 TAMBOUR GROOVE: 8.4 mm wide x 5 mm deep, cleared as a pocket (2.5 mm passes) plus a finish pass.
   The 7 mm slats ride 0.44 mm in from the groove centre and clear both walls by 0.26 mm on the
   tightest bend (R17). The grooves are closed, so the door goes in at glue-up.
+DRAWER RUNNERS: each box side has a stopped seat 6.6 mm wide x 2 mm deep on its inside face, 20 mm up
+  from the bottom edge, from 11.8 mm behind the front edge back to the Back panel (hidden). Glue an
+  ash runner 230.8 x 11.5 x 6.6 into each seat, front end 15 mm behind the front edge.
+  The drawer sides need a SECOND SETUP after J12_Drawer: cam\drawer_side_flip\J12_DrawerSideFlip_RunnerGroove.nc
+  cuts a 7.2 x 5 mm groove along the OUTSIDE face, 18.4-25.6 mm up from the bottom edge, running out
+  both ends. Lay each side outside face up, bottom edge on a fence at Y0, one end on a stop at X0,
+  Z0 on the spoilboard as usual; run the file once per side. The drawer then rides 1 mm above the counter.
 Older versions: backups\20261204_001500_pre_plain_slats (tongued 8 mm slats, 7 mm groove, box
   354 x 200 x 294) and the earlier backups listed in git history.
 
@@ -86,11 +93,11 @@ SLAT MAT (J7_SlatMat, method A) - HOLD-DOWN AND STEPS
      mat joint by joint so the thin wood at each V breaks cleanly.
 
 SLAT STRIPS (J7_SlatStrips, method B)
-  Plane board D to 7.0 mm FULL LENGTH first, then crosscut six 15 in pieces (short pieces snipe).
+  Plane board D to 7.0 mm FULL LENGTH first, then crosscut five 15 in pieces (short pieces snipe).
   Run the job on each piece: 4 strips 338 x 12 x 7. Tabs: 4 per strip, 12 mm wide, 3 mm high; the
   tabs of neighbouring strips line up and join across the 12 mm channel (the two cutter paths in
-  it overlap 0.35 mm). Cut the tabs, sand flush. 24 strips: pick the 20 straightest.
-  Glue them face down, edge to edge, to canvas 308 x 240 mm, 15 mm in from each end.
+  it overlap 0.35 mm). Cut the tabs, sand flush. 20 strips: pick the 15 straightest.
+  Glue them face down, edge to edge, to canvas 308 x 180 mm, 15 mm in from each end.
 
 RUN ORDER - run the files of a job in their NN order (each roughing file, then its _Finish file;
   pockets first, outside profiles last). Z = deepest Z from the spoilboard; min = estimate.

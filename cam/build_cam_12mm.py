@@ -277,7 +277,7 @@ def removed_volumes(model, body_name):
     body = model.getObject(body_name)
     out = []
     for f in body.Group:
-        if f.TypeId in ("PartDesign::Pocket", "PartDesign::LinearPattern") and f.BaseFeature:
+        if f.TypeId in ("PartDesign::Pocket", "PartDesign::LinearPattern", "PartDesign::SubtractiveBox") and f.BaseFeature:
             v = f.BaseFeature.Shape.cut(f.Shape)
             v.Placement = body.Placement.multiply(v.Placement)
             out.append((f.Name[len(body_name):] if f.Name.startswith(body_name) else f.Name, v))
@@ -338,9 +338,22 @@ def set_depths(op, start, final, step):
     op.StepDown = step
 
 
+# Features cut in a second setup, from the other face (cam\drawer_side_flip): these jobs see the part
+# as it is before them.
+SECOND_SETUP = {"DrawerSideLeft": "DrawerSideLeftRunnerGroove", "DrawerSideRight": "DrawerSideRightRunnerGroove"}
+
+
 def _body_shape(model, body):
     """A model body by name, or a shape made by a function of the model (the loose slat strips)."""
-    return body(model) if callable(body) else model.getObject(body).Shape
+    if callable(body):
+        return body(model)
+    o = model.getObject(body)
+    f = model.getObject(SECOND_SETUP.get(body, "")) if body in SECOND_SETUP else None
+    if f is not None and f.BaseFeature is not None:
+        s = f.BaseFeature.Shape.copy()
+        s.Placement = o.Placement.multiply(s.Placement)
+        return s
+    return o.Shape
 
 
 def nest(columns, model, place=None, edge_y=None):
